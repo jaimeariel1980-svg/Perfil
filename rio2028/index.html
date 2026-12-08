@@ -1,145 +1,144 @@
 <!DOCTYPE html>
 <html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Rumbo a Río 2028</title>
-<meta name="claude:search" content="Tablero de ahorro grupal para un viaje de amigos a Río de Janeiro, con colores de Brasil. Un avión recorre una hoja de ruta Buenos Aires–Río según lo juntado, un vaso de cerveza se llena con el porcentaje, hay ranking de pagos con niveles de deuda, calendario de cuotas con aguinaldo, mensajes de un bot loro y logros. Tipo vaquita, alcancía compartida o tablero de cuotas.">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@400;700;800&display=swap" rel="stylesheet">
+<meta name="claude:search" content="Tablero divertido de ahorro grupal para un viaje de amigos a Río de Janeiro, con colores de Brasil y un loro mascota con anteojos de sol que comenta. Cada amigo es una lata de birra que se llena con lo que pagó, y a los que deben les aparece una pollera. Un avión recorre el mapa de Buenos Aires a Río y hay fila de cuotas y medallas. Tipo vaquita o alcancía compartida.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@700;800&display=swap" rel="stylesheet">
 <style>
-/* VOICE: amigos con birra en la mano, joda sana, todo en joda menos la plata
-   IDEA: hoja de ruta de un viaje: el avión avanza de BA a Río parando en cada ciudad
-   PICTURE: mapa de la costa con ruta y avión + un vaso de chopp que se llena con el %
-   COLOUR and TYPE: verde Brasil #009c3b dominante, amarillo #ffdf00, azul #002776; Baloo 2 + Nunito
-   LAYOUT: hero verde con cifras, mapa ancho, chopp + ranking, feed del loro, calendario, logros */
-:root{color-scheme:light dark;--bg:light-dark(#fffbe6,#06140d);--ink:light-dark(#10202e,#f4f1e4);--card:light-dark(#fff,#0f2619);--mut:light-dark(#5a6573,#a6b8ad);--g:#009c3b;--y:#ffdf00;--b:#002776;--r:#e2463a;--line:light-dark(#efe3b5,#1f4430);--sand:light-dark(#f7e6b5,#2a3a22);--sea:light-dark(#2b8fd6,#0d3a66)}
+/* VOICE: joda de amigos, birra y playa, cero planilla
+   IDEA: la heladera de la banda: cada amigo es una lata que se llena con lo que pagó
+   PICTURE: el loro carioca con anteojos y una lata, gigante, hablando; abajo el mapa con el avión
+   COLOUR and TYPE: verde Brasil #009c3b, amarillo #ffdf00, azul #002776, rosa pollera; Baloo 2 + Nunito
+   LAYOUT: hero loro + cifras, mapa, heladera de latas, fila de cuotas, medallas */
+:root{color-scheme:light dark;--bg:light-dark(#fffbe6,#06140d);--ink:light-dark(#10202e,#f4f1e4);--card:light-dark(#fff,#0f2619);--mut:light-dark(#5a6573,#a6b8ad);--g:#009c3b;--y:#ffdf00;--b:#002776;--pink:#ff5fa8;--sand:light-dark(#f7e6b5,#2a3a22);--sea:light-dark(#2b8fd6,#0d3a66)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip}
-h1,h2,.big{font-family:"Baloo 2",Nunito,sans-serif;line-height:1.05;margin:0;text-wrap:balance}
-h1{font-size:clamp(36px,6vw,52px)}h2{font-size:30px;margin-bottom:6px}.sub{margin:0 0 16px;color:var(--mut)}
-.band{padding:clamp(28px,4vw,56px) max(5vw,16px)}.wrap{max-width:1240px;margin:auto}
-.hero{background:var(--g);color:#fff;position:relative;overflow:hidden}
-.hero:after{content:"";position:absolute;right:-120px;top:-120px;width:360px;height:360px;background:var(--y);transform:rotate(45deg);opacity:.9;z-index:0}
-.hero .wrap{position:relative;z-index:1}
-.top{display:flex;flex-wrap:wrap;gap:18px 40px;align-items:end;justify-content:space-between}
-.tag1{display:inline-block;background:var(--y);color:var(--b);font-weight:800;padding:2px 12px;border-radius:14px;margin-bottom:10px}
-.kpis{display:grid;grid-template-columns:repeat(4,auto);gap:10px 28px}@media(max-width:700px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
-.kpi b{display:block;font:800 clamp(26px,4vw,40px)/1 "Baloo 2",sans-serif;white-space:nowrap}.kpi span{font-size:14px;font-weight:700;opacity:.9}
-.map{background:var(--card);border-radius:22px;margin-top:22px;box-shadow:0 10px 30px rgba(0,0,0,.18);overflow:hidden}.map .fig{height:auto;aspect-ratio:1000/430}
-@media(max-width:700px){.hero:after{width:180px;height:180px;right:-110px;top:-110px}}
-.fig{position:relative;height:clamp(240px,40vw,430px)}.fig>svg{position:absolute;inset:0;width:100%;height:100%}
-.ctl{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;padding:14px 18px;border-top:2px dashed var(--line);color:var(--ink)}
-.ctl label{font-weight:800}input[type=range]{flex:1;min-width:200px;accent-color:var(--g);height:44px}
-#mes{font:800 20px "Baloo 2";white-space:nowrap;min-width:9ch}
-button{font:800 16px Nunito;min-height:44px;padding:0 18px;border-radius:22px;border:0;background:var(--b);color:#fff;cursor:pointer}
-button:focus-visible,input:focus-visible{outline:3px solid var(--y);outline-offset:2px}
-.grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:28px;align-items:start}
-@media(max-width:900px){.grid{grid-template-columns:minmax(0,1fr)}}
-.chopp{background:var(--b);color:#fff;border-radius:22px;padding:22px;text-align:center}
-.chopp .fig{height:300px}.chopp p{margin:8px 0 0}.chopp .big{font-size:44px;color:var(--y)}
-table{width:100%;border-collapse:collapse;background:var(--card);border-radius:18px;overflow:hidden}
-th,td{padding:10px 12px;text-align:left;border-bottom:1px solid var(--line)}th{font-size:14px;color:var(--mut)}
-td.n{text-align:right;white-space:nowrap;font-weight:800}tr.sup{background:light-dark(#fff0ee,#3a1512)}
-.bar{height:8px;background:var(--line);border-radius:4px;margin-top:4px}.bar i{display:block;height:100%;border-radius:4px;background:var(--g)}
-.pill{display:inline-block;padding:2px 10px;border-radius:12px;font-size:13px;font-weight:800;white-space:nowrap}
-.p0{background:#d4f5df;color:#0a6a2c}.p1{background:#fff3b0;color:#6b5500}.p2{background:#ffd9b0;color:#8a3d00}.p3{background:var(--r);color:#fff}
-.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px}@media(max-width:900px){.two{grid-template-columns:minmax(0,1fr)}}
-.feed{display:flex;flex-direction:column;gap:10px;background:light-dark(#e3f0fb,#0b2034);border-radius:18px;padding:14px;max-height:520px;overflow:auto}
-.msg{background:var(--card);border-radius:4px 14px 14px 14px;padding:10px 12px;max-width:94%}.msg small{display:block;color:var(--g);font-weight:800}
-.msg.me{align-self:flex-end;border-radius:14px 4px 14px 14px;background:light-dark(#dcf8c6,#1d4a2c)}.msg.me small{color:var(--b)}
-.cal{display:grid;grid-template-columns:repeat(auto-fill,minmax(82px,1fr));gap:8px}
-.m{background:var(--card);border:2px solid var(--line);border-radius:12px;padding:8px;font-size:13px;text-align:center}
-.m b{display:block;font-size:15px}.m.ag{border-color:var(--y);border-width:3px}.m.done{background:var(--g);color:#fff;border-color:var(--g)}.m.ag.done{border-color:var(--y)}.m.now{outline:3px solid var(--b);outline-offset:1px}
-.logros{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:12px}
-.lg{background:var(--card);border-radius:16px;padding:14px;border:2px solid var(--line);opacity:.5;filter:grayscale(1)}.lg.on{opacity:1;filter:none;border-color:var(--y);box-shadow:0 4px 0 var(--y)}.lg b{font-family:"Baloo 2";font-size:19px}
-.note{font-size:13px;color:var(--mut);margin-top:10px}
-footer{background:var(--b);color:#fff;text-align:center}
-@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mut)}.stack td:empty{display:none}}
-.bub{animation:up 3s linear infinite}@keyframes up{from{transform:translateY(0);opacity:.9}to{transform:translateY(-150px);opacity:0}}
-@media(prefers-reduced-motion:reduce){.bub{animation:none}#plane,#liq{transition:none!important}}
-</style><script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script></head><body>
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.4 Nunito,system-ui,sans-serif;font-weight:700;overflow-x:clip}
+h1,h2,.big{font-family:"Baloo 2",Nunito,sans-serif;line-height:1;margin:0;text-wrap:balance}
+h2{font-size:clamp(30px,4vw,44px);margin-bottom:16px}
+.band{padding:clamp(26px,4vw,52px) max(5vw,16px)}.wrap{max-width:1240px;margin:auto}
+.hero{background:var(--g);color:#fff;overflow:hidden;padding-bottom:0}
+.hgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:20px;align-items:end}
+@media(max-width:760px){.hgrid{grid-template-columns:minmax(0,1fr)}}
+h1{font-size:clamp(44px,8vw,84px);color:var(--y);text-shadow:4px 4px 0 var(--b)}
+.pct{font:800 clamp(90px,16vw,170px)/.9 "Baloo 2";color:#fff;text-shadow:6px 6px 0 var(--b)}
+.mini{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0 28px}
+.chip{background:var(--b);border-radius:30px;padding:8px 16px;white-space:nowrap}.chip b{color:var(--y);font-size:22px;font-family:"Baloo 2"}
+.loro{position:relative;display:flex;align-items:end;justify-content:center;gap:6px}
+.loro svg{width:min(330px,62%);flex:none;animation:bob 2.6s ease-in-out infinite;transform-origin:50% 100%}
+@keyframes bob{50%{transform:rotate(-3deg) translateY(-6px)}}
+.bub{background:#fff;color:var(--b);border-radius:26px 26px 26px 4px;padding:16px 20px;font:800 clamp(18px,2.2vw,24px)/1.2 "Baloo 2";align-self:center;margin-bottom:120px;box-shadow:5px 5px 0 var(--b);max-width:280px;min-height:70px;transition:transform .2s}
+.bub.pop{transform:scale(1.08) rotate(-2deg)}
+@media(max-width:760px){.loro svg{width:52%}.bub{margin-bottom:70px;font-size:18px}}
+.map{background:var(--card);border-radius:24px 24px 0 0;overflow:hidden}.fig{position:relative;aspect-ratio:1000/400}.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+.ctl{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;padding:12px 18px;color:var(--ink)}
+input[type=range]{flex:1;min-width:160px;accent-color:var(--g);height:44px}#mes{font:800 24px "Baloo 2";white-space:nowrap}
+button{font:800 18px "Baloo 2";min-height:48px;padding:0 22px;border-radius:26px;border:0;background:var(--y);color:var(--b);cursor:pointer;box-shadow:0 4px 0 var(--b)}
+button:active{transform:translateY(3px);box-shadow:0 1px 0 var(--b)}
+button:focus-visible,input:focus-visible,.can:focus-visible{outline:3px solid var(--pink);outline-offset:3px}
+.fridge{background:var(--b);border-radius:28px;padding:22px clamp(12px,3vw,30px) 26px;display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:22px 10px;box-shadow:inset 0 -12px 0 rgba(0,0,0,.25)}
+.can{background:none;border:0;box-shadow:none;padding:0;color:#fff;text-align:center;cursor:pointer;font:800 18px "Baloo 2";min-height:0}
+.can svg{width:78px;height:136px;display:block;margin:0 auto 4px;transition:transform .2s}.can:hover svg{transform:rotate(-6deg) scale(1.05)}
+.can small{display:block;font:700 13px Nunito;color:var(--y)}
+.can.p svg{animation:shake 1.2s ease-in-out infinite}@keyframes shake{25%{transform:rotate(-5deg)}75%{transform:rotate(5deg)}}
+.lat{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-top:18px}.lat .big{font-size:clamp(40px,6vw,64px);color:var(--g)}
+.row{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:6px}@media(max-width:600px){.row{grid-template-columns:repeat(6,minmax(0,1fr))}}
+.cu{text-align:center;font-size:13px}.cu svg{width:100%;max-width:46px;height:auto;display:block;margin:auto}.cu.now span{background:var(--b);color:#fff;border-radius:8px;padding:0 6px}
+.meds{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:18px}
+.med{text-align:center;opacity:.35;filter:grayscale(1)}.med.on{opacity:1;filter:none}
+.med div{width:104px;height:104px;margin:0 auto 8px;border-radius:50%;background:var(--y);border:6px solid var(--g);display:grid;place-items:center;font:800 34px "Baloo 2";color:var(--b);box-shadow:0 5px 0 var(--b)}
+.note{font-size:13px;color:var(--mut);font-weight:700}
+footer{background:var(--b);color:var(--y);text-align:center}
+@media(prefers-reduced-motion:reduce){.loro svg,.can.p svg,.bubl{animation:none}#plane,.liq{transition:none!important}}
+</style></head><body>
 
 <section class="band hero"><div class="wrap">
-<div class="top"><div><span class="tag1">Diciembre 2028 · 9 valientes</span><h1>Rumbo a Río</h1><p style="margin:6px 0 0;font-weight:700;max-width:46ch">Playa, birra y cero pollerudos. El avión avanza con cada comprobante que tiran en el grupo.</p></div>
-<div class="kpis"><div class="kpi"><b id="kTot">$0</b><span>en la vaquita</span></div><div class="kpi"><b id="kPct">0%</b><span>del viaje pagado</span></div><div class="kpi"><b id="kFal">$0</b><span>falta</span></div><div class="kpi"><b id="kDias">0</b><span>días para la playa</span></div></div></div>
-<div class="map"><div class="fig"><svg id="scene" viewBox="0 0 1000 430" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Hoja de ruta de Buenos Aires a Río con el avión según el porcentaje juntado">
-<rect width="1000" height="430" fill="var(--sand)"/>
-<path d="M420 430 Q430 340 470 322 L590 250 Q615 205 690 172 L800 142 Q880 120 935 98 Q965 88 1000 80 V430Z" fill="var(--sea)"/>
-<path d="M470 322 L590 250 Q615 205 690 172 L800 142 Q880 120 935 98" stroke="#fff" stroke-opacity=".5" stroke-width="4" fill="none"/>
-<g opacity=".25" fill="none" stroke="#fff" stroke-width="3"><path d="M620 340 q20 -10 40 0 t40 0"/><path d="M760 280 q20 -10 40 0 t40 0"/><path d="M860 380 q20 -10 40 0 t40 0"/></g>
-<path d="M60 430 Q80 380 120 372 Q140 380 150 430Z" fill="var(--sea)" opacity=".7"/>
-<g transform="translate(912,60)"><path d="M-30 40 Q-18 -2 0 -6 Q14 -2 22 40Z" fill="#2e7d4f"/><path d="M14 40 Q30 6 44 4 Q58 10 66 40Z" fill="#3c9a62"/><rect x="-14" y="-30" width="4" height="22" fill="#fff"/><rect x="-21" y="-24" width="18" height="4" fill="#fff"/></g>
-<g transform="translate(940,190)"><path d="M0 0 v-46" stroke="#7a5a2b" stroke-width="5"/><path d="M0 -46 q-26 -4 -36 10 M0 -46 q26 -4 36 10 M0 -46 q-14 -18 -30 -14 M0 -46 q14 -18 30 -14" stroke="var(--g)" stroke-width="6" fill="none" stroke-linecap="round"/></g>
-<path id="route" d="M95 372 L235 282 L390 300 L540 232 L605 166 L745 128 L902 86" fill="none" stroke="var(--ink)" stroke-opacity=".35" stroke-width="3" stroke-dasharray="8 9" stroke-linejoin="round"/>
-<path id="done" d="M95 372 L235 282 L390 300 L540 232 L605 166 L745 128 L902 86" fill="none" stroke="var(--g)" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
-<g id="stops" font-family="Nunito" font-weight="800" font-size="15"></g>
-<g id="plane" style="transition:transform .7s cubic-bezier(.3,1.4,.5,1)"><g transform="translate(-30,-16) scale(1.2)"><path d="M2 14 L46 10 Q54 14 46 18 Z" fill="#fff" stroke="#002776" stroke-width="2"/><path d="M22 12 L14 0 L20 0 L32 12Z M22 16 L14 28 L20 28 L32 16Z" fill="#ffdf00" stroke="#002776" stroke-width="2"/><path d="M4 14 L0 6 L6 6 L10 13Z" fill="#009c3b" stroke="#002776" stroke-width="2"/></g></g>
+<div class="hgrid">
+<div><h1>Rumbo a Río</h1><div class="pct" id="kPct">0%</div>
+<div class="mini"><span class="chip"><b id="kTot">$0</b> juntados</span><span class="chip"><b id="kDias">0</b> días</span><span class="chip"><b id="kLat">0</b> latas pagas</span></div></div>
+<div class="loro"><div class="bub" id="bub" aria-live="polite"></div>
+<svg viewBox="0 0 300 360" role="img" aria-label="Loro carioca, la mascota">
+<path d="M150 350 h120" stroke="#7a4b1e" stroke-width="16" stroke-linecap="round"/>
+<path d="M120 250 L92 352 L118 350 L134 262Z" fill="#002776"/><path d="M134 255 L120 356 L146 352 L150 262Z" fill="#e2463a"/>
+<ellipse cx="160" cy="215" rx="70" ry="98" fill="#00a443"/>
+<ellipse cx="172" cy="240" rx="44" ry="66" fill="#ffdf00"/>
+<path d="M98 170 Q70 250 120 300 Q150 270 140 180Z" fill="#0057b8"/><path d="M104 200 Q96 250 122 286" stroke="#002776" stroke-width="5" fill="none"/>
+<circle cx="168" cy="100" r="62" fill="#00a443"/>
+<ellipse cx="190" cy="112" rx="34" ry="30" fill="#fff"/>
+<circle cx="210" cy="128" r="10" fill="#ff8a8a" opacity=".7"/>
+<path d="M214 104 Q262 98 258 140 Q254 164 232 158 Q246 130 216 128Z" fill="#ff9d1c" stroke="#b55d00" stroke-width="3"/>
+<path d="M218 128 Q238 134 232 156 Q218 150 216 134Z" fill="#7a3d00"/>
+<path d="M140 46 Q150 16 172 30 Q166 8 196 18 Q186 36 180 44Z" fill="#ffdf00"/>
+<rect x="148" y="84" width="40" height="28" rx="12" fill="#10202e" stroke="#ffdf00" stroke-width="4"/><rect x="194" y="84" width="34" height="28" rx="12" fill="#10202e" stroke="#ffdf00" stroke-width="4"/><path d="M188 94 h6 M148 92 L124 86" stroke="#ffdf00" stroke-width="4"/>
+<path d="M156 90 l10 0" stroke="#fff" stroke-width="4" stroke-linecap="round" opacity=".7"/>
+<g transform="translate(206,200) rotate(12)"><rect width="46" height="78" rx="8" fill="#d6dde6" stroke="#002776" stroke-width="4"/><rect y="22" width="46" height="34" fill="#009c3b"/><path d="M23 28 L37 39 L23 50 L9 39Z" fill="#ffdf00"/><ellipse cx="23" cy="2" rx="21" ry="6" fill="#b9c3cf" stroke="#002776" stroke-width="3"/></g>
+<path d="M190 214 Q222 236 226 262" stroke="#0057b8" stroke-width="20" stroke-linecap="round" fill="none"/>
+<g stroke="#ff9d1c" stroke-width="8" stroke-linecap="round"><path d="M150 308 v40"/><path d="M180 306 v42"/></g>
 </svg></div>
-<div class="ctl"><label for="t">Viajar en el tiempo</label><input id="t" type="range" min="0" max="23" value="9"><span id="mes"></span><button id="pay">Simular comprobante</button></div></div>
-<p class="note" style="color:#eafff0">Maqueta con pagos simulados. En la versión real cada número sale de los comprobantes del grupo de Telegram.</p>
+</div>
+<div class="map"><div class="fig"><svg id="scene" viewBox="0 0 1000 400" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Mapa de Buenos Aires a Río con el avión según lo juntado">
+<rect width="1000" height="400" fill="var(--sand)"/>
+<path d="M420 400 Q430 330 470 312 L590 240 Q615 195 690 162 L800 132 Q880 110 935 88 Q965 78 1000 70 V400Z" fill="var(--sea)"/>
+<g opacity=".3" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round"><path d="M620 330 q20 -10 40 0 t40 0"/><path d="M760 270 q20 -10 40 0 t40 0"/><path d="M860 360 q20 -10 40 0 t40 0"/></g>
+<g transform="translate(912,58)"><path d="M-30 40 Q-18 -2 0 -6 Q14 -2 22 40Z" fill="#2e7d4f"/><path d="M14 40 Q30 6 44 4 Q58 10 66 40Z" fill="#3c9a62"/><rect x="-14" y="-30" width="4" height="22" fill="#fff"/><rect x="-21" y="-24" width="18" height="4" fill="#fff"/></g>
+<g transform="translate(950,200)"><path d="M0 0 v-46" stroke="#7a5a2b" stroke-width="6"/><path d="M0 -46 q-26 -4 -36 10 M0 -46 q26 -4 36 10 M0 -46 q-14 -18 -30 -14 M0 -46 q14 -18 30 -14" stroke="#009c3b" stroke-width="7" fill="none" stroke-linecap="round"/></g>
+<path id="route" d="M95 352 L235 272 L390 290 L540 222 L605 156 L745 118 L895 82" fill="none" stroke="var(--ink)" stroke-opacity=".3" stroke-width="4" stroke-dasharray="10 10" stroke-linejoin="round"/>
+<path id="done" d="M95 352 L235 272 L390 290 L540 222 L605 156 L745 118 L895 82" fill="none" stroke="#009c3b" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+<g id="stops" font-family="Baloo 2" font-weight="800" font-size="20"></g>
+<g id="plane" style="transition:transform .8s cubic-bezier(.3,1.5,.5,1)"><g transform="translate(-40,-20) scale(1.6)"><path d="M2 14 L46 10 Q54 14 46 18 Z" fill="#fff" stroke="#002776" stroke-width="2"/><path d="M22 12 L14 0 L20 0 L32 12Z M22 16 L14 28 L20 28 L32 16Z" fill="#ffdf00" stroke="#002776" stroke-width="2"/><path d="M4 14 L0 6 L6 6 L10 13Z" fill="#009c3b" stroke="#002776" stroke-width="2"/></g></g>
+</svg></div>
+<div class="ctl"><input id="t" type="range" min="0" max="23" value="9" aria-label="Mes"><span id="mes"></span><button id="pay">Tirar comprobante</button></div></div>
 </div></section>
 
-<section class="band"><div class="wrap grid">
-<div class="chopp"><h2 style="color:#fff">El Choppómetro</h2><div class="fig"><svg viewBox="0 0 200 300" role="img" aria-label="Vaso de chopp que se llena con el porcentaje juntado">
-<defs><clipPath id="glass"><path d="M40 40 L160 40 L148 280 Q100 292 52 280Z"/></clipPath><linearGradient id="beer" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#ffd23f"/><stop offset="1" stop-color="#e08a00"/></linearGradient></defs>
-<g clip-path="url(#glass)"><rect width="200" height="300" fill="rgba(255,255,255,.12)"/>
-<g id="liq" style="transition:transform .8s ease"><rect y="0" width="200" height="300" fill="url(#beer)"/><path d="M0 -8 Q25 -22 50 -8 T100 -8 T150 -8 T200 -8 V14 H0Z" fill="#fffdf2"/>
-<g fill="#fff6c9"><circle class="bub" cx="70" cy="280" r="3"/><circle class="bub" cx="110" cy="290" r="2.5" style="animation-delay:1s"/><circle class="bub" cx="135" cy="285" r="2" style="animation-delay:2s"/><circle class="bub" cx="90" cy="295" r="2" style="animation-delay:1.6s"/></g></g></g>
-<path d="M40 40 L160 40 L148 280 Q100 292 52 280Z" fill="none" stroke="#fff" stroke-width="5" stroke-linejoin="round"/>
-<path d="M160 90 q34 0 34 40 t-38 40" fill="none" stroke="#fff" stroke-width="10" stroke-linecap="round"/>
-<path d="M58 60 L52 250" stroke="#fff" stroke-opacity=".35" stroke-width="6" stroke-linecap="round"/>
-</svg></div><div class="big" id="cPct">0%</div><p id="cBirras"></p></div>
-<div><h2>Ranking de la banda</h2><p class="sub">Del Pagador Serial al Pollerudo Supremo.</p>
-<table class="stack"><thead><tr><th>#</th><th>Quién</th><th>Puso</th><th>Estado</th></tr></thead><tbody id="tb"></tbody></table>
-<p class="note">Cuota $40.000 por mes, doble en junio y diciembre por aguinaldo. Meta: $1.120.000 por cabeza. Chente confirma cada depósito.</p></div>
+<section class="band"><div class="wrap">
+<h2>La heladera de la banda</h2>
+<div class="fridge" id="fridge"></div>
+<p class="note" style="margin-top:10px">Tocá una lata. Pagos simulados de ejemplo.</p>
 </div></section>
 
-<section class="band" style="padding-top:0"><div class="wrap two">
-<div><h2>Grupo de Telegram</h2><p class="sub">Así contesta el Loro Carioca cuando tiran un comprobante.</p><div class="feed" id="feed"></div></div>
-<div><h2>Hoja de ruta</h2><p class="sub">24 cuotas, enero 2027 a diciembre 2028. Borde amarillo: aguinaldo.</p><div class="cal" id="cal"></div>
-<h2 style="margin-top:28px">Logros</h2><p class="sub">Se desbloquean solos.</p><div class="logros" id="lg"></div></div>
-</div></section>
-<footer class="band"><div class="wrap"><b class="big" style="font-size:28px">Ordem e Birra</b><p style="margin:4px 0 0">Lo que se paga en Argentina, se toma en Ipanema.</p></div></footer>
+<section class="band" style="padding-top:0"><div class="wrap"><h2>24 cuotas a la playa</h2><div class="row" id="row"></div></div></section>
+
+<section class="band" style="padding-top:0"><div class="wrap"><h2>Medallas</h2><div class="meds" id="meds"></div></div></section>
+<footer class="band"><div class="wrap"><div class="big" style="font-size:clamp(32px,5vw,52px)">Ordem e Birra</div></div></footer>
 
 <script>{
-const Q=40000,BIRRA=3500,MS=['ene','feb','mar','abr','may','jun','jul','ago','sep','oct','nov','dic'];
+const Q=40000,LATA=3500,MS=['ene','feb','mar','abr','may','jun','jul','ago','sep','oct','nov','dic'];
 const months=[...Array(24)].map((_,i)=>({y:2027+Math.floor(i/12),m:i%12,amt:(i%12==5||i%12==11)?Q*2:Q}));
 const META1=months.reduce((a,b)=>a+b.amt,0);
-const gente=[['Alki','Sommelier de latitas',.1],['Fabi','Capitana de la sombrilla',.05],['Cacho','DJ del aeropuerto',.25],['el Narigón','Detecta una picada a 3 cuadras',.35],['Chente','Tesorero oficial',0],['Germán','Guía turístico sin GPS',.15],['Michael','Traductor de portuñol',.3],['Herc','Carga la conservadora solo',.08],['el Gaita','Embajador del asado',.45]];
+const gente=[['Chente','el que administra',0],['Alki','el asador',.12],['Ger','cocinero',.15],['Fabi','cocinero',.08],['Cacho','rompe pelotas',.5],['el Narigón','',.35],['Michael','',.3],['Herc','',.1],['el Gaita','',.4]];
 const N=gente.length,META=META1*N;
-const stops=[['Buenos Aires',-1,18],['Uruguaiana',-1,18],['Porto Alegre',-1,22],['Florianópolis',-1,22],['Curitiba',1,-12],['São Paulo',1,-12],['RÍO',1,32]];
-const niveles=['Al día','Pollerudo nivel 1','Pollerudo nivel 2','POLLERUDO SUPREMO'];
+const stops=['Buenos Aires','Uruguaiana','Porto Alegre','Floripa','Curitiba','São Paulo','RÍO'];
 const $=s=>document.getElementById(s),fmt=n=>'$'+Math.round(n).toLocaleString('es-AR'),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const rnd=(a,b)=>{const x=Math.sin(a*97.3+b*13.7)*1e4;return x-Math.floor(x)};
-let T=+$('t').value,extra=0;
+let T=+$('t').value,saldo={},es=[],frases=[],fi=0;
 const route=$('route'),L=route.getTotalLength(),pts=route.getAttribute('d').match(/\d+ \d+/g).map(s=>s.split(' ').map(Number));
 let acc=0;const frac=pts.map((p,i)=>(i&&(acc+=Math.hypot(p[0]-pts[i-1][0],p[1]-pts[i-1][1])),acc/L));
-function estado(p){let pag=0,deb=0,adeuda=0;const tend=gente[p][2];for(let i=0;i<=T;i++){const late=i>=T-2&&rnd(p,i)<tend*(i==T?2:1.2);if(late){deb+=months[i].amt;adeuda++}else pag+=months[i].amt}return{pag,deb,niv:Math.min(3,adeuda)}}
+const can=(id,pct,poll,w)=>`<svg viewBox="-8 0 96 140" aria-hidden="true"><defs><clipPath id="k${id}"><rect x="10" y="14" width="60" height="118" rx="10"/></clipPath><linearGradient id="bg${id}" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#ffd23f"/><stop offset="1" stop-color="#f09a00"/></linearGradient></defs>
+<g clip-path="url(#k${id})"><rect x="0" y="0" width="80" height="140" fill="#d6dde6"/><rect class="liq" x="0" y="${132-118*pct}" width="80" height="140" fill="url(#bg${id})" style="transition:y .8s"/>${pct>0&&pct<1?`<rect x="0" y="${126-118*pct}" width="80" height="8" fill="#fffdf2"/>`:''}<rect x="16" y="20" width="7" height="104" rx="3" fill="#fff" opacity=".45"/></g>
+<rect x="10" y="14" width="60" height="118" rx="10" fill="none" stroke="#10202e" stroke-width="${w||4}"/><ellipse cx="40" cy="14" rx="28" ry="7" fill="#b9c3cf" stroke="#10202e" stroke-width="3"/><rect x="34" y="9" width="12" height="5" rx="2" fill="#10202e"/>
+${poll?`<path d="M8 96 H72 L88 136 H-8Z" fill="#ff5fa8" stroke="#10202e" stroke-width="3"/><path d="M24 96 L16 136 M40 96 V136 M56 96 L64 136" stroke="#c2185b" stroke-width="3"/><circle cx="20" cy="112" r="3" fill="#fff"/><circle cx="58" cy="120" r="3" fill="#fff"/><circle cx="38" cy="128" r="3" fill="#fff"/>`:''}</svg>`;
+function estado(p){let pag=0,deb=0,n=0;for(let i=0;i<=T;i++){const late=i>=T-2&&rnd(p,i)<gente[p][2]*(i==T?2:1.2)&&!(saldo[p]>=i);if(late){deb+=months[i].amt;n++}else pag+=months[i].amt}return{pag,deb,n}}
+function decir(t){const b=$('bub');b.innerHTML=t;b.classList.add('pop');setTimeout(()=>b.classList.remove('pop'),200)}
 function render(){
-const es=gente.map((_,i)=>estado(i)),tot=es.reduce((a,e)=>a+e.pag,0)+extra,pct=Math.min(1,tot/META),mo=months[T];
-$('mes').textContent=MS[mo.m]+' '+mo.y;
-$('kTot').textContent=fmt(tot);$('kPct').textContent=Math.round(pct*100)+'%';$('kFal').textContent=fmt(META-tot);
+es=gente.map((_,i)=>estado(i));const tot=es.reduce((a,e)=>a+e.pag,0),pct=Math.min(1,tot/META),mo=months[T];
+$('mes').textContent=MS[mo.m]+' '+mo.y;$('kPct').textContent=Math.round(pct*100)+'%';$('kTot').textContent=fmt(tot);$('kLat').textContent=Math.floor(tot/LATA).toLocaleString('es-AR');
 $('kDias').textContent=Math.max(0,Math.round((new Date(2028,11,20)-new Date(mo.y,mo.m,15))/864e5)).toLocaleString('es-AR');
 const p=route.getPointAtLength(L*pct),q=route.getPointAtLength(Math.min(L,L*pct+3)),ang=pct>=1?-15:Math.atan2(q.y-p.y,q.x-p.x)*180/Math.PI;
 $('plane').setAttribute('transform',`translate(${p.x},${p.y}) rotate(${ang})`);$('done').style.strokeDasharray=`${L*pct} ${L}`;
-$('stops').innerHTML=pts.map(([x,y],i)=>{const on=pct>=frac[i]-.001,[n,,dy]=stops[i];return`<circle cx="${x}" cy="${y}" r="${i==6?11:8}" fill="${on?'#ffdf00':'var(--card)'}" stroke="#002776" stroke-width="3"/><text x="${x}" y="${y+dy}" text-anchor="${i==0?'start':i==6?'end':'middle'}" fill="var(--ink)">${n}</text><text x="${x}" y="${y+dy+(dy>0?16:-16)}" text-anchor="${i==0?'start':i==6?'end':'middle'}" font-size="12" font-weight="700" fill="var(--ink)" opacity=".6">${Math.round(frac[i]*100)}%</text>`}).join('');
-$('liq').style.transform=`translateY(${280-240*pct}px)`;$('cPct').textContent=Math.round(pct*100)+'%';
-$('cBirras').textContent=`Con lo juntado ya pagamos ${Math.floor(tot/BIRRA).toLocaleString('es-AR')} birras (a ${fmt(BIRRA)} la lata). Faltan ${Math.ceil((META-tot)/BIRRA).toLocaleString('es-AR')}.`;
-const ord=gente.map((g,i)=>[g,es[i]]).sort((a,b)=>b[1].pag-a[1].pag||a[1].niv-b[1].niv);
-$('tb').innerHTML=ord.map(([[n,a],e],k)=>`<tr class="${e.niv==3?'sup':''}"><td>${k+1}</td><td><b>${esc(n)}</b><br><small>${esc(a)}</small></td><td class="n">${fmt(e.pag)}<div class="bar"><i style="width:${e.pag/META1*100}%"></i></div></td><td><span class="pill p${e.niv}">${niveles[e.niv]}</span>${e.deb?`<br><small>debe ${fmt(e.deb)}</small>`:''}</td></tr>`).join('');
-const poll=ord.filter(x=>x[1].niv).map(x=>x[0][0]),sup=ord.filter(x=>x[1].niv==3).map(x=>x[0][0]),top=ord[0][0][0],stopNow=stops[frac.findLastIndex(f=>pct>=f-.001)][0];
-const M=(w,t,me)=>`<div class="msg${me?' me':''}"><small>${w}</small>${t}</div>`;
-$('feed').innerHTML=[
-M('Loro Carioca',`¡Bom dia, galera! Arrancó ${MS[mo.m]}. Cuota de <b>${fmt(mo.amt)}</b> hasta el día 10.${mo.amt>Q?' Sí, DOBLE. Cobraron aguinaldo, no se hagan los distraídos.':''}`),
-M(esc(top),'[comprobante.jpg]',1),
-M('Loro Carioca',`Recibido ${fmt(mo.amt)} de ${esc(top)}. Chente, ¿confirmás? ✅ Ya pagaste ${Math.floor(mo.amt/BIRRA)} birras en Copacabana, ídolo.`),
-M('Chente','✅',1),
-M('Loro Carioca',`El avión ya pasó <b>${esc(stopNow)}</b>. Vamos ${Math.round(pct*100)}%. ${pct<.3?'Todavía se ve el Obelisco por la ventanilla.':pct<.7?'Ya huele a pão de queijo.':'¡Ya se ve el Cristo, que abre los brazos para recibirnos!'}`),
-poll.length?M('Loro Carioca',`Alerta pollerudo: ${poll.map(esc).join(', ')}. ¿Hay que pedirle permiso a alguien en casa? La birra en Ipanema no se paga con excusas.`):M('Loro Carioca','Todos al día. Cero pollerudos este mes. Se me cae una lágrima de caipirinha.'),
-sup.length?M('Loro Carioca',`${sup.map(esc).join(' y ')}: <b>POLLERUDO SUPREMO</b>. Su foto ya está en el tablero. Se levanta pagando.`):'',
-M('Loro Carioca','Recordatorio: el viaje es a la playa, no al sillón. Pagá y bancá.')].join('');
-$('cal').innerHTML=months.map((x,i)=>`<div class="m${x.amt>Q?' ag':''}${i<T?' done':''}${i==T?' now':''}"><b>${MS[x.m]} ${String(x.y).slice(2)}</b>${fmt(x.amt)}</div>`).join('');
-$('lg').innerHTML=[['Despegue','Primera cuota de los 9.',1],['Primer aguinaldo','Cuota doble superada sin llorar.',T>=5],['Cruzamos la frontera','Llegamos a Uruguaiana.',pct>=frac[1]],['Mitad del chopp','El vaso está medio lleno, no medio vacío.',pct>=.5],['Cero pollerudos','Un mes entero todos al día.',!poll.length],['Ya se ve el Cristo','Pasamos São Paulo.',pct>=frac[5]],['¡RÍO!','Vaso lleno. A la playa.',pct>=.999]].map(([t,d,on])=>`<div class="lg${on?' on':''}"><b>${t}</b><br>${d}</div>`).join('');
+$('stops').innerHTML=pts.map(([x,y],i)=>{const on=pct>=frac[i]-.001,dy=i<4?32:-18,a=i==0?'start':i==6?'end':'middle';return`<circle cx="${x}" cy="${y}" r="${i==6?14:10}" fill="${on?'#ffdf00':'#fff'}" stroke="#002776" stroke-width="4"/><text x="${x}" y="${y+dy}" text-anchor="${a}" fill="var(--ink)">${stops[i]}</text>`}).join('');
+$('fridge').innerHTML=gente.map(([n,r],i)=>{const e=es[i];return`<button class="can${e.n?' p':''}" data-i="${i}">${can(i,e.pag/META1,e.n)}${esc(n)}<small>${e.n?(e.n>=3?'POLLERUDO SUPREMO':'pollerudo'):esc(r||Math.floor(e.pag/LATA)+' latas')}</small></button>`}).join('');
+$('row').innerHTML=months.map((x,i)=>`<div class="cu${i==T?' now':''}">${can('m'+i,i<T?1:i==T?.5:0,0,x.amt>Q?7:3)}<span>${MS[x.m]}${x.amt>Q?' x2':''}</span></div>`).join('');
+const poll=gente.filter((_,i)=>es[i].n).map(g=>g[0]),sup=gente.filter((_,i)=>es[i].n>=3).map(g=>g[0]);
+$('meds').innerHTML=[['GO','Despegue',1],['x2','Primer aguinaldo',T>=5],['50','Media birra',pct>=.5],['0','Cero pollerudos',!poll.length],['SP','Llegamos a São Paulo',pct>=frac[5]],['RIO','¡A la playa!',pct>=.999]].map(([s,t,on])=>`<div class="med${on?' on':''}"><div>${s}</div>${t}</div>`).join('');
+frases=[`Vamos ${Math.round(pct*100)}%. ¡Bora, galera!`,`Ya hay ${Math.floor(tot/LATA).toLocaleString('es-AR')} latas pagas en Copacabana.`,
+poll.length?`${poll.slice(0,3).map(esc).join(', ')}${poll.length>3?' y compañía':''}: ¿pidieron permiso en casa? Pollerudos.`:'Cero pollerudos. Me emociono, carajo.',
+sup.length?`${sup.map(esc).join(' y ')}: POLLERUDO SUPREMO. Se levanta pagando.`:`El avión ya pasó ${stops[frac.findLastIndex(f=>pct>=f-.001)]}.`,
+mo.amt>Q?'Cobraron aguinaldo. CUOTA DOBLE, no se hagan los giles.':'Birra que no se paga acá, no se toma allá.','Cacho, dejá de romper las pelotas y pagá.'];
+decir(frases[fi%frases.length]);
 }
-$('t').addEventListener('input',e=>{T=+e.target.value;extra=0;render()});
-$('pay').addEventListener('click',()=>{extra+=Q;render()});
+$('fridge').addEventListener('click',e=>{const b=e.target.closest('.can');if(!b)return;const i=+b.dataset.i,[n,r]=gente[i],x=es[i];
+decir(x.n?`${esc(n)}, debés ${Math.round(x.deb/LATA)} latas. Pollerudo${x.n>=3?' SUPREMO':''}.`:`${esc(n)}${r?', '+esc(r):''}: ${Math.floor(x.pag/LATA)} latas pagas. ¡Ídolo!`)});
+$('t').addEventListener('input',e=>{T=+e.target.value;saldo={};render()});
+$('pay').addEventListener('click',()=>{const i=es.map((e,k)=>[e.n,k]).sort((a,b)=>b[0]-a[0])[0];if(!i[0]){decir('Todos al día. Andá a comprar birra.');return}saldo[i[1]]=T;render();decir(`Llegó el comprobante de ${esc(gente[i[1]][0])}. Chente confirmó. ¡Dejó de ser pollerudo!`)});
+setInterval(()=>{fi++;decir(frases[fi%frases.length])},6000);
 render();
 }</script></body></html>
