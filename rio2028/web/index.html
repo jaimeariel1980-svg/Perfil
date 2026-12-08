@@ -28,7 +28,7 @@ body{background:var(--b);color:var(--b);font:800 18px/1.1 "Baloo 2",system-ui,sa
 h1{margin:6px 0 0;line-height:.8;font-size:clamp(110px,22vw,250px);color:#fff;text-shadow:0 8px 0 var(--b),0 14px 30px rgba(0,0,0,.25);letter-spacing:-2px}
 h1 span{display:block;font-size:.55em;color:var(--g);text-shadow:0 6px 0 var(--b)}
 .loro{position:relative;display:flex;flex-direction:column;align-items:center}
-#loro{width:min(380px,90%);height:auto;cursor:pointer;animation:sway 2.4s ease-in-out infinite;transform-origin:50% 100%;filter:drop-shadow(0 12px 0 rgba(0,0,0,.18))}
+#loro{width:min(420px,92%);height:auto;cursor:pointer;animation:sway 3s ease-in-out infinite;transform-origin:50% 100%;filter:drop-shadow(0 12px 0 rgba(0,0,0,.18))}
 @keyframes sway{25%{transform:rotate(-4deg)}75%{transform:rotate(4deg) translateY(-6px)}}
 .bub{background:#fff;color:var(--b);border-radius:28px 28px 6px 28px;padding:12px 22px;font-size:clamp(20px,2.8vw,30px);box-shadow:6px 6px 0 var(--b);max-width:min(380px,86vw);line-height:1.1;margin-bottom:-6px;z-index:2}
 .pop{animation:pop .35s cubic-bezier(.3,1.8,.5,1)}@keyframes pop{from{transform:scale(1.3) rotate(-6deg)}}
@@ -75,7 +75,7 @@ button:focus-visible{outline:4px solid var(--p);outline-offset:3px}
 .box p{font-size:clamp(26px,5vw,38px);line-height:1.05;margin:8px 0 20px}.box .em{font-size:70px;line-height:1}
 .box .si{font-size:28px;min-height:70px;width:100%;margin-bottom:12px}.box .no{font-size:15px!important;min-height:44px;padding:0 18px;background:#eee;color:#777}
 .mini{position:fixed;right:10px;bottom:62px;z-index:15;display:flex;align-items:flex-end;gap:4px;pointer-events:none;transform:translateY(160%);transition:transform .4s cubic-bezier(.3,1.5,.5,1)}
-.mini.on{transform:none}.mini svg{width:110px;height:auto}.mini .bub{font-size:20px;max-width:min(300px,60vw);margin-bottom:70px;border-radius:28px 28px 6px 28px}
+.mini.on{transform:none}.mini img{width:110px;height:auto}.mini .bub{font-size:20px;max-width:min(300px,60vw);margin-bottom:70px;border-radius:28px 28px 6px 28px}
 .tick{background:var(--y);color:var(--b);white-space:nowrap;overflow:hidden;padding:12px 0;font-size:clamp(20px,3vw,30px)}
 .tick div{display:inline-block;animation:mar 30s linear infinite}@keyframes mar{to{transform:translateX(-50%)}}
 .tick i{font-style:normal;color:var(--g);margin:0 18px}
@@ -83,7 +83,7 @@ button:focus-visible{outline:4px solid var(--p);outline-offset:3px}
 @keyframes fall{to{transform:translateY(calc(100vh + 240px)) rotate(var(--r))}}
 .boom{position:fixed;z-index:30;pointer-events:none;width:14px;height:14px;border-radius:3px;animation:boom .9s ease-out forwards}
 @keyframes boom{to{transform:translate(var(--x),var(--y2)) rotate(540deg);opacity:0}}
-@media(max-width:600px){.hero{padding-top:56px}#loro{width:min(300px,80%)}.banda{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.card{padding:12px 8px 14px;border-radius:22px}.card svg.can{width:72px;height:110px}.nom{font-size:24px}.rol{font-size:14px}.stamp{font-size:15px;border-width:3px;top:10px;right:4px}.btns{flex-direction:column;gap:8px}.btns button{font-size:18px;min-height:48px;padding:0 10px}.no{font-size:15px!important}.mini svg{width:84px}}
+@media(max-width:600px){.hero{padding-top:56px}#loro{width:min(300px,80%)}.banda{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.card{padding:12px 8px 14px;border-radius:22px}.card svg.can{width:72px;height:110px}.nom{font-size:24px}.rol{font-size:14px}.stamp{font-size:15px;border-width:3px;top:10px;right:4px}.btns{flex-direction:column;gap:8px}.btns button{font-size:18px;min-height:48px;padding:0 10px}.no{font-size:15px!important}.mini img{width:84px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important}}
 </style></head><body>
 <section class="hero">
@@ -94,49 +94,7 @@ button:focus-visible{outline:4px solid var(--p);outline-offset:3px}
 <h1>RÍO<span>2028</span></h1>
 <div class="sub">Fondo común de la banda para irnos todos a Río</div></div>
 <div class="loro"><div class="bub" id="bub" aria-live="polite">¡Bora, galera!</div>
-<svg id="loro" viewBox="0 0 320 390" role="img" aria-label="El loro carioca, mascota de la banda, tomando birra">
-<defs>
-<radialGradient id="gB" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#3ee07a"/><stop offset="1" stop-color="#007f33"/></radialGradient>
-<radialGradient id="gY" cx=".4" cy=".3" r=".8"><stop offset="0" stop-color="#fff38a"/><stop offset="1" stop-color="#ffc400"/></radialGradient>
-<linearGradient id="gBeak" x1="0" x2="1" y1="0" y2="1"><stop offset="0" stop-color="#ffc04d"/><stop offset="1" stop-color="#e86a00"/></linearGradient>
-<linearGradient id="gLens" x1="0" x2="1" y1="0" y2="1"><stop offset="0" stop-color="#3a5bd8"/><stop offset=".5" stop-color="#10204a"/><stop offset="1" stop-color="#e2463a"/></linearGradient>
-<linearGradient id="gBeer" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#ffd84a"/><stop offset="1" stop-color="#e08a00"/></linearGradient>
-<clipPath id="cL"><path d="M154 92 h44 q4 0 3 6 l-4 18 q-3 12 -18 12 h-6 q-15 0 -18 -12 l-4 -18 q-1 -6 3 -6Z M208 92 h40 q4 0 3 6 l-4 18 q-3 12 -16 12 h-6 q-14 0 -16 -12 l-4 -18 q-1 -6 3 -6Z"/></clipPath>
-<clipPath id="cM"><rect x="232" y="178" width="58" height="86" rx="8"/></clipPath>
-</defs>
-<path d="M60 372 Q170 360 300 374" stroke="#6b3e12" stroke-width="18" stroke-linecap="round" fill="none"/><path d="M250 368 l20 -18" stroke="#6b3e12" stroke-width="8" stroke-linecap="round"/><ellipse cx="268" cy="346" rx="12" ry="6" fill="#2e9e4f" transform="rotate(-30 268 346)"/>
-<path d="M132 280 L94 384 L116 382 L146 290Z" fill="#0057b8"/><path d="M146 286 L122 390 L146 386 L160 292Z" fill="#e2463a"/><path d="M160 288 L150 388 L172 384 L172 292Z" fill="#ffdf00"/>
-<ellipse cx="165" cy="235" rx="80" ry="104" fill="url(#gB)"/>
-<ellipse cx="178" cy="262" rx="50" ry="72" fill="url(#gY)"/>
-<g stroke="#e6a800" stroke-width="3" fill="none" opacity=".6"><path d="M150 240 q12 8 24 0"/><path d="M160 270 q12 8 24 0"/><path d="M152 300 q12 8 24 0"/></g>
-<g class="ala"><path d="M112 190 Q50 230 70 300 Q92 330 126 300 Q146 250 138 205Z" fill="#0057b8"/><path d="M112 200 Q70 240 84 296" stroke="#003a8c" stroke-width="5" fill="none"/><path d="M122 206 Q96 250 104 300" stroke="#003a8c" stroke-width="5" fill="none"/><path d="M70 300 q-14 10 -6 22 q12 -2 20 -14Z M84 310 q-8 14 4 22 q10 -6 12 -18Z" fill="#00a443"/></g>
-<path d="M128 178 Q175 240 226 176" stroke="#d4a017" stroke-width="7" fill="none" stroke-dasharray="2 7" stroke-linecap="round"/>
-<circle cx="177" cy="214" r="17" fill="#ffd23f" stroke="#b8860b" stroke-width="4"/><text x="177" y="221" text-anchor="middle" font-family="Baloo 2" font-weight="800" font-size="17" fill="#8a5a00">R$</text>
-<circle cx="180" cy="110" r="70" fill="url(#gB)"/>
-<path d="M150 44 Q138 6 164 14 Q170 -8 192 8 Q206 -6 214 22 Q196 30 186 42Z" fill="#ffdf00"/><path d="M162 40 Q160 18 176 22 Q182 10 194 24 Q186 34 180 42Z" fill="#00a443"/>
-<path d="M112 92 Q180 22 250 88 L248 104 Q180 44 114 108Z" fill="#009c3b" stroke="#00692a" stroke-width="3"/>
-<path d="M180 50 L196 62 L180 74 L164 62Z" fill="#ffdf00"/><circle cx="180" cy="62" r="6" fill="#002776"/>
-<path d="M114 100 l-26 -6 l10 16Z M114 104 l-22 14 l18 2Z" fill="#009c3b" stroke="#00692a" stroke-width="2"/>
-<ellipse cx="205" cy="126" rx="42" ry="36" fill="#fff"/>
-<circle cx="232" cy="146" r="11" fill="#ff7a8a" opacity=".55"/>
-<path d="M152 90 h102" stroke="#d4a017" stroke-width="6" stroke-linecap="round"/><path d="M152 92 L120 84" stroke="#d4a017" stroke-width="5"/>
-<g clip-path="url(#cL)"><rect x="140" y="88" width="120" height="44" fill="url(#gLens)"/><rect class="glint" x="170" y="80" width="10" height="60" fill="#fff" opacity=".7" transform="skewX(-20)"/></g>
-<path d="M154 92 h44 q4 0 3 6 l-4 18 q-3 12 -18 12 h-6 q-15 0 -18 -12 l-4 -18 q-1 -6 3 -6Z M208 92 h40 q4 0 3 6 l-4 18 q-3 12 -16 12 h-6 q-14 0 -16 -12 l-4 -18 q-1 -6 3 -6Z" fill="none" stroke="#d4a017" stroke-width="4"/>
-<path d="M238 118 Q300 104 296 156 Q292 186 262 178 Q276 150 240 146Z" fill="url(#gBeak)" stroke="#b55d00" stroke-width="3"/>
-<path d="M276 124 q10 4 12 14" stroke="#fff" stroke-width="4" stroke-linecap="round" opacity=".6"/>
-<path d="M240 148 Q262 150 264 176 Q246 178 236 160Z" fill="#7a3d00"/><path d="M244 160 q8 4 14 12" stroke="#ff7a8a" stroke-width="5" stroke-linecap="round"/>
-<g class="trago">
-<path d="M212 226 Q240 246 252 226" stroke="#0057b8" stroke-width="24" stroke-linecap="round" fill="none"/>
-<g transform="translate(8,18)"><path d="M288 196 q30 0 30 30 t-30 30" stroke="#d6e4ee" stroke-width="9" fill="none"/>
-<g clip-path="url(#cM)"><rect x="232" y="178" width="58" height="86" fill="url(#gBeer)"/><g fill="#fff8d0"><circle class="bub2" cx="246" cy="258" r="3"/><circle class="bub2" cx="266" cy="250" r="3.5" style="animation-delay:.7s"/><circle class="bub2" cx="278" cy="262" r="2.5" style="animation-delay:1.3s"/><circle class="bub2" cx="256" cy="262" r="2" style="animation-delay:.3s"/></g><rect x="240" y="186" width="8" height="70" rx="4" fill="#fff" opacity=".35"/></g>
-<rect x="232" y="178" width="58" height="86" rx="8" fill="none" stroke="#d6e4ee" stroke-width="5"/>
-<path d="M224 186 q0 -22 18 -18 q6 -18 24 -10 q14 -12 26 4 q14 0 6 22 Z" fill="#fffdf2" stroke="#e8dcc0" stroke-width="2"/>
-<path d="M232 184 q-4 18 0 30" stroke="#fffdf2" stroke-width="8" stroke-linecap="round"/><path d="M290 184 q4 12 0 22" stroke="#fffdf2" stroke-width="7" stroke-linecap="round"/>
-<g fill="#fff" opacity=".8"><circle cx="286" cy="232" r="2.5"/><circle cx="238" cy="240" r="2"/></g>
-</g><path d="M220 216 q14 -8 18 6 q-10 14 -22 4Z" fill="#00a443"/>
-</g>
-<g stroke="#ff9d1c" stroke-width="9" stroke-linecap="round"><path d="M150 330 v38"/><path d="M186 330 v38"/></g>
-</svg></div>
+<img id="loro" src="logo.svg" alt="Escudo Ordem e Birra: el loro de la banda brindando con birra"></div>
 </div>
 <div class="how"><div><b>$40.000</b>por mes, cada uno</div><div><b>x2</b>en junio y diciembre (aguinaldo)</div><div><b>24</b>cuotas, ene 27 a dic 28</div><div><b>Río</b>diciembre 2028, todo pago</div></div>
 <div class="cd"><h2 id="tit">PRIMERA CUOTA EN</h2>
@@ -150,5 +108,4 @@ button:focus-visible{outline:4px solid var(--p);outline-offset:3px}
 <div style="background:var(--b);padding:0 0 40px"><a href="remera.html" style="display:inline-block;background:var(--y);color:var(--b);text-decoration:none;padding:14px 28px;border-radius:40px;font-size:24px;box-shadow:0 6px 0 #0006">Ver el escudo y la remera</a></div><div class="tick"><div id="tk"></div></div>
 <div class="mini" id="mini" aria-live="polite"><div class="bub" id="mbub"></div><span id="mloro"></span></div>
 <div class="dlg" id="dlg" role="dialog" aria-modal="true"><div class="box" id="box"></div></div>
-<style>.bub2{animation:b2 2s linear infinite}@keyframes b2{to{transform:translateY(-70px);opacity:0}}</style>
 <script src="app.js"></script></body></html>

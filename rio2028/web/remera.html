@@ -9,7 +9,7 @@
 .top img{width:min(520px,88vw);animation:spin 6s ease-in-out infinite;filter:drop-shadow(0 14px 0 rgba(0,0,0,.25))}
 @keyframes spin{50%{transform:rotate(-4deg) scale(1.03)}}
 h1{margin:10px 0 0;font-size:clamp(44px,9vw,96px);color:var(--y);text-shadow:4px 5px 0 var(--b);line-height:.9}
-.tees{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:24px;padding:40px max(4vw,14px);max-width:1200px;margin:auto}
+.tees{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),420px));justify-content:center;gap:24px;padding:40px max(4vw,14px);max-width:1200px;margin:auto}
 .tee{position:relative}.tee svg{width:100%;height:auto;display:block}.tee b{display:block;margin-top:6px;font-size:24px;color:var(--y)}
 .btn{display:inline-block;margin:10px 8px 50px;background:var(--y);color:var(--b);text-decoration:none;padding:14px 28px;border-radius:40px;font-size:24px;box-shadow:0 6px 0 #0006}
 @media(prefers-reduced-motion:reduce){*{animation:none!important}}
@@ -19,10 +19,7 @@ h1{margin:10px 0 0;font-size:clamp(44px,9vw,96px);color:var(--y);text-shadow:4px
 <a class="btn" href="logo.svg" download>Descargar logo</a><a class="btn" href="/">Volver</a>
 <script>{
 const T='M150 40 L220 20 Q250 60 300 60 Q350 60 380 20 L450 40 L560 120 L510 210 L460 180 L460 560 L140 560 L140 180 L90 210 L40 120Z';
-const tee=(c,ink,inner,lab)=>`<div class="tee"><svg viewBox="0 0 600 580"><path d="${T}" fill="${c}" stroke="#0003" stroke-width="4"/><path d="M220 20 Q250 70 300 70 Q350 70 380 20" fill="none" stroke="#0002" stroke-width="10"/>${inner}</svg><b>${lab}</b></div>`;
+const tee=(c,ink,inner,lab)=>`<div class="tee"><svg viewBox="0 0 600 580"><path d="${T}" fill="${c}" stroke="#ffffff22" stroke-width="4"/><path d="M220 20 Q250 70 300 70 Q350 70 380 20" fill="none" stroke="#ffffff18" stroke-width="10"/>${inner}</svg><b>${lab}</b></div>`;
 const L=(x,y,w)=>`<image href="logo.svg" x="${x}" y="${y}" width="${w}" height="${w}"/>`;
-document.getElementById('tees').innerHTML=[
-tee('#fff','#002776',L(330,120,110),'Frente: escudo chico en el pecho'),
-tee('#ffdf00','#002776',L(170,110,260)+'<text x="300" y="440" text-anchor="middle" font-family="Baloo 2" font-weight="800" font-size="44" fill="#002776">POLLERUDO</text><text x="300" y="486" text-anchor="middle" font-family="Baloo 2" font-weight="800" font-size="44" fill="#009c3b">NO VIAJA</text>','Espalda: escudo grande + frase'),
-tee('#002776','#fff',L(170,110,260)+'<text x="300" y="450" text-anchor="middle" font-family="Baloo 2" font-weight="800" font-size="40" fill="#ffdf00">RÍO 2028</text><text x="300" y="492" text-anchor="middle" font-family="Baloo 2" font-weight="800" font-size="26" fill="#fff">50 de Gerk y/o Fa</text>','Versión azul')].join('');
+document.getElementById('tees').innerHTML=[tee('#141414','',L(335,115,95),'Frente'),tee('#141414','',L(185,105,230),'Espalda')].join('');
 }</script></body></html>
