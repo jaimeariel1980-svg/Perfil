@@ -57,4 +57,10 @@ $('loro').addEventListener('click',e=>{fi++;say(F[fi%F.length]);pssst();boom(e.c
 $('mbtn').addEventListener('click',e=>{e.stopPropagation();const on=$('menu').classList.toggle('on');$('mbtn').setAttribute('aria-expanded',on)});document.addEventListener('click',e=>{if(!e.target.closest('.menu'))$('menu').classList.remove('on')});
 render();cargar();setInterval(cargar,20000);
 setInterval(tick,250);tick();setInterval(drop,1100);const hero=document.querySelector('.hero');if(!reduce)for(let i=0;i<26;i++){const e=document.createElement('i');e.className='bb';const z=6+Math.random()*18;e.style.cssText=`left:${Math.random()*100}%;width:${z}px;height:${z}px;animation-duration:${6+Math.random()*8}s;animation-delay:${-Math.random()*12}s`;hero.appendChild(e)}setInterval(()=>{fi++;say(F[fi%F.length])},4000);
+
+const REVEAL=new Date('2027-01-01T03:01:00Z');
+{const tz=$('teaser');let lt={};
+const tz2=()=>{const r=REVEAL-new Date();if(r<=0){if(tz.classList.contains('on')){tz.classList.add('bye');boom(innerWidth/2,innerHeight/2,60);for(let i=0;i<10;i++)setTimeout(drop,i*90);setTimeout(()=>tz.classList.remove('on','bye'),1300);say('¡ORDEM E BIRRA! Arrancó la primera cuota.')}return}
+const v={th:Math.floor(r/36e5),tm:Math.floor(r/6e4)%60,ts:Math.floor(r/1e3)%60};for(const k in v){const x=pad(v[k]);if(lt[k]!==x){$(k).textContent=x;pop($(k));lt[k]=x}}setTimeout(tz2,250)};
+if(new Date()<REVEAL&&location.hash!=='#chente'){tz.classList.add('on');tz2()}}
 }

@@ -97,8 +97,18 @@ button:focus-visible{outline:4px solid var(--p);outline-offset:3px}
 .hoy{position:absolute;top:-30px;transform:translateX(-50%);background:var(--b);color:#fff;padding:4px 12px;border-radius:12px;font-size:16px;white-space:nowrap;transition:left .6s}
 .hoy:after{content:"";position:absolute;left:50%;bottom:-8px;margin-left:-8px;border:8px solid transparent;border-bottom:0;border-top-color:var(--b)}
 .av{display:inline-block;margin:26px 0 0;background:var(--b);border-radius:20px;padding:12px 22px;font-size:clamp(18px,2.6vw,24px)}.av b{color:var(--y)}
+#teaser{position:fixed;inset:0;z-index:50;background:radial-gradient(circle at 50% 40%,#1c1c1c,#050505 70%);color:#fff;display:none;flex-direction:column;align-items:center;justify-content:center;gap:clamp(10px,2.4vh,24px);padding:20px;overflow:hidden;transition:opacity 1.2s,transform 1.2s}
+#teaser.on{display:flex}#teaser.bye{opacity:0;transform:scale(1.6)}
+#teaser img{width:min(300px,62vw);filter:brightness(0) drop-shadow(0 0 22px #ffdf00) drop-shadow(0 0 6px #ffdf00);animation:glow 2.6s ease-in-out infinite}
+@keyframes glow{50%{filter:brightness(0) drop-shadow(0 0 40px #ffdf00) drop-shadow(0 0 10px #ff9d1c);transform:scale(1.04) rotate(-2deg)}}
+#teaser .q{font-size:clamp(70px,16vw,150px);color:#ffdf00;line-height:.8;letter-spacing:8px;animation:wob 1.8s ease-in-out infinite}
+#teaser p{margin:0;font-size:clamp(22px,4vw,36px);line-height:1.1}#teaser small{font-size:clamp(16px,2.4vw,22px);color:#ffdf00;opacity:.8}
+#teaser .clock .u{background:#1e1e1e;box-shadow:0 0 0 3px #ffdf0055}#teaser .clock .u:first-child{background:#1e1e1e}#teaser .clock .u b{color:#ffdf00}
 @media(prefers-reduced-motion:reduce){*{animation:none!important}}
 </style></head><body>
+<div id="teaser" aria-live="polite"><img src="logo.svg" alt=""><div class="q">???</div><p>Algo se está cocinando.</p>
+<div class="clock"><div class="u"><b id="th">00</b><span>horas</span></div><div class="u"><b id="tm">00</b><span>min</span></div><div class="u"><b id="ts">00</b><span>seg</span></div></div>
+<small>No le cuentes a nadie. Ni a la patrona.</small></div>
 <div class="menu" id="menu"><button aria-label="Menú" aria-expanded="false" id="mbtn">⋯</button><nav><a href="logo.png" download="ordem-e-birra.png">Logo (PNG)</a><a href="logo-grupo.png" download="ordem-e-birra-grupo.png">Foto para el grupo</a><a href="remera.html">Remera</a></nav></div>
 <section class="hero">
 <div class="foam"></div>
