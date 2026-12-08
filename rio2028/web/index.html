@@ -91,11 +91,19 @@ button:focus-visible{outline:4px solid var(--p);outline-offset:3px}
 .reglas{background:var(--g);color:#fff;padding:44px max(4vw,14px) 50px}
 .reglas h2{margin:0;font-size:clamp(52px,10vw,110px);line-height:.9;color:var(--y);text-shadow:4px 5px 0 var(--b)}
 .reglas .sub2{font-size:clamp(20px,3vw,28px);margin:6px 0 24px}
-.mes{position:relative;display:grid;grid-template-columns:10fr 10fr 11fr;max-width:1000px;margin:0 auto;border-radius:22px;overflow:visible;box-shadow:0 8px 0 #0004}
+.mes{position:relative;display:grid;grid-template-columns:10fr 21fr;max-width:1000px;margin:0 auto;border-radius:22px;overflow:visible;box-shadow:0 8px 0 #0004}
 .z{padding:18px 8px;font-size:clamp(16px,2.4vw,26px)}.z b{display:block;font-size:clamp(26px,5vw,52px);line-height:1}
-.z1{background:var(--y);color:var(--b);border-radius:22px 0 0 22px}.z2{background:#ff9d1c;color:var(--b)}.z3{background:#e2463a;border-radius:0 22px 22px 0}
+.z1{background:var(--y);color:var(--b);border-radius:22px 0 0 22px}.z2{background:#ff9d1c;color:var(--b);border-radius:0 22px 22px 0}.z3{background:#e2463a;border-radius:0 22px 22px 0}
 .hoy{position:absolute;top:-30px;transform:translateX(-50%);background:var(--b);color:#fff;padding:4px 12px;border-radius:12px;font-size:16px;white-space:nowrap;transition:left .6s}
 .hoy:after{content:"";position:absolute;left:50%;bottom:-8px;margin-left:-8px;border:8px solid transparent;border-bottom:0;border-top-color:var(--b)}
+ .h3{margin:40px 0 16px;font-size:clamp(30px,5.5vw,56px);color:#fff;text-shadow:3px 4px 0 var(--b)}
+.str{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;max-width:1000px;margin:auto}
+@media(max-width:700px){.str{grid-template-columns:minmax(0,1fr)}}
+.str div{background:#fff;color:var(--b);border-radius:22px;padding:16px 16px 18px;font-size:clamp(17px,2vw,20px);line-height:1.15;box-shadow:0 7px 0 #0004;transition:transform .2s}
+.str div:hover{transform:rotate(-2deg) scale(1.03)}
+.str b{display:inline-grid;place-items:center;width:62px;height:62px;border-radius:50%;background:#ff9d1c;color:var(--b);font-size:40px;line-height:1;margin-bottom:6px}
+.str span{display:block;font-size:clamp(24px,3vw,32px);margin-bottom:6px}
+.str div:nth-child(2) b{background:#ff6a3a;color:#fff}.str .x{background:#e2463a;color:#fff}.str .x b{background:#10202e;color:var(--y)}
 .av{display:inline-block;margin:26px 0 0;background:var(--b);border-radius:20px;padding:12px 22px;font-size:clamp(18px,2.6vw,24px)}.av b{color:var(--y)}
 #teaser{position:fixed;inset:0;z-index:50;background:radial-gradient(circle at 50% 40%,#1c1c1c,#050505 70%);color:#fff;display:none;flex-direction:column;align-items:center;justify-content:center;gap:clamp(10px,2.4vh,24px);padding:20px;overflow:hidden;transition:opacity 1.2s,transform 1.2s}
 #teaser.on{display:flex}#teaser.bye{opacity:0;transform:scale(1.6)}
@@ -127,8 +135,14 @@ button:focus-visible{outline:4px solid var(--p);outline-offset:3px}
 <div class="foamb"></div>
 </section>
 <section class="reglas"><h2>DEL 1 AL 10</h2><div class="sub2">Todos los meses. Sin vueltas.</div>
-<div class="mes"><div class="z z1"><b>1 al 10</b>pagás</div><div class="z z2"><b>11 al 20</b>pollerudo</div><div class="z z3"><b>21 en adelante</b>afuera</div><div class="hoy" id="hoy">HOY</div></div>
-<div class="av">¿Tenés un problema? <b>Avisale a Chente</b> y no pasa nada.</div></section>
+<div class="mes"><div class="z z1"><b>1 al 10</b>pagás</div><div class="z z2"><b>11 en adelante</b>pollerudo</div><div class="hoy" id="hoy">HOY</div></div>
+<h3 class="h3">3 meses sin pagar = afuera</h3>
+<div class="str">
+<div><b>1</b><span>Pollerudo</span>"¿Y la cuota? La birra no se paga sola."</div>
+<div><b>2</b><span>Última birra</span>"Te queremos, en serio. Pero la patrona no viaja en tu lugar."</div>
+<div class="x"><b>3</b><span>Baja automática</span>"Gracias por todo, crack. Brindamos por vos en Copacabana. Con tu birra."</div>
+</div>
+<div class="av">¿Tenés un problema? <b>Avisale a Chente</b> y no corre el contador.</div></section>
 <section class="sec" id="banda"><h2>¿QUIÉN SE SUBE AL AVIÓN?</h2>
 <div class="score"><div id="cIn">0/9 adentro</div><div class="out" id="cOut">0 pollerudos</div></div>
 <div class="banda" id="lista"></div></section>
