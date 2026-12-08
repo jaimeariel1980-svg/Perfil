@@ -1,0 +1,58 @@
+{
+const T=new Date(2027,0,1,0,0,0),$=s=>document.getElementById(s),pad=n=>String(n).padStart(2,'0');
+const G=[['Chente','el que administra'],['Alki','el asador'],['Ger','cocinero'],['Fabi','cocinero'],['Cacho','rompe pelotas'],['el Narigón',''],['Michael',''],['Herc',''],['el Gaita','']];
+const F=['¡Bora, galera!','El 1 de enero se paga. Sin excusas.','Pollerudo el que no paga.','Birra que no se paga acá, no se toma allá.','Cacho, ya sé que vas a romper las pelotas.','Alki, andá prendiendo el fuego.','Ger y Fabi: la cocina es suya, la cuota también.','Chente anota todo. Todo.','Copacabana nos espera.','Ordem e Birra.'];
+const CULPA=[['🍺','¿Te bajás? ¿En serio? La birra en Copacabana está a 2 grados.','No, perdón. ME QUEDO','Sí, me bajo'],['🏖️','Vas a ver las fotos de la playa desde el sillón. Con la patrona. Mirando Netflix.','Bueno, ME QUEDO','Sí, igual me bajo'],['🐔','Última chance. Si apretás, te ganás la pollera oficial para siempre. Queda en la página.','ME QUEDO, CARAJO','Acepto la pollera']];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+let st={},fi=0,last={},huidas={};
+const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const pop=el=>{el.classList.remove('pop');void el.offsetWidth;el.classList.add('pop')};
+const say=t=>{$('bub').textContent=t;pop($('bub'))};
+let mt;const mini=t=>{$('mbub').textContent=t;$('mini').classList.add('on');pop($('mbub'));clearTimeout(mt);mt=setTimeout(()=>$('mini').classList.remove('on'),4500)};
+$('mloro').innerHTML=$('loro').outerHTML.replace('id="loro"','').replace('id="trago"','id="trago2"').replace(/id="lb"/,'id="lb2"').replace(/url\(#lb\)/,'url(#lb2)');
+
+let ac;const audio=()=>{try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();return ac}catch(e){return null}};
+function pssst(){const a=audio();if(!a)return;const n=a.sampleRate*.7,b=a.createBuffer(1,n,a.sampleRate),d=b.getChannelData(0);for(let i=0;i<n;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/n,2);const s=a.createBufferSource(),f=a.createBiquadFilter();f.type='highpass';f.frequency.value=2500;s.buffer=b;s.connect(f).connect(a.destination);s.start()}
+function trombon(){const a=audio();if(!a)return;[392,370,349,330].forEach((fr,i)=>{const o=a.createOscillator(),g=a.createGain(),t=a.currentTime+i*.45,l=i==3?1.2:.4;o.type='sawtooth';o.frequency.setValueAtTime(fr,t);if(i==3){const v=a.createOscillator(),vg=a.createGain();v.frequency.value=6;vg.gain.value=8;v.connect(vg).connect(o.frequency);v.start(t);v.stop(t+l)}g.gain.setValueAtTime(.12,t);g.gain.exponentialRampToValueAtTime(.001,t+l);o.connect(g).connect(a.destination);o.start(t);o.stop(t+l)})}
+
+const lata=(e)=>{const full=e=='adentro';return`<svg class="can" viewBox="-14 -10 108 160" aria-hidden="true"><defs><clipPath id="cc"><rect x="10" y="14" width="60" height="118" rx="10"/></clipPath><linearGradient id="bb" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#ffd23f"/><stop offset="1" stop-color="#e08a00"/></linearGradient></defs>
+<g clip-path="url(#cc)"><rect x="0" y="0" width="80" height="140" fill="#d6dde6"/>${full?'<rect x="0" y="22" width="80" height="120" fill="url(#bb)"/><g fill="#fff6c9"><circle cx="30" cy="110" r="3"/><circle cx="50" cy="80" r="3"/><circle cx="38" cy="50" r="2"/></g>':''}<rect x="16" y="20" width="7" height="104" rx="3" fill="#fff" opacity=".45"/></g>
+<rect x="10" y="14" width="60" height="118" rx="10" fill="none" stroke="#10202e" stroke-width="5"/>
+${full?'<path d="M4 18 q4 -22 20 -14 q8 -16 22 -6 q14 -10 22 6 q10 0 8 14 Z" fill="#fff" stroke="#10202e" stroke-width="3"/>':'<ellipse cx="40" cy="14" rx="28" ry="7" fill="#b9c3cf" stroke="#10202e" stroke-width="4"/><rect x="34" y="8" width="12" height="6" rx="2" fill="#10202e"/>'}
+${e=='afuera'?'<path d="M8 92 H72 L90 136 H-10Z" fill="#ff5fa8" stroke="#10202e" stroke-width="3"/><path d="M24 92 L14 136 M40 92 V136 M56 92 L66 136" stroke="#c2185b" stroke-width="3"/><circle cx="20" cy="110" r="3" fill="#fff"/><circle cx="58" cy="118" r="3" fill="#fff"/><circle cx="38" cy="126" r="3" fill="#fff"/>':''}
+${!e?'<text x="40" y="84" text-anchor="middle" font-family="Baloo 2" font-weight="800" font-size="40" fill="#10202e">?</text>':''}</svg>`};
+
+function render(){
+let i=0,o=0;
+$('lista').innerHTML=G.map(([n,r],k)=>{const e=st[n]?.estado||'';e=='adentro'&&i++;e=='afuera'&&o++;
+return`<div class="card ${e}" data-k="${k}">${e?`<div class="stamp">${e=='adentro'?'ADENTRO':'POLLERUDO'}</div>`:''}${lata(e)}<div class="nom">${esc(n)}</div><div class="rol">${e=='afuera'?'se bajó':esc(r)}</div>
+<div class="btns">${e=='adentro'?'<button class="si" data-a="cheers">¡Salud!</button>':e=='afuera'?'<button class="si" data-a="adentro">Me arrepentí, ME SUBO</button>':'<button class="si" data-a="adentro">ME SUBO</button><button class="no" data-a="bajo">me bajo</button>'}</div></div>`}).join('');
+$('cIn').textContent=`${i}/9 adentro`;$('cOut').textContent=`${o} pollerudo${o==1?'':'s'}`;}
+
+async function cargar(){try{const r=await fetch('/api/banda',{cache:'no-store'});if(r.ok){st=await r.json();render()}}catch(e){}}
+async function guardar(n,estado){st[n]={estado,ts:Date.now()};render();try{const r=await fetch('/api/banda',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({nombre:n,estado})});if(!r.ok)throw 0;st=await r.json();render()}catch(e){mini('Se cortó la señal. Probá de nuevo.')}}
+
+function boom(x,y,n=26){if(reduce)return;const C=['#ffdf00','#fff','#002776','#ff5fa8','#00c853'];for(let i=0;i<n;i++){const e=document.createElement('i');e.className='boom';e.style.cssText=`left:${x}px;top:${y}px;background:${C[i%5]};--x:${Math.random()*360-180}px;--y2:${Math.random()*-300+60}px`;document.body.appendChild(e);setTimeout(()=>e.remove(),950)}}
+const can=()=>'<svg width="54" height="90" viewBox="0 0 80 140"><rect x="10" y="14" width="60" height="118" rx="10" fill="#d6dde6" stroke="#10202e" stroke-width="5"/><rect x="10" y="48" width="60" height="46" fill="#002776"/><path d="M40 56 L58 71 L40 86 L22 71Z" fill="#ffdf00"/><ellipse cx="40" cy="14" rx="28" ry="7" fill="#b9c3cf" stroke="#10202e" stroke-width="4"/><rect x="18" y="20" width="7" height="100" rx="3" fill="#fff" opacity=".5"/></svg>';
+function drop(){if(reduce)return;const e=document.createElement('div');e.className='fall';e.innerHTML=can();e.style.left=Math.random()*96+'vw';e.style.setProperty('--r',(Math.random()*720-360)+'deg');e.style.animationDuration=(4+Math.random()*4)+'s';e.style.transform='scale('+(.6+Math.random()*.7)+')';document.body.appendChild(e);setTimeout(()=>e.remove(),9000)}
+
+function culpa(n,paso,btn){const [em,txt,si,no]=CULPA[paso];$('box').innerHTML=`<div class="em">${em}</div><p>${esc(n)}: ${txt}</p><button class="si" id="dSi">${si}</button><br><button class="no" id="dNo">${no}</button>`;$('dlg').classList.add('on');$('dSi').focus();
+$('dSi').onclick=()=>{$('dlg').classList.remove('on');pssst();const r=btn.getBoundingClientRect();boom(r.left+r.width/2,r.top);mini(`¡Eso, ${n}! Sabía que no eras pollerudo.`)};
+$('dNo').onclick=()=>{if(paso<2)return culpa(n,paso+1,btn);$('dlg').classList.remove('on');guardar(n,'afuera');trombon();mini(`${n} se bajó. POLLERUDO OFICIAL. Que lo sepa todo el grupo.`)}}
+
+const HUYE=['¡Ey! ¿A dónde vas?','No te escapes, che.','Ese botón tiene miedo de vos.'];
+$('lista').addEventListener('pointerover',e=>{const b=e.target.closest('[data-a=bajo]');if(!b||e.pointerType!='mouse')return;const n=G[+b.closest('.card').dataset.k][0];huidas[n]=(huidas[n]||0)+1;if(huidas[n]>2){b.style.transform='';return}b.style.transform=`translate(${Math.random()*120-60}px,${Math.random()*-70-10}px) rotate(${Math.random()*30-15}deg)`;mini(HUYE[huidas[n]-1])});
+$('lista').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const n=G[+b.closest('.card').dataset.k][0],a=b.dataset.a,r=b.getBoundingClientRect();
+if(a=='adentro'){guardar(n,'adentro');pssst();boom(r.left+r.width/2,r.top,40);for(let i=0;i<6;i++)setTimeout(drop,i*100);mini(`¡${n} ADENTRO! Esa lata ya es tuya.`)}
+else if(a=='cheers'){pssst();boom(r.left+r.width/2,r.top);mini(`¡Salud, ${n}!`)}
+else if(a=='bajo')culpa(n,0,b)});
+$('dlg').addEventListener('keydown',e=>{if(e.key=='Escape')$('dlg').classList.remove('on')});
+
+function tick(){let r=Math.max(0,T-new Date());const v={d:Math.floor(r/864e5),h:Math.floor(r/36e5)%24,m:Math.floor(r/6e4)%60,s:Math.floor(r/1e3)%60};
+for(const k in v){const t=k=='d'?String(v[k]):pad(v[k]);if(last[k]!==t){$(k).textContent=t;pop($(k));last[k]=t}}
+if(r<=0&&!last.z){last.z=1;$('tit').textContent='¡HOY SE PAGA!';say('¡Arrancó! Tiren los comprobantes en el grupo.');for(let i=0;i<6;i++)setTimeout(()=>boom(innerWidth*Math.random(),innerHeight*.4),i*300)}}
+$('tk').innerHTML=F.map(f=>esc(f)+'<i>★</i>').join('').repeat(2);
+$('loro').addEventListener('click',e=>{fi++;say(F[fi%F.length]);pssst();boom(e.clientX,e.clientY);for(let i=0;i<4;i++)setTimeout(drop,i*120)});
+render();cargar();setInterval(cargar,20000);
+setInterval(tick,250);tick();setInterval(drop,1100);setInterval(()=>{fi++;say(F[fi%F.length])},4000);
+}
