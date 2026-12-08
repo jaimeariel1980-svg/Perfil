@@ -1,0 +1,19 @@
+import { getStore } from "@netlify/blobs";
+import { createHash } from "node:crypto";
+export const N=["Gerk","Fa","Chente","Alki","German","Cacho","Narigon","Gaita","Maikel"];
+export const REVEAL=Date.parse("2027-01-01T03:01:00Z");
+export const S=()=>getStore({name:"banda",consistency:"strong"});
+const ART=d=>new Date(d.getTime()-3*36e5);
+export const mesIdx=(d=new Date())=>{const a=ART(d);return(a.getUTCFullYear()-2027)*12+a.getUTCMonth()};
+export const dia=(d=new Date())=>ART(d).getUTCDate();
+export const monto=i=>(i%12==5||i%12==11)?80000:40000;
+const MS=["enero","febrero","marzo","abril","mayo","junio","julio","agosto","septiembre","octubre","noviembre","diciembre"];
+export const mes=i=>`${MS[i%12]} ${2027+Math.floor(i/12)}`;
+export const fmt=n=>"$"+n.toLocaleString("es-AR");
+export const secreto=()=>createHash("sha256").update(process.env.TG_TOKEN||"").digest("hex").slice(0,40);
+export async function tg(m,b){const r=await fetch(`https://api.telegram.org/bot${process.env.TG_TOKEN}/${m}`,{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify(b)});return r.json()}
+export async function pagos(s){const o=Object.fromEntries(N.map(n=>[n,[]]));const{blobs}=await s.list({prefix:"p/"});for(const b of blobs){const[,n,i]=b.key.split("/");o[n]?.push(+i)}return o}
+export async function estados(s){const o={};await Promise.all(N.map(async n=>{const v=await s.get(n,{type:"json"});o[n]=v&&v.ts>=REVEAL?v:null}));return o}
+export const racha=(p,last)=>{let k=0;for(let i=last;i>=0&&!p.includes(i);i--)k++;return k};
+export const proxima=(p,cur)=>{for(let i=0;i<=Math.min(cur,23);i++)if(!p.includes(i))return i;return Math.min(cur+1,23)};
+export const quien=t=>N.find(n=>new RegExp(`\\b${n}\\b`,"i").test(t||""));
