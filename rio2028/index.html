@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Rumbo a Río 2028</title>
+<meta name="claude:search" content="Panel de ahorro grupal para un viaje entre amigos a Río de Janeiro. Un avión avanza de Buenos Aires a Río según cuánto se juntó, con cuenta regresiva, tabla de quién pagó, calendario de cuotas con aguinaldo, medallas y mensajes de un bot loro. Tipo tablero de vaquita o alcancía compartida.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@400;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: amigos de vacaciones, gracioso y cálido, cero planilla aburrida
+   IDEA: un pasaje de avión / tablero de embarque: la plata es el combustible del vuelo BA→Río
+   PICTURE: escena de Río al atardecer con un avión que avanza por la ruta según el % juntado
+   COLOUR and TYPE: mar #0a5fa8, arena, verde Brasil #009b3a, amarillo #ffd400; Baloo 2 + Nunito
+   LAYOUT: escena ancha arriba con cifras, controles, banda, calendario, feed del loro, logros */
+:root{color-scheme:light dark;--bg:light-dark(#fff8ea,#0b1a2e);--ink:light-dark(#14223a,#f3ecdc);--card:light-dark(#fff,#12253f);--mut:light-dark(#5d6a80,#a8b4c8);--sea:#0a5fa8;--grn:#009b3a;--yel:#ffd400;--red:#e2463a;--line:light-dark(#eadfc8,#24395a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip}
+h1,h2,.big{font-family:"Baloo 2",Nunito,sans-serif;line-height:1.05;margin:0;text-wrap:balance}
+h1{font-size:clamp(34px,6vw,52px)}h2{font-size:30px;margin-bottom:14px}
+.band{padding:clamp(28px,4vw,56px) max(5vw,16px)}.wrap{max-width:1240px;margin:auto}
+.hero{background:linear-gradient(#ff9a5a,#ffc56b 55%,#ffe3a3);color:#14223a;padding-bottom:0}
+.hero .top{display:flex;flex-wrap:wrap;gap:18px 40px;align-items:end;justify-content:space-between}
+.kpis{display:flex;flex-wrap:wrap;gap:12px 28px}.kpi b{display:block;font:800 clamp(26px,4vw,40px)/1 "Baloo 2",sans-serif;white-space:nowrap}.kpi span{font-size:14px;font-weight:700}
+.fig{position:relative;height:clamp(220px,34vw,380px);margin-top:14px}.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+.ctl{display:flex;flex-wrap:wrap;gap:16px 32px;align-items:center;background:var(--sea);color:#fff}
+.ctl label{font-weight:800}.chips{display:flex;gap:8px}
+.chips button{font:800 16px Nunito;min-width:48px;min-height:44px;border-radius:22px;border:2px solid #fff;background:transparent;color:#fff;cursor:pointer}
+.chips button[aria-pressed=true]{background:var(--yel);color:#14223a;border-color:var(--yel)}
+input[type=range]{flex:1;min-width:200px;accent-color:var(--yel);height:44px}
+button:focus-visible,input:focus-visible{outline:3px solid var(--yel);outline-offset:2px}
+#mes{font:800 20px "Baloo 2";white-space:nowrap;min-width:9ch}
+.grid{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:28px}
+@media(max-width:860px){.grid{grid-template-columns:minmax(0,1fr)}}
+table{width:100%;border-collapse:collapse;background:var(--card);border-radius:16px;overflow:hidden}
+th,td{padding:10px 12px;text-align:left;border-bottom:1px solid var(--line)}th{font-size:14px;color:var(--mut)}
+td.n{text-align:right;white-space:nowrap;font-weight:800}
+.bar{height:8px;background:var(--line);border-radius:4px;margin-top:4px}.bar i{display:block;height:100%;border-radius:4px;background:var(--grn)}
+.tag{display:inline-block;padding:2px 10px;border-radius:12px;font-size:13px;font-weight:800;white-space:nowrap}
+.ok{background:#d6f5df;color:#0b6b2c}.late{background:#ffe1dc;color:#a3241a}
+.cal{display:grid;grid-template-columns:repeat(auto-fill,minmax(78px,1fr));gap:8px}
+.m{background:var(--card);border:2px solid var(--line);border-radius:12px;padding:8px;font-size:13px;text-align:center}
+.m b{display:block;font-size:15px}.m.ag{border-color:var(--yel)}.m.done{background:var(--grn);color:#fff;border-color:var(--grn)}.m.now{outline:3px solid var(--sea)}
+.feed{display:flex;flex-direction:column;gap:10px;background:light-dark(#dfeefa,#0e2340);border-radius:16px;padding:14px;max-height:460px;overflow:auto}
+.msg{background:var(--card);border-radius:4px 14px 14px 14px;padding:10px 12px;max-width:92%}.msg small{display:block;color:var(--grn);font-weight:800}
+.logros{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:12px}
+.lg{background:var(--card);border-radius:14px;padding:14px;border:2px solid var(--line);opacity:.45}.lg.on{opacity:1;border-color:var(--yel)}.lg b{font-family:"Baloo 2";font-size:19px}
+.note{font-size:13px;color:var(--mut);margin-top:10px}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mut)}.stack td:empty{display:none}}
+@media(prefers-reduced-motion:reduce){#plane{transition:none!important}}
+</style><script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script></head><body>
+<section class="band hero"><div class="wrap">
+<div class="top"><div><h1>Rumbo a Río 2028</h1><p style="margin:6px 0 0;font-weight:700">La vaquita más seria del mundo para el viaje menos serio del mundo.</p></div>
+<div class="kpis"><div class="kpi"><b id="kTot">$0</b><span>juntado</span></div><div class="kpi"><b id="kPct">0%</b><span>de la meta</span></div><div class="kpi"><b id="kDias">0</b><span>días para Río</span></div></div></div>
+<div class="fig"><svg id="scene" viewBox="0 0 1000 380" preserveAspectRatio="xMidYMax slice" role="img" aria-label="Avión volando de Buenos Aires a Río según el porcentaje ahorrado">
+<defs><linearGradient id="sea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1b86c9"/><stop offset="1" stop-color="#0a4f8f"/></linearGradient></defs>
+<circle cx="760" cy="215" r="70" fill="#fff4c2" opacity=".8"/>
+<path d="M560 300 Q610 120 690 110 Q740 105 770 300Z" fill="#2f6b4a"/><path d="M640 300 Q690 130 720 125 Q740 140 770 300Z" fill="#3f8a5f"/>
+<path d="M800 300 Q840 170 880 150 Q930 140 960 300Z" fill="#1f5a3d"/><path d="M880 150 Q905 148 930 190 L960 300 L900 300Z" fill="#2a7350"/>
+<g fill="#f5f0e6"><rect x="678" y="78" width="6" height="34" rx="2"/><rect x="666" y="88" width="30" height="5" rx="2"/></g>
+<path d="M0 300 Q250 290 500 300 T1000 296 V380 H0Z" fill="url(#sea)"/>
+<path d="M0 312 Q120 306 240 314" stroke="#fff" stroke-opacity=".35" stroke-width="3" fill="none"/>
+<path d="M0 360 Q500 330 1000 352 V380 H0Z" fill="#f6dfaa"/>
+<text x="40" y="285" font-family="Baloo 2" font-weight="800" font-size="22" fill="#14223a">BA</text>
+<text x="905" y="100" font-family="Baloo 2" font-weight="800" font-size="22" fill="#14223a">RÍO</text>
+<path id="route" d="M60 260 Q480 -40 930 120" fill="none" stroke="#14223a" stroke-width="3" stroke-dasharray="8 10" opacity=".45"/>
+<path id="done" d="M60 260 Q480 -40 930 120" fill="none" stroke="#009b3a" stroke-width="5" stroke-linecap="round"/>
+<g id="plane" style="transition:transform .6s ease"><g transform="translate(-26,-14)"><path d="M2 14 L46 10 Q54 14 46 18 Z" fill="#fff" stroke="#14223a" stroke-width="2"/><path d="M22 12 L14 0 L20 0 L32 12Z M22 16 L14 28 L20 28 L32 16Z" fill="#ffd400" stroke="#14223a" stroke-width="2"/><path d="M4 14 L0 6 L6 6 L10 13Z" fill="#009b3a" stroke="#14223a" stroke-width="2"/></g></g>
+</svg></div></div></section>
+<section class="band ctl"><div class="wrap" style="display:contents">
+<label>¿Cuántos viajamos?</label><div class="chips" id="chips"></div>
+<label for="t">Viajar en el tiempo:</label><input id="t" type="range" min="0" max="23" value="8"><span id="mes"></span>
+</div></section>
+<section class="band"><div class="wrap grid">
+<div><h2>La banda</h2><table class="stack"><thead><tr><th>Quién</th><th>Puso</th><th>Estado</th><th>Medalla</th></tr></thead><tbody id="tb"></tbody></table>
+<p class="note">Datos de ejemplo simulados. Cuota $40.000 por mes, doble en junio y diciembre (aguinaldo). Meta: $1.120.000 por cabeza.</p></div>
+<div><h2>El Loro Carioca dice</h2><div class="feed" id="feed"></div></div>
+</div></section>
+<section class="band" style="padding-top:0"><div class="wrap"><h2>Calendario de cuotas</h2><div class="cal" id="cal"></div><p class="note">Borde amarillo: mes de aguinaldo, cuota doble.</p></div></section>
+<section class="band" style="padding-top:0"><div class="wrap"><h2>Logros desbloqueados</h2><div class="logros" id="lg"></div></div></section>
+<script>{
+const Q=40000,MS=['ene','feb','mar','abr','may','jun','jul','ago','sep','oct','nov','dic'];
+const months=[...Array(24)].map((_,i)=>({y:2027+Math.floor(i/12),m:i%12,amt:(i%12==5||i%12==11)?Q*2:Q}));
+const META=months.reduce((a,b)=>a+b.amt,0);
+const gente=[['Nico','El Tesorero'],['Fede','Caipirinha Man'],['Juli','La Bronceada'],['Santi','Mr. Ojotas'],['Lucho','El Moroso Simpático'],['Maxi','Samba King'],['Tomi','El que Duerme en la Playa']];
+const atraso=[0,.05,.1,.15,.4,.2,.3];
+const $=s=>document.getElementById(s),fmt=n=>'$'+Math.round(n).toLocaleString('es-AR'),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+let N=6,T=+$('t').value;
+$('chips').innerHTML=[5,6,7].map(n=>`<button data-n="${n}">${n}</button>`).join('');
+const rnd=(a,b)=>{const x=Math.sin(a*97+b*13.7)*1e4;return x-Math.floor(x)};
+function estado(p){let pagado=0,deb=0;for(let i=0;i<=T;i++){if(rnd(p,i)>atraso[p]||i<T-1)pagado+=months[i].amt;else deb+=months[i].amt}return{pagado,deb}}
+const medalla=(e,i,all)=>{const max=Math.max(...all.map(x=>x.pagado));if(e.deb>Q)return'Caracol de Oro';if(e.pagado===max&&!e.deb)return'Pagador Serial';return e.deb?'Bajo la lupa':'Al día, crack'};
+function render(){
+document.querySelectorAll('#chips button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.n===N));
+const g=gente.slice(0,N),es=g.map((_,i)=>estado(i)),tot=es.reduce((a,e)=>a+e.pagado,0),meta=META*N,pct=tot/meta;
+const mo=months[T];$('mes').textContent=MS[mo.m]+' '+mo.y;
+$('kTot').textContent=fmt(tot);$('kPct').textContent=Math.round(pct*100)+'%';
+const hoy=new Date(mo.y,mo.m,28),viaje=new Date(2028,11,26);$('kDias').textContent=Math.max(0,Math.round((viaje-hoy)/864e5)).toLocaleString('es-AR');
+const r=$('route'),L=r.getTotalLength(),p=r.getPointAtLength(L*pct),q=r.getPointAtLength(Math.min(L,L*pct+2)),ang=Math.atan2(q.y-p.y,q.x-p.x)*180/Math.PI;
+$('plane').setAttribute('transform',`translate(${p.x},${p.y}) rotate(${ang})`);$('done').style.strokeDasharray=`${L*pct} ${L}`;
+$('tb').innerHTML=g.map(([n,a],i)=>{const e=es[i],v=e.pagado/META;return`<tr><td><b>${esc(n)}</b><br><small>${esc(a)}</small></td><td class="n">${fmt(e.pagado)}<div class="bar"><i style="width:${v*100}%"></i></div></td><td>${e.deb?`<span class="tag late">Debe ${fmt(e.deb)}</span>`:'<span class="tag ok">Al día</span>'}</td><td>${medalla(e,i,es)}</td></tr>`}).join('');
+$('cal').innerHTML=months.map((x,i)=>`<div class="m${x.amt>Q?' ag':''}${i<T?' done':''}${i==T?' now':''}"><b>${MS[x.m]} ${String(x.y).slice(2)}</b>${fmt(x.amt)}</div>`).join('');
+const deud=g.filter((_,i)=>es[i].deb).map(x=>x[0]),top=g[es.indexOf(es.reduce((a,b)=>b.pagado>a.pagado?b:a))][0];
+const msgs=[
+`¡Bom dia, galera! Arrancó ${MS[mo.m]}. Cuota de ${fmt(mo.amt)} hasta el día 10. Río no se paga solo.`,
+mo.amt>Q?'Llegó el aguinaldo. Antes de comprarte esa freidora de aire, acordate: CUOTA DOBLE. Las caipirinhas no se toman con freidora.':`Faltan ${fmt(meta-tot)} entre todos. Eso son unas ${Math.round((meta-tot)/6000).toLocaleString('es-AR')} caipirinhas, más o menos.`,
+deud.length?`Alerta loro: ${deud.map(esc).join(', ')} todavía no depositaron. Los estoy mirando con mi ojo de loro.`:'Todos al día. Estoy emocionado, se me caen las plumas.',
+`Pagador del mes: ${esc(top)}. Se gana el asiento de la ventanilla (simbólico, no prometo nada).`,
+`El avión ya va por el ${Math.round(pct*100)}% del camino. ${pct<.3?'Todavía estamos sobre Entre Ríos.':pct<.7?'Ya se ve Florianópolis.':'¡Ya se huele el Cristo!'}`];
+$('feed').innerHTML=msgs.map(m=>`<div class="msg"><small>Loro Carioca</small>${m}</div>`).join('');
+const L2=[['Primer depósito','Arrancamos. Ya no hay vuelta atrás.',T>=0],['25% del camino','Pasamos la frontera imaginaria.',pct>=.25],['Primer aguinaldo','Cuota doble superada.',T>=5],['Mitad de la meta','Mitad de la caipirinha.',pct>=.5],['Todos al día','Ningún caracol en la banda.',!deud.length],['75%','Se ve el Pan de Azúcar.',pct>=.75],['Meta cumplida','¡RÍO, ALLÁ VAMOS!',pct>=.99]];
+$('lg').innerHTML=L2.map(([t,d,on])=>`<div class="lg${on?' on':''}"><b>${t}</b><br>${d}</div>`).join('');
+}
+$('chips').addEventListener('click',e=>{const n=e.target.dataset?.n;if(n){N=+n;render()}});
+$('t').addEventListener('input',e=>{T=+e.target.value;render()});
+render();
+}</script></body></html>
