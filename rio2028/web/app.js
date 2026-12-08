@@ -48,11 +48,13 @@ else if(a=='cheers'){pssst();boom(r.left+r.width/2,r.top);mini(`¡Salud, ${n}!`)
 else if(a=='bajo')culpa(n,0,b)});
 $('dlg').addEventListener('keydown',e=>{if(e.key=='Escape')$('dlg').classList.remove('on')});
 
-function tick(){let r=Math.max(0,T-new Date());const v={d:Math.floor(r/864e5),h:Math.floor(r/36e5)%24,m:Math.floor(r/6e4)%60,s:Math.floor(r/1e3)%60};
-for(const k in v){const t=k=='d'?String(v[k]):pad(v[k]);if(last[k]!==t){$(k).textContent=t;pop($(k));last[k]=t}}
-if(r<=0&&!last.z){last.z=1;$('tit').textContent='¡HOY SE PAGA!';say('¡Arrancó! Tiren los comprobantes en el grupo.');for(let i=0;i<6;i++)setTimeout(()=>boom(innerWidth*Math.random(),innerHeight*.4),i*300)}}
+function objetivo(n){if(n<T)return[T,'PRIMERA CUOTA EN'];const y=n.getFullYear(),m=n.getMonth();return n.getDate()<=10?[new Date(y,m,11),'CIERRA EL PAGO EN']:[new Date(y,m+1,1),'PRÓXIMA CUOTA EN']}
+function tick(){const now=new Date(),[t,tit]=objetivo(now);if($('tit').textContent!==tit)$('tit').textContent=tit;let r=Math.max(0,t-now);const v={d:Math.floor(r/864e5),h:Math.floor(r/36e5)%24,m:Math.floor(r/6e4)%60,s:Math.floor(r/1e3)%60};
+for(const k in v){const x=k=='d'?String(v[k]):pad(v[k]);if(last[k]!==x){$(k).textContent=x;pop($(k));last[k]=x}}
+const h=$('hoy');if(now<T){h.textContent='ARRANCA EL 1/1';h.style.left='6%'}else{const d=now.getDate();h.textContent='HOY '+d;h.style.left=Math.min(97,(d-.5)/31*100)+'%'}}
 $('tk').innerHTML=F.map(f=>esc(f)+'<i>★</i>').join('').repeat(2);
 $('loro').addEventListener('click',e=>{fi++;say(F[fi%F.length]);pssst();boom(e.clientX,e.clientY);for(let i=0;i<4;i++)setTimeout(drop,i*120)});
+$('mbtn').addEventListener('click',e=>{e.stopPropagation();const on=$('menu').classList.toggle('on');$('mbtn').setAttribute('aria-expanded',on)});document.addEventListener('click',e=>{if(!e.target.closest('.menu'))$('menu').classList.remove('on')});
 render();cargar();setInterval(cargar,20000);
 setInterval(tick,250);tick();setInterval(drop,1100);const hero=document.querySelector('.hero');if(!reduce)for(let i=0;i<26;i++){const e=document.createElement('i');e.className='bb';const z=6+Math.random()*18;e.style.cssText=`left:${Math.random()*100}%;width:${z}px;height:${z}px;animation-duration:${6+Math.random()*8}s;animation-delay:${-Math.random()*12}s`;hero.appendChild(e)}setInterval(()=>{fi++;say(F[fi%F.length])},4000);
 }

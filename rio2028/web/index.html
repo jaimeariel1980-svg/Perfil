@@ -84,8 +84,22 @@ button:focus-visible{outline:4px solid var(--p);outline-offset:3px}
 .boom{position:fixed;z-index:30;pointer-events:none;width:14px;height:14px;border-radius:3px;animation:boom .9s ease-out forwards}
 @keyframes boom{to{transform:translate(var(--x),var(--y2)) rotate(540deg);opacity:0}}
 @media(max-width:600px){.hero{padding-top:56px}#loro{width:min(300px,80%)}.banda{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.card{padding:12px 8px 14px;border-radius:22px}.card svg.can{width:72px;height:110px}.nom{font-size:24px}.rol{font-size:14px}.stamp{font-size:15px;border-width:3px;top:10px;right:4px}.btns{flex-direction:column;gap:8px}.btns button{font-size:18px;min-height:48px;padding:0 10px}.no{font-size:15px!important}.mini img{width:84px}}
+.menu{position:fixed;top:10px;right:10px;z-index:25}
+.menu>button{width:46px;height:46px;border-radius:50%;background:var(--b);color:var(--y);font-size:26px;line-height:1;box-shadow:0 4px 0 #0005;padding:0}
+.menu nav{display:none;position:absolute;right:0;top:54px;background:#fff;border-radius:18px;padding:8px;box-shadow:0 8px 0 #0004;min-width:210px;text-align:left}
+.menu.on nav{display:block}.menu a{display:block;padding:12px 14px;border-radius:12px;color:var(--b);text-decoration:none;font-size:18px}.menu a:hover{background:#fff4b0}
+.reglas{background:var(--g);color:#fff;padding:44px max(4vw,14px) 50px}
+.reglas h2{margin:0;font-size:clamp(52px,10vw,110px);line-height:.9;color:var(--y);text-shadow:4px 5px 0 var(--b)}
+.reglas .sub2{font-size:clamp(20px,3vw,28px);margin:6px 0 24px}
+.mes{position:relative;display:grid;grid-template-columns:10fr 10fr 11fr;max-width:1000px;margin:0 auto;border-radius:22px;overflow:visible;box-shadow:0 8px 0 #0004}
+.z{padding:18px 8px;font-size:clamp(16px,2.4vw,26px)}.z b{display:block;font-size:clamp(26px,5vw,52px);line-height:1}
+.z1{background:var(--y);color:var(--b);border-radius:22px 0 0 22px}.z2{background:#ff9d1c;color:var(--b)}.z3{background:#e2463a;border-radius:0 22px 22px 0}
+.hoy{position:absolute;top:-30px;transform:translateX(-50%);background:var(--b);color:#fff;padding:4px 12px;border-radius:12px;font-size:16px;white-space:nowrap;transition:left .6s}
+.hoy:after{content:"";position:absolute;left:50%;bottom:-8px;margin-left:-8px;border:8px solid transparent;border-bottom:0;border-top-color:var(--b)}
+.av{display:inline-block;margin:26px 0 0;background:var(--b);border-radius:20px;padding:12px 22px;font-size:clamp(18px,2.6vw,24px)}.av b{color:var(--y)}
 @media(prefers-reduced-motion:reduce){*{animation:none!important}}
 </style></head><body>
+<div class="menu" id="menu"><button aria-label="Menú" aria-expanded="false" id="mbtn">⋯</button><nav><a href="logo.png" download="ordem-e-birra.png">Logo (PNG)</a><a href="logo-grupo.png" download="ordem-e-birra-grupo.png">Foto para el grupo</a><a href="remera.html">Remera</a></nav></div>
 <section class="hero">
 <div class="foam"></div>
 <div class="in">
@@ -102,10 +116,13 @@ button:focus-visible{outline:4px solid var(--p);outline-offset:3px}
 </div>
 <div class="foamb"></div>
 </section>
+<section class="reglas"><h2>DEL 1 AL 10</h2><div class="sub2">Todos los meses. Sin vueltas.</div>
+<div class="mes"><div class="z z1"><b>1 al 10</b>pagás</div><div class="z z2"><b>11 al 20</b>pollerudo</div><div class="z z3"><b>21 en adelante</b>afuera</div><div class="hoy" id="hoy">HOY</div></div>
+<div class="av">¿Tenés un problema? <b>Avisale a Chente</b> y no pasa nada.</div></section>
 <section class="sec" id="banda"><h2>¿QUIÉN SE SUBE AL AVIÓN?</h2>
 <div class="score"><div id="cIn">0/9 adentro</div><div class="out" id="cOut">0 pollerudos</div></div>
 <div class="banda" id="lista"></div></section>
-<div style="background:var(--b);padding:0 0 40px"><a href="remera.html" style="display:inline-block;background:var(--y);color:var(--b);text-decoration:none;padding:14px 28px;border-radius:40px;font-size:24px;box-shadow:0 6px 0 #0006">Ver el escudo y la remera</a></div><div class="tick"><div id="tk"></div></div>
+<div class="tick"><div id="tk"></div></div>
 <div class="mini" id="mini" aria-live="polite"><div class="bub" id="mbub"></div><span id="mloro"></span></div>
 <div class="dlg" id="dlg" role="dialog" aria-modal="true"><div class="box" id="box"></div></div>
 <script src="app.js"></script></body></html>
