@@ -1,7 +1,7 @@
 {
 const T=new Date(2027,0,1,0,0,0),$=s=>document.getElementById(s),pad=n=>String(n).padStart(2,'0');
-const G=[['Chente','el que administra'],['Alki','el asador'],['Ger','cocinero'],['Fabi','cocinero'],['Cacho','rompe pelotas'],['el Narigón',''],['Michael',''],['Herc',''],['el Gaita','']];
-const F=['¡Bora, galera!','El 1 de enero se paga. Sin excusas.','Pollerudo el que no paga.','Birra que no se paga acá, no se toma allá.','Cacho, ya sé que vas a romper las pelotas.','Alki, andá prendiendo el fuego.','Ger y Fabi: la cocina es suya, la cuota también.','Chente anota todo. Todo.','Copacabana nos espera.','Ordem e Birra.'];
+const G=[['Gerk','cumple 50 (o 48)'],['Fa','cumple 50 (o 48)'],['Chente','el que administra'],['Alki','el asador'],['German','cocinero'],['Cacho','rompe pelotas'],['Narigon',''],['Gaita',''],['Maikel','']];
+const F=['¡Bora, galera!','El 1 de enero se paga. Sin excusas.','Pollerudo el que no paga.','Birra que no se paga acá, no se toma allá.','Cacho, ya sé que vas a romper las pelotas.','Alki, andá prendiendo el fuego.','German y Fa: la cocina es suya, la cuota también.','¡Feliz 50, Gerk! ¡Feliz 50, Fa! Bueno, más o menos.','Chente anota todo. Todo.','Copacabana nos espera.','Ordem e Birra.'];
 const CULPA=[['🍺','¿Te bajás? ¿En serio? La birra en Copacabana está a 2 grados.','No, perdón. ME QUEDO','Sí, me bajo'],['🏖️','Vas a ver las fotos de la playa desde el sillón. Con la patrona. Mirando Netflix.','Bueno, ME QUEDO','Sí, igual me bajo'],['🐔','Última chance. Si apretás, te ganás la pollera oficial para siempre. Queda en la página.','ME QUEDO, CARAJO','Acepto la pollera']];
 const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 let st={},fi=0,last={},huidas={};
@@ -9,7 +9,7 @@ const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
 const pop=el=>{el.classList.remove('pop');void el.offsetWidth;el.classList.add('pop')};
 const say=t=>{$('bub').textContent=t;pop($('bub'))};
 let mt;const mini=t=>{$('mbub').textContent=t;$('mini').classList.add('on');pop($('mbub'));clearTimeout(mt);mt=setTimeout(()=>$('mini').classList.remove('on'),4500)};
-$('mloro').innerHTML=$('loro').outerHTML.replace('id="loro"','').replace('id="trago"','id="trago2"').replace(/id="lb"/,'id="lb2"').replace(/url\(#lb\)/,'url(#lb2)');
+$('mloro').innerHTML=$('loro').outerHTML.replace('id="loro"','').replace(/id="(\w+)"/g,'id="$1_m"').replace(/url\(#(\w+)\)/g,'url(#$1_m)');
 
 let ac;const audio=()=>{try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();return ac}catch(e){return null}};
 function pssst(){const a=audio();if(!a)return;const n=a.sampleRate*.7,b=a.createBuffer(1,n,a.sampleRate),d=b.getChannelData(0);for(let i=0;i<n;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/n,2);const s=a.createBufferSource(),f=a.createBiquadFilter();f.type='highpass';f.frequency.value=2500;s.buffer=b;s.connect(f).connect(a.destination);s.start()}
@@ -54,5 +54,5 @@ if(r<=0&&!last.z){last.z=1;$('tit').textContent='¡HOY SE PAGA!';say('¡Arrancó
 $('tk').innerHTML=F.map(f=>esc(f)+'<i>★</i>').join('').repeat(2);
 $('loro').addEventListener('click',e=>{fi++;say(F[fi%F.length]);pssst();boom(e.clientX,e.clientY);for(let i=0;i<4;i++)setTimeout(drop,i*120)});
 render();cargar();setInterval(cargar,20000);
-setInterval(tick,250);tick();setInterval(drop,1100);setInterval(()=>{fi++;say(F[fi%F.length])},4000);
+setInterval(tick,250);tick();setInterval(drop,1100);const hero=document.querySelector('.hero');if(!reduce)for(let i=0;i<26;i++){const e=document.createElement('i');e.className='bb';const z=6+Math.random()*18;e.style.cssText=`left:${Math.random()*100}%;width:${z}px;height:${z}px;animation-duration:${6+Math.random()*8}s;animation-delay:${-Math.random()*12}s`;hero.appendChild(e)}setInterval(()=>{fi++;say(F[fi%F.length])},4000);
 }

@@ -1,5 +1,5 @@
 import { getStore } from "@netlify/blobs";
-const N=["Chente","Alki","Ger","Fabi","Cacho","el Narigón","Michael","Herc","el Gaita"];
+const N=["Gerk","Fa","Chente","Alki","German","Cacho","Narigon","Gaita","Maikel"];
 export default async req=>{
 const s=getStore({name:"banda",consistency:"strong"});
 if(req.method==="POST"){const{nombre,estado}=await req.json().catch(()=>({}));
