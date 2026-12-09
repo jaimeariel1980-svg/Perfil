@@ -57,7 +57,7 @@
 <circle cx="398" cy="214" r="4" fill="#10202e" stroke="none"/>
 </g>
 </g>
-<text font-size="62" fill="#ffdf00" letter-spacing="6"><textPath href="#arcTop" startOffset="50%" text-anchor="middle">RÍO 2028</textPath></text>
-<text font-size="50" fill="#fff" letter-spacing="4"><textPath href="#arcBot" startOffset="50%" text-anchor="middle" dominant-baseline="hanging">ORDEM E BIRRA</textPath></text>
+<text font-size="42" fill="#ffdf00" letter-spacing="2"><textPath href="#arcTop" startOffset="50%" text-anchor="middle">RÍO <tspan font-size="64" fill="#fff">4</tspan> · LA LEYENDA CONTINÚA</textPath></text>
+<text font-size="42" fill="#fff" letter-spacing="2"><textPath href="#arcBot" startOffset="50%" text-anchor="middle" dominant-baseline="hanging">SABOR SABOR <tspan fill="#ffdf00">★</tspan> ORDEM E BIRRA</textPath></text>
 <g fill="#ffdf00"><path d="M86 300 l6 -14 l6 14 l14 6 l-14 6 l-6 14 l-6 -14 l-14 -6Z"/><path d="M502 300 l6 -14 l6 14 l14 6 l-14 6 l-6 14 l-6 -14 l-14 -6Z"/></g>
 </svg>
