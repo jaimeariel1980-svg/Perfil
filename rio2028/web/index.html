@@ -123,6 +123,9 @@ button:focus-visible{outline:4px solid var(--p);outline-offset:3px}
 .avs svg{width:100%;height:auto;animation:fly 2.4s ease-in-out infinite}.avs svg:nth-child(odd){animation-delay:.4s}
 @keyframes fly{50%{transform:translateY(-6px) rotate(-4deg)}}
 .usd{font-size:clamp(22px,3.6vw,34px)}.usd b{color:var(--y)}.usd small{display:block;font-size:15px;opacity:.7;margin-top:6px}
+.bases{max-width:640px;margin:22px auto 0;text-align:left;font-size:15px;opacity:.85}
+.bases summary{cursor:pointer;text-align:center;list-style:none;text-decoration:underline;text-underline-offset:3px}.bases summary::-webkit-details-marker{display:none}
+.bases ol{background:#0003;border-radius:16px;padding:14px 14px 14px 34px;margin:10px 0 0;line-height:1.35}
 @media(prefers-reduced-motion:reduce){*{animation:none!important}}
 </style></head><body>
 <div id="teaser" aria-live="polite"><img src="logo.svg" alt=""><div class="q">???</div><p>Algo se está cocinando.</p>
@@ -150,8 +153,13 @@ button:focus-visible{outline:4px solid var(--p);outline-offset:3px}
 <section class="reglas"><h2>DEL 1 AL 10</h2><div class="sub2">Todos los meses. Sin vueltas.</div>
 <div class="mes"><div class="z z1"><b>1 al 10</b>pagás</div><div class="z z2"><b>11 en adelante</b>pollerudo</div><div class="hoy" id="hoy">HOY</div></div>
 <div class="gr"><div><b>ENE</b></div><div><b>FEB</b></div><div><b>MAR</b></div><p>3 meses para pensarlo. Sumate cuando quieras y te ponés al día.</p></div>
-<h3 class="h3">Desde abril: 3 meses seguidos sin pagar = afuera</h3>
-<div class="av">¿Tenés un problema? <b>Avisale a Chente</b> y no corre el contador.</div></section>
+<div class="av">¿Tenés un problema? <b>Avisale a Chente</b> y no corre el contador.</div>
+<details class="bases"><summary>Bases y condiciones</summary><ol>
+<li>Cuota del 1 al 10 de cada mes. Junio y diciembre, x1,5 por aguinaldo.</li>
+<li>Enero, febrero y marzo 2027: tiempo para pensarlo. Te sumás cuando quieras y te ponés al día.</li>
+<li>Desde abril, 3 meses seguidos sin pagar y sin avisar a Chente: quedás afuera del viaje.</li>
+<li>Lo puesto no se reintegra. Queda para los pibes y brindamos por vos.</li>
+</ol></details></section>
 <section class="sec" id="banda"><h2>¿QUIÉN SE SUBE AL AVIÓN?</h2>
 <div class="score"><div id="cIn">0/9 adentro</div><div class="out" id="cOut">0 pollerudos</div><div id="cTot" style="background:var(--g);color:#fff">$0 en la vaquita</div></div>
 <div class="banda" id="lista"></div></section>
