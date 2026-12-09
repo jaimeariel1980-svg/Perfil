@@ -104,6 +104,9 @@ button:focus-visible{outline:4px solid var(--p);outline-offset:3px}
 .str b{display:inline-grid;place-items:center;width:62px;height:62px;border-radius:50%;background:#ff9d1c;color:var(--b);font-size:40px;line-height:1;margin-bottom:6px}
 .str span{display:block;font-size:clamp(24px,3vw,32px);margin-bottom:6px}
 .str div:nth-child(2) b{background:#ff6a3a;color:#fff}.str .x{background:#e2463a;color:#fff}.str .x b{background:#10202e;color:var(--y)}
+.gr{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;max-width:640px;margin:34px auto 0}
+.gr div{background:var(--b);border-radius:18px;padding:12px 0;box-shadow:0 6px 0 #0004;animation:hop 1.6s ease-in-out infinite}.gr div:nth-child(2){animation-delay:.2s}.gr div:nth-child(3){animation-delay:.4s}
+.gr b{font-size:clamp(30px,6vw,54px);color:var(--y)}.gr p{grid-column:1/-1;margin:8px 0 0;font-size:clamp(20px,3vw,28px)}
 .av{display:inline-block;margin:26px 0 0;background:var(--b);border-radius:20px;padding:12px 22px;font-size:clamp(18px,2.6vw,24px)}.av b{color:var(--y)}
 #teaser{position:fixed;inset:0;z-index:50;background:radial-gradient(circle at 50% 40%,#1c1c1c,#050505 70%);color:#fff;display:none;flex-direction:column;align-items:center;justify-content:center;gap:clamp(10px,2.4vh,24px);padding:20px;overflow:hidden;transition:opacity 1.2s,transform 1.2s}
 #teaser.on{display:flex}#teaser.bye{opacity:0;transform:scale(1.6)}
@@ -116,7 +119,7 @@ button:focus-visible{outline:4px solid var(--p);outline-offset:3px}
 </style></head><body>
 <div id="teaser" aria-live="polite"><img src="logo.svg" alt=""><div class="q">???</div><p>Algo se está cocinando.</p>
 <div class="clock"><div class="u"><b id="th">00</b><span>horas</span></div><div class="u"><b id="tm">00</b><span>min</span></div><div class="u"><b id="ts">00</b><span>seg</span></div></div>
-<small>No le cuentes a nadie. Ni a la patrona.</small></div>
+<small>No le cuentes a nadie. No seas pollera.</small></div>
 <div class="menu" id="menu"><button aria-label="Menú" aria-expanded="false" id="mbtn">⋯</button><nav><a href="logo.png" download="ordem-e-birra.png">Logo (PNG)</a><a href="logo-grupo.png" download="ordem-e-birra-grupo.png">Foto para el grupo</a><a href="remera.html">Remera</a></nav></div>
 <section class="hero">
 <div class="foam"></div>
@@ -136,10 +139,11 @@ button:focus-visible{outline:4px solid var(--p);outline-offset:3px}
 </section>
 <section class="reglas"><h2>DEL 1 AL 10</h2><div class="sub2">Todos los meses. Sin vueltas.</div>
 <div class="mes"><div class="z z1"><b>1 al 10</b>pagás</div><div class="z z2"><b>11 en adelante</b>pollerudo</div><div class="hoy" id="hoy">HOY</div></div>
-<h3 class="h3">3 meses sin pagar = afuera</h3>
+<div class="gr"><div><b>ENE</b></div><div><b>FEB</b></div><div><b>MAR</b></div><p>3 meses para pensarlo. Sumate cuando quieras y te ponés al día.</p></div>
+<h3 class="h3">Desde abril: 3 meses sin pagar = afuera</h3>
 <div class="str">
 <div><b>1</b><span>Pollerudo</span>"¿Y la cuota? La birra no se paga sola."</div>
-<div><b>2</b><span>Última birra</span>"Te queremos, en serio. Pero la patrona no viaja en tu lugar."</div>
+<div><b>2</b><span>Última birra</span>"Te queremos, en serio. Pero no seas pollera, dale."</div>
 <div class="x"><b>3</b><span>Baja automática</span>"Gracias por todo, crack. Brindamos por vos en Copacabana. Con tu birra."</div>
 </div>
 <div class="av">¿Tenés un problema? <b>Avisale a Chente</b> y no corre el contador.</div></section>

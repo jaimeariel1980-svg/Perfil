@@ -14,7 +14,7 @@ if(up.callback_query){const q=up.callback_query,[acc,key]=q.data.split("|");
 if(String(q.from.id)!==await s.get("cfg/chente")){await tg("answerCallbackQuery",{callback_query_id:q.id,text:"Solo Chente confirma, pícaro 🦜",show_alert:true});return ok()}
 const pend=await s.get("c/"+key,{type:"json"});await tg("answerCallbackQuery",{callback_query_id:q.id});
 if(!pend)return ok();await s.delete("c/"+key);
-let t;if(acc==="ok"){await s.setJSON(`p/${pend.n}/${pend.i}`,{ts:Date.now()});const e=await s.get(pend.n,{type:"json"});if(!e||e.estado!=="adentro")await s.setJSON(pend.n,{estado:"adentro",ts:Date.now()});
+let t;if(acc==="ok"){await s.setJSON(`p/${pend.n}/${pend.i}`,{ts:Date.now(),m:mesIdx()});const e=await s.get(pend.n,{type:"json"});if(!e||e.estado!=="adentro")await s.setJSON(pend.n,{estado:"adentro",ts:Date.now()});
 const n=(await pagos(s))[pend.n].length;t=`✅ <b>${pend.n}</b> pagó ${mes(pend.i)} (${fmt(monto(pend.i))}). Lleva ${n}/24. ${r(SI)}`}
 else t=`❌ Comprobante de ${pend.n} rechazado por Chente. Revisalo y mandalo de nuevo.`;
 await tg("editMessageText",{chat_id:q.message.chat.id,message_id:q.message.message_id,text:t,parse_mode:"HTML"});return ok()}
