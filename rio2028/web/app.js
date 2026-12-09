@@ -32,7 +32,7 @@ function render(){viaje();
 let i=0,o=0;
 $('lista').innerHTML=G.map(([n,r],k)=>{const e=st[n]?.estado||'';e=='adentro'&&i++;e=='afuera'&&o++;
 return`<div class="card ${e}" data-k="${k}">${e?`<div class="stamp">${e=='adentro'?'ADENTRO':'POLLERUDO'}</div>`:''}${lata(e)}<div class="nom">${esc(n)}</div><div class="rol">${e=='afuera'?'se bajó':esc(r)}</div>${(pg[n]||[]).length?`<div class="rol" style="color:#fff">🍺 ${(pg[n]||[]).length}/24 cuotas</div>`:''}
-<div class="btns">${e=='adentro'?'<button class="si" data-a="cheers">¡Salud!</button>':e=='afuera'?'<button class="si" data-a="adentro">Me arrepentí, ME SUBO</button>':'<button class="si" data-a="adentro">ME SUBO</button><button class="no" data-a="bajo">me bajo</button>'}</div></div>`}).join('');
+<div class="btns">${e=='adentro'?'<button class="si" data-a="cheers">¡Salud!</button><button class="no" data-a="bajo">me bajo</button>':e=='afuera'?'<button class="si" data-a="adentro">Me arrepentí, ME SUBO</button>':'<button class="si" data-a="adentro">ME SUBO</button><button class="no" data-a="bajo">me bajo</button>'}</div></div>`}).join('');
 $('cIn').textContent=`${i}/9 adentro`;$('cTot').textContent=`$${tot.toLocaleString('es-AR')} en la vaquita`;$('cOut').textContent=`${o} pollerudo${o==1?'':'s'}`;}
 
 async function cargar(){try{const r=await fetch('/api/banda',{cache:'no-store'});if(r.ok){const j=await r.json();st=j.e||{};pg=j.p||{};tot=j.total||0;usd=j.usd||0;if(j.bot){$('pjLink').href='https://t.me/'+j.bot;$('pjLink').hidden=false}if(j.cuota)$('kCuota').textContent='$'+j.cuota.toLocaleString('es-AR');render()}}catch(e){}}
