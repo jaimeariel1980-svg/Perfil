@@ -1,4 +1,3 @@
-import { muroAdd } from "../lib/muro.mjs";
 import { N,S,tg,pagos,estados,mesIdx,monto,tabla,ag,mes,fmt,secreto,proxima,quien } from "../lib/common.mjs";
 const SI=["Esa lata ya es tuya 🍺","Copacabana te espera, ídolo.","Así se hace, nada de pollerudo.","El loro está orgulloso. Un poco borracho, pero orgulloso."];
 const r=a=>a[Math.floor(Math.random()*a.length)];
@@ -28,11 +27,8 @@ else if(/^\/cuota\b/i.test(txt)){const v=parseInt(txt.replace(/\D/g,""),10);
 if(String(m.from.id)!==await s.get("cfg/chente"))await decir(chat,"🦜 La cuota la cambia solo Chente, pícaro.");
 else if(!v||v<1000)await decir(chat,"Escribí /cuota y el monto. Ej: /cuota 35000");
 else{const t=await tabla(s),d=Math.max(0,mesIdx()+1);const nt=t.filter(x=>x.d<d).concat([{d,v}]);await s.setJSON("cfg/cuota",nt);await decir(chat,`🦜 Nueva cuota desde ${mes(d)}: <b>${fmt(v)}</b> (aguinaldo ${fmt(Math.round(v*1.5))}). La inflación nos pegó, pero la birra no se negocia 🍺`)}}
-else if(/^\/muro\b/i.test(txt)){const t=txt.replace(/^\/muro(@\w+)?/i,"").trim();
-if(!yo)await decir(chat,"🦜 Primero decime quién sos: /soy TuNombre");else if(!t)await decir(chat,"Escribí /muro y tu mensaje.");
-else{await muroAdd(s,yo,t,true);await tg("setMessageReaction",{chat_id:chat,message_id:m.message_id,reaction:[{type:"emoji",emoji:"👍"}]})}}
 else if(/^\/estado\b/i.test(txt))await decir(chat,await estado(s));
-else if(/^\/(start|ayuda)\b/i.test(txt))await decir(chat,"🦜 <b>Soy el Pajarito. Ordem e Birra.</b>\n1. /soy TuNombre (una sola vez)\n2. Del 1 al 10 tirá la foto del comprobante acá\n3. Chente confirma ✅\n/estado: quién pagó este mes\n/muro texto: escribir en la página\n\nrumbo-a-rio-2028.netlify.app");
+else if(/^\/(start|ayuda)\b/i.test(txt))await decir(chat,"🦜 <b>Soy el Pajarito. Ordem e Birra.</b>\n1. /soy TuNombre (una sola vez)\n2. Del 1 al 10 tirá la foto del comprobante acá\n3. Chente confirma ✅\n/estado: quién pagó este mes\n\nrumbo-a-rio-2028.netlify.app");
 else if(m.photo||m.document){const n=quien(m.caption)||yo;
 if(!n)await decir(chat,"🦜 Lindo comprobante. ¿De quién es? Escribí /soy TuNombre y mandalo de nuevo.",{reply_to_message_id:m.message_id});
 else{const p=await pagos(s),i=proxima(p[n],mesIdx()),key=`${chat}_${m.message_id}`;await s.setJSON("c/"+key,{n,i});

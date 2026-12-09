@@ -62,14 +62,6 @@ $('tk').innerHTML=F.map(f=>esc(f)+'<i>★</i>').join('').repeat(2);
 $('loro').addEventListener('click',e=>{fi++;say(F[fi%F.length]);pssst();boom(e.clientX,e.clientY);for(let i=0;i<4;i++)setTimeout(drop,i*120)});
 $('mbtn').addEventListener('click',e=>{e.stopPropagation();const on=$('menu').classList.toggle('on');$('mbtn').setAttribute('aria-expanded',on)});document.addEventListener('click',e=>{if(!e.target.closest('.menu'))$('menu').classList.remove('on')});
 render();cargar();setInterval(cargar,20000);
-const mn=$('mn'),mu=$('mu');G.forEach(([n])=>mn.add(new Option(n==='Narigon'?'Narigón':n,n)));mn.value=localStorage.getItem('yo')||'';
-const hora=ts=>new Date(ts).toLocaleString('es-AR',{day:'numeric',month:'numeric',hour:'2-digit',minute:'2-digit'});
-let mk='';const pinta=l=>{const k=l.map(m=>m.ts).join();if(k===mk)return;mk=k;const ab=mu.scrollHeight-mu.scrollTop-mu.clientHeight<40;
-mu.innerHTML=l.length?l.map(m=>`<p class="${m.n===mn.value?'yo':''}"><b>${esc(m.n)}${m.tg?' ✈️':''}<small>${hora(m.ts)}</small></b>${esc(m.t)}</p>`).join(''):'<p class="nada">Nadie dijo nada todavía. Rompé el hielo 🧊🍺</p>';if(ab||!pinta.ok){mu.scrollTop=mu.scrollHeight;pinta.ok=1}};
-const leer=async()=>{try{const r=await fetch('/api/muro',{cache:'no-store'});if(r.ok)pinta(await r.json())}catch(e){}};
-$('mf').onsubmit=async e=>{e.preventDefault();const n=mn.value,t=$('mt').value.trim();if(!n){mini('¿Y vos quién sos?');mn.focus();return}if(!t)return;localStorage.setItem('yo',n);
-try{const r=await fetch('/api/muro',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({n,t})});if(r.status===429){mini('Pará, loro. Esperá un toque.');return}if(!r.ok)throw 0;$('mt').value='';mu.scrollTop=1e9;pinta.ok=0;pinta(await r.json())}catch(e){mini('Se cortó la señal. Probá de nuevo.')}};
-mn.onchange=()=>{localStorage.setItem('yo',mn.value);mk='';leer()};leer();setInterval(leer,15000);
 setInterval(tick,250);tick();setInterval(drop,1100);const hero=document.querySelector('.hero');if(!reduce)for(let i=0;i<26;i++){const e=document.createElement('i');e.className='bb';const z=6+Math.random()*18;e.style.cssText=`left:${Math.random()*100}%;width:${z}px;height:${z}px;animation-duration:${6+Math.random()*8}s;animation-delay:${-Math.random()*12}s`;hero.appendChild(e)}setInterval(()=>{fi++;say(F[fi%F.length])},4000);
 
 const REVEAL=new Date('2027-01-01T03:01:00Z');

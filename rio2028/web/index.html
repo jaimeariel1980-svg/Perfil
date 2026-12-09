@@ -133,17 +133,6 @@ button:focus-visible{outline:4px solid var(--p);outline-offset:3px}
 .tgb a{background:#229ed9;color:#fff;text-decoration:none;font-weight:800;font-size:clamp(18px,2.6vw,24px);padding:14px 24px;border-radius:40px;box-shadow:0 6px 0 var(--b)}
 .tgb a+a{background:var(--b);box-shadow:0 6px 0 #000a}
 .inv{font-size:clamp(22px,3.4vw,32px);margin:28px 0 0}
-.muro{background:var(--g);padding:44px max(4vw,14px) 130px;text-align:center}
-.muro h2{margin:0 0 18px;font-size:clamp(48px,9vw,100px);line-height:.9;color:var(--y);text-shadow:4px 5px 0 var(--b)}
-.mu{max-width:720px;margin:auto;max-height:460px;overflow-y:auto;display:flex;flex-direction:column;gap:10px;padding:14px;background:#0002;border-radius:24px;text-align:left}
-.mu p{margin:0;max-width:85%;background:#fff;color:var(--b);border-radius:18px 18px 18px 4px;padding:8px 14px;font-size:17px;box-shadow:0 4px 0 #0003;overflow-wrap:anywhere}
-.mu p b{display:block;font-size:14px;color:var(--g)}.mu p small{opacity:.55;font-size:12px;margin-left:6px}
-.mu p.yo{align-self:flex-end;background:var(--y);border-radius:18px 18px 4px 18px}
-.mu .nada{align-self:center;background:none;box-shadow:none;color:#fff}
-#mf{max-width:720px;margin:14px auto 0;display:flex;gap:8px;flex-wrap:wrap}
-#mf select,#mf input{font:inherit;font-size:17px;border:0;border-radius:30px;padding:12px 16px;color:var(--b)}
-#mf input{flex:1;min-width:180px}#mf button{font:inherit;font-weight:800;font-size:18px;border:0;border-radius:30px;padding:0 24px;background:var(--y);color:var(--b);box-shadow:0 5px 0 var(--b);cursor:pointer;min-height:48px}
-.ojo{display:block;color:#fff;opacity:.8;margin-top:14px;font-size:14px}
 .bases{max-width:640px;margin:22px auto 0;text-align:left;font-size:15px;opacity:.85}
 .bases summary{cursor:pointer;text-align:center;list-style:none;text-decoration:underline;text-underline-offset:3px}.bases summary::-webkit-details-marker{display:none}
 .bases ol{background:#0003;border-radius:16px;padding:14px 14px 14px 34px;margin:10px 0 0;line-height:1.35}
@@ -189,10 +178,6 @@ button:focus-visible{outline:4px solid var(--p);outline-offset:3px}
 <section class="sec" id="banda"><h2>¿QUIÉN SE SUBE AL AVIÓN?</h2>
 <div class="score"><div id="cIn">0/9 adentro</div><div class="out" id="cOut">0 pollerudos</div><div id="cTot" style="background:var(--g);color:#fff">$0 en la vaquita</div></div>
 <div class="banda" id="lista"></div></section>
-<section class="muro" id="muro"><h2>LA CHARLA</h2>
-<div class="mu" id="mu"></div>
-<form id="mf" autocomplete="off"><select id="mn" aria-label="Quién sos"><option value="">¿Quién sos?</option></select><input id="mt" maxlength="280" placeholder="Escribí algo…" aria-label="Mensaje"><button>MANDAR</button></form>
-<small class="ojo">Sale también en el grupo de Telegram. En Telegram: <i>/muro tu mensaje</i>. Ojo: lo ve cualquiera con el link.</small></section>
 <div class="tick"><div id="tk"></div></div>
 <div class="mini" id="mini" aria-live="polite"><div class="bub" id="mbub"></div><span id="mloro"></span></div>
 <div class="dlg" id="dlg" role="dialog" aria-modal="true"><div class="box" id="box"></div></div>
