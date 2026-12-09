@@ -6,7 +6,11 @@ export const S=()=>getStore({name:"banda",consistency:"strong"});
 const ART=d=>new Date(d.getTime()-3*36e5);
 export const mesIdx=(d=new Date())=>{const a=ART(d);return(a.getUTCFullYear()-2027)*12+a.getUTCMonth()};
 export const dia=(d=new Date())=>ART(d).getUTCDate();
-export const monto=i=>(i%12==5||i%12==11)?80000:40000;
+export const BASE=30000;
+export const ag=i=>i%12==5||i%12==11;
+export async function tabla(s){return(await s.get("cfg/cuota",{type:"json"}))||[{d:0,v:BASE}]}
+export const base=(t,i)=>{let v=BASE;for(const x of t)if(i>=x.d)v=x.v;return v};
+export const monto=(t,i)=>ag(i)?Math.round(base(t,i)*1.5):base(t,i);
 const MS=["enero","febrero","marzo","abril","mayo","junio","julio","agosto","septiembre","octubre","noviembre","diciembre"];
 export const mes=i=>`${MS[i%12]} ${2027+Math.floor(i/12)}`;
 export const fmt=n=>"$"+n.toLocaleString("es-AR");

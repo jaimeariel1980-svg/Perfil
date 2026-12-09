@@ -29,7 +29,7 @@ return`<div class="card ${e}" data-k="${k}">${e?`<div class="stamp">${e=='adentr
 <div class="btns">${e=='adentro'?'<button class="si" data-a="cheers">¡Salud!</button>':e=='afuera'?'<button class="si" data-a="adentro">Me arrepentí, ME SUBO</button>':'<button class="si" data-a="adentro">ME SUBO</button><button class="no" data-a="bajo">me bajo</button>'}</div></div>`}).join('');
 $('cIn').textContent=`${i}/9 adentro`;$('cTot').textContent=`$${tot.toLocaleString('es-AR')} en la vaquita`;$('cOut').textContent=`${o} pollerudo${o==1?'':'s'}`;}
 
-async function cargar(){try{const r=await fetch('/api/banda',{cache:'no-store'});if(r.ok){const j=await r.json();st=j.e||{};pg=j.p||{};tot=j.total||0;render()}}catch(e){}}
+async function cargar(){try{const r=await fetch('/api/banda',{cache:'no-store'});if(r.ok){const j=await r.json();st=j.e||{};pg=j.p||{};tot=j.total||0;if(j.cuota)$('kCuota').textContent='$'+j.cuota.toLocaleString('es-AR');render()}}catch(e){}}
 async function guardar(n,estado){st[n]={estado,ts:Date.now()};render();try{const r=await fetch('/api/banda',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({nombre:n,estado})});if(!r.ok)throw 0;const j=await r.json();st=j.e||{};pg=j.p||{};tot=j.total||0;render()}catch(e){mini('Se cortó la señal. Probá de nuevo.')}}
 
 function boom(x,y,n=26){if(reduce)return;const C=['#ffdf00','#fff','#002776','#ff5fa8','#00c853'];for(let i=0;i<n;i++){const e=document.createElement('i');e.className='boom';e.style.cssText=`left:${x}px;top:${y}px;background:${C[i%5]};--x:${Math.random()*360-180}px;--y2:${Math.random()*-300+60}px`;document.body.appendChild(e);setTimeout(()=>e.remove(),950)}}
