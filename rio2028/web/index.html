@@ -115,6 +115,14 @@ button:focus-visible{outline:4px solid var(--p);outline-offset:3px}
 #teaser .q{font-size:clamp(70px,16vw,150px);color:#ffdf00;line-height:.8;letter-spacing:8px;animation:wob 1.8s ease-in-out infinite}
 #teaser p{margin:0;font-size:clamp(22px,4vw,36px);line-height:1.1}#teaser small{font-size:clamp(16px,2.4vw,22px);color:#ffdf00;opacity:.8}
 #teaser .clock .u{background:#1e1e1e;box-shadow:0 0 0 3px #ffdf0055}#teaser .clock .u:first-child{background:#1e1e1e}#teaser .clock .u b{color:#ffdf00}
+.viaje{background:var(--b);color:#fff;padding:46px max(4vw,14px) 50px;position:relative;overflow:hidden}
+.viaje h2{margin:0;font-size:clamp(28px,5vw,48px);color:#fff}.viaje .dias{font-size:clamp(90px,20vw,210px);line-height:.85;color:var(--y);text-shadow:5px 6px 0 #000a}
+.viaje .dias small{display:block;font-size:clamp(22px,4vw,40px);color:#fff;text-shadow:none}
+.avs{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:8px;max-width:900px;margin:30px auto 10px}
+@media(max-width:600px){.avs{grid-template-columns:repeat(5,minmax(0,1fr))}}
+.avs svg{width:100%;height:auto;animation:fly 2.4s ease-in-out infinite}.avs svg:nth-child(odd){animation-delay:.4s}
+@keyframes fly{50%{transform:translateY(-6px) rotate(-4deg)}}
+.usd{font-size:clamp(22px,3.6vw,34px)}.usd b{color:var(--y)}.usd small{display:block;font-size:15px;opacity:.7;margin-top:6px}
 @media(prefers-reduced-motion:reduce){*{animation:none!important}}
 </style></head><body>
 <div id="teaser" aria-live="polite"><img src="logo.svg" alt=""><div class="q">???</div><p>Algo se está cocinando.</p>
@@ -137,6 +145,8 @@ button:focus-visible{outline:4px solid var(--p);outline-offset:3px}
 </div>
 <div class="foamb"></div>
 </section>
+<section class="viaje"><h2>DESPEGAMOS EL 1/12/2028</h2><div class="dias"><span id="vDias">0</span><small>días para Río</small></div>
+<div class="avs" id="avs"></div><div class="usd" id="usd">Pasajes cubiertos: <b>0 de 9</b></div></section>
 <section class="reglas"><h2>DEL 1 AL 10</h2><div class="sub2">Todos los meses. Sin vueltas.</div>
 <div class="mes"><div class="z z1"><b>1 al 10</b>pagás</div><div class="z z2"><b>11 en adelante</b>pollerudo</div><div class="hoy" id="hoy">HOY</div></div>
 <div class="gr"><div><b>ENE</b></div><div><b>FEB</b></div><div><b>MAR</b></div><p>3 meses para pensarlo. Sumate cuando quieras y te ponés al día.</p></div>
