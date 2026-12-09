@@ -81,4 +81,6 @@ const REVEAL=new Date('2027-01-01T03:01:00Z');
 const tz2=()=>{const r=REVEAL-new Date();if(r<=0){if(tz.classList.contains('on')){tz.classList.add('bye');boom(innerWidth/2,innerHeight/2,60);for(let i=0;i<10;i++)setTimeout(drop,i*90);setTimeout(()=>tz.classList.remove('on','bye'),1300);say('¡ORDEM E BIRRA! Arrancó la primera cuota.')}return}
 const v={th:Math.floor(r/36e5),tm:Math.floor(r/6e4)%60,ts:Math.floor(r/1e3)%60};for(const k in v){const x=pad(v[k]);if(lt[k]!==x){$(k).textContent=x;pop($(k));lt[k]=x}}setTimeout(tz2,250)};
 if(new Date()<REVEAL&&location.hash!=='#chente'){tz.classList.add('on');tz2()}}
+if(Date.now()<REVEAL){$('reset').hidden=false;$('reset').onclick=async e=>{e.preventDefault();if(!confirm('¿Borrar todas las pruebas? Todos vuelven a cero.'))return;
+try{const r=await fetch('/api/banda',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({reset:true})});if(!r.ok)throw 0;await cargar();render();mini('Listo. Borrón y cuenta nueva 🍺')}catch(e){mini('No se pudo. Probá de nuevo.')}}}
 }
