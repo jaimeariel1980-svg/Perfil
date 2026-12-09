@@ -43,15 +43,17 @@ const can=()=>'<svg width="54" height="90" viewBox="0 0 80 140"><rect x="10" y="
 function drop(){if(reduce)return;const e=document.createElement('div');e.className='fall';e.innerHTML=can();e.style.left=Math.random()*96+'vw';e.style.setProperty('--r',(Math.random()*720-360)+'deg');e.style.animationDuration=(4+Math.random()*4)+'s';e.style.transform='scale('+(.6+Math.random()*.7)+')';document.body.appendChild(e);setTimeout(()=>e.remove(),9000)}
 
 function culpa(n,paso,btn){const [em,txt,si,no]=CULPA[paso];$('box').innerHTML=`<div class="em">${em}</div><p>${esc(n)}: ${txt}</p><button class="si" id="dSi">${si}</button><br><button class="no" id="dNo">${no}</button>`;$('dlg').classList.add('on');$('dSi').focus();
-$('dSi').onclick=()=>{$('dlg').classList.remove('on');pssst();const r=btn.getBoundingClientRect();boom(r.left+r.width/2,r.top);mini(`¡Eso, ${n}! Sabía que no eras pollerudo.`)};
-$('dNo').onclick=()=>{if(paso<2)return culpa(n,paso+1,btn);$('dlg').classList.remove('on');guardar(n,'afuera');trombon();mini(`${n} se bajó. POLLERUDO OFICIAL. Que lo sepa todo el grupo.`)}}
+$('dSi').onclick=()=>{huidas[n]=0;btn.style.transform='';$('dlg').classList.remove('on');pssst();const r=btn.getBoundingClientRect();boom(r.left+r.width/2,r.top);mini(`¡Eso, ${n}! Sabía que no eras pollerudo.`)};
+$('dNo').onclick=e=>{const d=e.currentTarget;if(!d.dataset.h){d.dataset.h=1;d.style.cssText=`position:relative;transition:transform .2s;transform:translate(${Math.random()*140-70}px,${Math.random()*40}px) rotate(${Math.random()*40-20}deg) scale(${.85-paso*.15})`;return}if(paso<2)return culpa(n,paso+1,btn);huidas[n]=0;$('dlg').classList.remove('on');guardar(n,'afuera');trombon();mini(`${n} se bajó. POLLERUDO OFICIAL. Que lo sepa todo el grupo.`)}}
 
-const HUYE=['¡Ey! ¿A dónde vas?','No te escapes, che.','Ese botón tiene miedo de vos.'];
-$('lista').addEventListener('pointerover',e=>{const b=e.target.closest('[data-a=bajo]');if(!b||e.pointerType!='mouse')return;const n=G[+b.closest('.card').dataset.k][0];huidas[n]=(huidas[n]||0)+1;if(huidas[n]>2){b.style.transform='';return}b.style.transform=`translate(${Math.random()*120-60}px,${Math.random()*-70-10}px) rotate(${Math.random()*30-15}deg)`;mini(HUYE[huidas[n]-1])});
-$('lista').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const n=G[+b.closest('.card').dataset.k][0],a=b.dataset.a,r=b.getBoundingClientRect();
+const HUYE=['¡Ey! ¿A dónde vas?','No te escapes, che.','Ese botón tiene miedo de vos.','Ni el botón quiere que te bajes.','Bueno, dale. Si tanto insistís…'];
+const salta=(b,k)=>{b.style.transition='transform .18s';b.style.transform=`translate(${Math.random()*160-80}px,${Math.random()*-90-20}px) rotate(${Math.random()*50-25}deg) scale(${Math.max(.55,1-k*.1)})`};
+const huye=(b,n)=>{const k=huidas[n]=(huidas[n]||0)+1;if(k>=HUYE.length){b.style.transform='';mini(HUYE[HUYE.length-1]);return false}salta(b,k);mini(HUYE[k-1]);return true};
+$('lista').addEventListener('pointerover',e=>{const b=e.target.closest('[data-a=bajo]');if(b&&e.pointerType=='mouse')huye(b,G[+b.closest('.card').dataset.k][0])});
+$('lista').addEventListener('click',e=>{const b=e.target.closest('button');if(!b){const c=e.target.closest('.card');if(c){mini(pick(P[G[+c.dataset.k][0]]));pssst()}return}const n=G[+b.closest('.card').dataset.k][0],a=b.dataset.a,r=b.getBoundingClientRect();
 if(a=='adentro'){guardar(n,'adentro');pssst();boom(r.left+r.width/2,r.top,40);for(let i=0;i<6;i++)setTimeout(drop,i*100);mini(`¡${n} ADENTRO! Esa lata ya es tuya.`)}
-else if(a=='cheers'){pssst();boom(r.left+r.width/2,r.top);mini(`¡Salud, ${n}!`)}
-else if(a=='bajo')culpa(n,0,b)});
+else if(a=='cheers'){pssst();boom(r.left+r.width/2,r.top);mini(pick(P[n]||[`¡Salud, ${n}!`]))}
+else if(a=='bajo'){if(!huye(b,n))culpa(n,0,b)}});
 $('dlg').addEventListener('keydown',e=>{if(e.key=='Escape')$('dlg').classList.remove('on')});
 
 function objetivo(n){if(n<T)return[T,'PRIMERA CUOTA EN'];const y=n.getFullYear(),m=n.getMonth();return n.getDate()<=10?[new Date(y,m,11),'CIERRA EL PAGO EN']:[new Date(y,m+1,1),'PRÓXIMA CUOTA EN']}
@@ -62,6 +64,16 @@ $('tk').innerHTML=F.map(f=>esc(f)+'<i>★</i>').join('').repeat(2);
 $('loro').addEventListener('click',e=>{fi++;say(F[fi%F.length]);pssst();boom(e.clientX,e.clientY);for(let i=0;i<4;i++)setTimeout(drop,i*120)});
 $('mbtn').addEventListener('click',e=>{e.stopPropagation();const on=$('menu').classList.toggle('on');$('mbtn').setAttribute('aria-expanded',on)});document.addEventListener('click',e=>{if(!e.target.closest('.menu'))$('menu').classList.remove('on')});
 render();cargar();setInterval(cargar,20000);
+const P={Gerk:['Gerk, ¿50? Mirá que el loro sabe contar.','Gerk, la cocina es tuya. La cuota también.','Gerk, en Río cocinás vos. Ya está decidido.'],Fa:['Fa, ¿50? Bueno… más o menos.','Fa, diez puntos en la cocina. Cero en puntualidad.','Fa, la feijoada te espera.'],Chente:['Chente anota todo. Hasta esto.','Con Chente no se jode.','Chente, el único que sabe dónde está la plata.'],Alki:['Alki, relaciones públicas. Muy públicas.','Alki, en Brasil no hay fuego. Relajá.','Alki, Copacabana te conoce de nombre.'],Maikel:['Maikel, el otro de relaciones públicas.','Maikel, practicá el portugués: obrigado.','Maikel, Ipanema no está lista.'],Gaita:['Gaita, el galán. Hace sombra.','Gaita sube la vara. Los demás, a la playa con remera.','Gaita, llevá protector. Por la cara.'],Narigon:['Narigón: chef de palabra. Huevos fritos, cero.','Narigón, ¿hoy cocinás? Mentira.','Narigón, el Gordon Ramsay del delivery.'],German:['¿German? ¿Alguien lo vio?','German apareció. Saquen foto.','German, aparecé aunque sea para pagar.'],Cacho:['Cacho, ya sé que vas a romper las pelotas.','Cacho, no protestes. Pagá.','Cacho tiene una queja. Siempre.']};
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+const dhoy=+new Date().toLocaleString('en-US',{timeZone:'America/Argentina/Buenos_Aires',day:'numeric'});
+const SEC={viaje:['Mirá cómo se llenan los aviones.','Cada lata cuenta. Cada día también.'],reglas:dhoy<=10?['Estamos en fecha. Pagá y quedate tranquilo.',dhoy==10?"Hoy es el último día. Tic, tac.":`Hoy es ${dhoy}. Te quedan ${10-dhoy} días. Tic, tac.`]:['Ya pasó el 10. Si no pagaste… pollerudo.','Fuera de fecha. El loro anota.'],pj:['Ese soy yo. Hablame por Telegram.','Tirame el comprobante. Yo me encargo.'],banda:['A ver… ¿quién se sube?','Tocá tu lata. Dale.']};
+const vio={};
+const io=new IntersectionObserver(es=>es.forEach(e=>{const k=e.target.dataset.sec;if(e.isIntersecting&&!vio[k]){vio[k]=1;setTimeout(()=>mini(pick(SEC[k])),600)}}),{threshold:[0,.4],rootMargin:"0px 0px -40% 0px"});
+[['viaje','.viaje'],['reglas','.reglas'],['pj','#pj'],['banda','#banda']].forEach(([k,q])=>{const el=document.querySelector(q);if(el){el.dataset.sec=k;io.observe(el)}});
+let quieto;const despierta=()=>{clearTimeout(quieto);quieto=setTimeout(()=>{if(!$('dlg').classList.contains('on'))mini(pick(['¿Te dormiste?','Che… ¿seguís ahí?','Mientras pensás, yo me tomo otra.',...F]));despierta()},25000)};
+['pointerdown','scroll','keydown'].forEach(t=>addEventListener(t,despierta,{passive:true}));despierta();
+$('mini').addEventListener('click',()=>{fi++;mini(F[fi%F.length]);pssst()});
 setInterval(tick,250);tick();setInterval(drop,1100);const hero=document.querySelector('.hero');if(!reduce)for(let i=0;i<26;i++){const e=document.createElement('i');e.className='bb';const z=6+Math.random()*18;e.style.cssText=`left:${Math.random()*100}%;width:${z}px;height:${z}px;animation-duration:${6+Math.random()*8}s;animation-delay:${-Math.random()*12}s`;hero.appendChild(e)}setInterval(()=>{fi++;say(F[fi%F.length])},4000);
 
 const REVEAL=new Date('2027-01-01T03:01:00Z');
