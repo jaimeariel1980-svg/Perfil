@@ -28,10 +28,12 @@ if(String(m.from.id)!==await s.get("cfg/chente"))await decir(chat,"🦜 La cuota
 else if(!v||v<1000)await decir(chat,"Escribí /cuota y el monto. Ej: /cuota 35000");
 else{const t=await tabla(s),d=Math.max(0,mesIdx()+1);const nt=t.filter(x=>x.d<d).concat([{d,v}]);await s.setJSON("cfg/cuota",nt);await decir(chat,`🦜 Nueva cuota desde ${mes(d)}: <b>${fmt(v)}</b> (aguinaldo ${fmt(Math.round(v*1.5))}). La inflación nos pegó, pero la birra no se negocia 🍺`)}}
 else if(/^\/estado\b/i.test(txt))await decir(chat,await estado(s));
-else if(/^\/(start|ayuda)\b/i.test(txt))await decir(chat,"🦜 <b>Ordem e Birra</b>\n1. /soy TuNombre (una sola vez)\n2. Del 1 al 10 tirá la foto del comprobante acá\n3. Chente confirma ✅\n/estado: quién pagó este mes\n\nrumbo-a-rio-2028.netlify.app");
+else if(/^\/(start|ayuda)\b/i.test(txt))await decir(chat,"🦜 <b>Soy el Pajarito. Ordem e Birra.</b>\n1. /soy TuNombre (una sola vez)\n2. Del 1 al 10 tirá la foto del comprobante acá\n3. Chente confirma ✅\n/estado: quién pagó este mes\n\nrumbo-a-rio-2028.netlify.app");
 else if(m.photo||m.document){const n=quien(m.caption)||yo;
 if(!n)await decir(chat,"🦜 Lindo comprobante. ¿De quién es? Escribí /soy TuNombre y mandalo de nuevo.",{reply_to_message_id:m.message_id});
 else{const p=await pagos(s),i=proxima(p[n],mesIdx()),key=`${chat}_${m.message_id}`;await s.setJSON("c/"+key,{n,i});
-await decir(chat,`🦜 Comprobante de <b>${n}</b> para ${mes(i)} (${fmt(monto(await tabla(s),i))}). Chente, ¿confirmás?`,{reply_to_message_id:m.message_id,reply_markup:{inline_keyboard:[[{text:"✅ Confirmar",callback_data:"ok|"+key},{text:"❌ Rechazar",callback_data:"no|"+key}]]}})}}
+const g=m.chat.type==="private"&&await s.get("cfg/chat");let dest=chat,rt=m.message_id;
+if(g){const f=await tg("forwardMessage",{chat_id:g,from_chat_id:chat,message_id:m.message_id});if(f.ok){dest=g;rt=f.result.message_id;await decir(chat,"🦜 Recibido. Se lo paso a Chente en el grupo.")}}
+await decir(dest,`🦜 Comprobante de <b>${n}</b> para ${mes(i)} (${fmt(monto(await tabla(s),i))}). Chente, ¿confirmás?`,{reply_to_message_id:rt,reply_markup:{inline_keyboard:[[{text:"✅ Confirmar",callback_data:"ok|"+key},{text:"❌ Rechazar",callback_data:"no|"+key}]]}})}}
 return ok()};
 export const config={path:"/api/telegram"};

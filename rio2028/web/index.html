@@ -123,6 +123,16 @@ button:focus-visible{outline:4px solid var(--p);outline-offset:3px}
 .avs svg{width:100%;height:auto;animation:fly 2.4s ease-in-out infinite}.avs svg:nth-child(odd){animation-delay:.4s}
 @keyframes fly{50%{transform:translateY(-6px) rotate(-4deg)}}
 .usd{font-size:clamp(22px,3.6vw,34px)}.usd b{color:var(--y)}.usd small{display:block;font-size:15px;opacity:.7;margin-top:6px}
+.pj{background:var(--y);color:var(--b);padding:44px max(4vw,14px) 50px;text-align:center}
+.pj h2{margin:0;font-size:clamp(44px,9vw,100px);line-height:.9;color:var(--g);text-shadow:4px 5px 0 var(--b)}
+.pj .sub2{font-size:clamp(20px,3vw,28px);margin:8px 0 0}
+.pjimg{width:clamp(120px,22vw,190px);animation:pjb 2.4s ease-in-out infinite}
+@keyframes pjb{50%{transform:translateY(-10px) rotate(-6deg)}}
+.pasos div:nth-child(4){background:var(--g)}
+.tgb{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:26px}
+.tgb a{background:#229ed9;color:#fff;text-decoration:none;font-weight:800;font-size:clamp(18px,2.6vw,24px);padding:14px 24px;border-radius:40px;box-shadow:0 6px 0 var(--b)}
+.tgb a+a{background:var(--b);box-shadow:0 6px 0 #000a}
+.inv{font-size:clamp(22px,3.4vw,32px);margin:28px 0 0}
 .bases{max-width:640px;margin:22px auto 0;text-align:left;font-size:15px;opacity:.85}
 .bases summary{cursor:pointer;text-align:center;list-style:none;text-decoration:underline;text-underline-offset:3px}.bases summary::-webkit-details-marker{display:none}
 .bases ol{background:#0003;border-radius:16px;padding:14px 14px 14px 34px;margin:10px 0 0;line-height:1.35}
@@ -160,6 +170,11 @@ button:focus-visible{outline:4px solid var(--p);outline-offset:3px}
 <li>Desde abril, 3 meses seguidos sin pagar: baja automática.</li>
 <li>Lo puesto no se reintegra. Queda para los pibes y brindamos por vos.</li>
 </ol></details></section>
+<section class="pj" id="pj"><img src="logo.svg" alt="" class="pjimg"><h2>TODO PASA POR EL PAJARITO</h2>
+<div class="sub2">Vive en Telegram. Le tirás el comprobante y él anota.</div>
+<div class="how pasos"><div><b>1</b>Bajate Telegram</div><div><b>2</b>Escribile <i>/soy TuNombre</i></div><div><b>3</b>Del 1 al 10, foto del comprobante</div><div><b>✅</b>Chente confirma y esta página se actualiza sola</div></div>
+<div class="tgb"><a href="https://telegram.org/dl" target="_blank" rel="noopener">BAJATE TELEGRAM</a><a id="pjLink" href="#" target="_blank" rel="noopener" hidden>HABLALE AL PAJARITO 🦜</a></div>
+<p class="inv">¿Te subís? Son 9 lugares. <b>No seas pollera.</b></p></section>
 <section class="sec" id="banda"><h2>¿QUIÉN SE SUBE AL AVIÓN?</h2>
 <div class="score"><div id="cIn">0/9 adentro</div><div class="out" id="cOut">0 pollerudos</div><div id="cTot" style="background:var(--g);color:#fff">$0 en la vaquita</div></div>
 <div class="banda" id="lista"></div></section>
