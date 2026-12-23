@@ -1,5 +1,5 @@
 import { S,tg,REVEAL } from "./common.mjs";
-const U="https://rumbo-a-rio-2028.netlify.app";
+const U="https://algo-se-esta-cocinando.netlify.app";
 async function subir(m,campos,archivo){const fd=new FormData();for(const[k,v]of Object.entries(campos))fd.append(k,typeof v==="string"?v:JSON.stringify(v));
 fd.append("f",await(await fetch(U+"/"+archivo)).blob(),archivo);return(await fetch(`https://api.telegram.org/bot${process.env.TG_TOKEN}/${m}`,{method:"POST",body:fd})).json()}
 const foto=(g,a)=>Promise.all([g&&subir("setChatPhoto",{chat_id:g,photo:"attach://f"},a).catch(()=>{}),subir("setMyProfilePhoto",{photo:{type:"static",photo:"attach://f"}},a.replace("-grupo","")).catch(()=>{})]);

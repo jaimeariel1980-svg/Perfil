@@ -37,7 +37,7 @@ if(String(m.from.id)!==await s.get("cfg/chente"))await decir(chat,"🦜 La cuota
 else if(!v||v<1000)await decir(chat,"Escribí /cuota y el monto. Ej: /cuota 35000");
 else{const t=await tabla(s),d=Math.max(0,mesIdx()+1);const nt=t.filter(x=>x.d<d).concat([{d,v}]);await s.setJSON("cfg/cuota",nt);await decir(chat,`🦜 Nueva cuota desde ${mes(d)}: <b>${fmt(v)}</b> (aguinaldo ${fmt(Math.round(v*1.5))}). La inflación nos pegó, pero la birra no se negocia 🍺`)}}
 else if(/^\/estado\b/i.test(txt))await decir(chat,await estado(s));
-else if(/^\/(start|ayuda)\b/i.test(txt))await decir(chat,Date.now()<REVEAL?"🦜 …\nAlgo se está cocinando. Paciencia.\nNo seas pollera.":"🦜 <b>Soy el Pajarito. Ordem e Birra.</b>\n1. /soy TuNombre (una sola vez)\n2. Del 1 al 10 tirá la foto del comprobante acá\n3. Chente confirma ✅\n/estado: quién pagó este mes\n\nrumbo-a-rio-2028.netlify.app");
+else if(/^\/(start|ayuda)\b/i.test(txt))await decir(chat,Date.now()<REVEAL?"🦜 …\nAlgo se está cocinando. Paciencia.\nNo seas pollera.":"🦜 <b>Soy el Pajarito. Ordem e Birra.</b>\n1. /soy TuNombre (una sola vez)\n2. Del 1 al 10 tirá la foto del comprobante acá\n3. Chente confirma ✅\n/estado: quién pagó este mes\n\nalgo-se-esta-cocinando.netlify.app");
 else if(m.photo||m.document){const n=quien(m.caption)||yo||quien([m.from.first_name,m.from.last_name,m.from.username].join(" "));
 if(n){if(!yo)await s.set("u/"+m.from.id,n);await pedir(s,n,chat,m.message_id,m.chat.type)}
 else{await s.setJSON(`q/${chat}_${m.message_id}`,{f:m.from.id,t:m.chat.type});const k=`${chat}_${m.message_id}`;const B=N.map(x=>({text:x,callback_data:`soy|${x}|${k}`}));
