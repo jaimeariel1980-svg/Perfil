@@ -1,3 +1,4 @@
+import { responder,intent } from "../lib/info.mjs";
 import { REVEAL,dia,N,S,tg,pagos,estados,mesIdx,monto,tabla,ag,mes,fmt,secreto,proxima,quien } from "../lib/common.mjs";
 const SI=["Esa lata ya es tuya 🍺","Copacabana te espera, ídolo.","Así se hace, nada de pollerudo.","El loro está orgulloso. Un poco borracho, pero orgulloso."];
 const CH=["🦜 ¿Me llamaban? Estaba tomando una birra.","🦜 Presente. Ordem e Birra.","🦜 Yo solo anoto. Los chismes no son lo mío. Bueno, un poco.","🦜 Del 1 al 10 se paga. Lo demás, charlen tranquilos.","🦜 ¿Alguien dijo Copacabana?","🦜 Mirá cómo vamos 👉 https://algo-se-esta-cocinando.netlify.app","🦜 No seas pollera.","🦜 Acá estoy. Un poco borracho, pero estoy."];
@@ -32,7 +33,7 @@ const tb=await tabla(s),n=(await pagos(s))[pend.n].length;
 t=`✅ <b>${pend.n}</b> pagó ${mes(pend.i)} (${fmt(monto(tb,pend.i))}). Lleva ${n}/24. ${r(SI)}\n\n🍺 La vaquita creció. Mirá cuánto 👉 https://algo-se-esta-cocinando.netlify.app`}
 else t=`❌ Comprobante de ${pend.n} rechazado por Chente. Revisalo y mandalo de nuevo.`;
 await tg("editMessageText",{chat_id:q.message.chat.id,message_id:q.message.message_id,text:t,parse_mode:"HTML"});return ok()}
-const m=up.message;if(!m)return ok();const chat=m.chat.id,txt=(m.text||m.caption||"").trim().replace(/^(soy\s+\S+|cuota\s+[\d.]+|tesorero|estado|ayuda)$/i,"/$1");
+const m=up.message;if(!m)return ok();const chat=m.chat.id,txt=(m.text||m.caption||"").trim().replace(/^(soy\s+\S+|cuota(\s+[\d.]+)?|gasto\s+-?[\d.]+.*|tesorero|estado|ayuda|saldo|gastos|yo|viaje)$/i,"/$1");
 if(m.chat.type!=="private")await s.set("cfg/chat",String(chat));
 if(m.chat.type==="private"&&/^\/?bienvenida$/i.test(txt))m.new_chat_members=[{...m.from,prueba:1}];
 if(m.new_chat_members){const h=m.new_chat_members.filter(u=>!u.is_bot),prueba=h[0]?.prueba;if(!h.length)return ok();
@@ -45,19 +46,25 @@ return ok()}
 const yo=await s.get("u/"+m.from.id);
 if(/^\/soy\b/i.test(txt)){const n=quien(txt.replace(/^\/soy(@\w+)?/i,""));if(!n)await decir(chat,`¿Quién? Escribí /soy y tu nombre: ${N.join(", ")}`);else{await s.set("u/"+m.from.id,n);await decir(chat,`🦜 Anotado: sos <b>${n}</b>. Ahora tirá los comprobantes acá.`)}}
 else if(/^\/tesorero\b/i.test(txt)){const{modified}=await s.set("cfg/chente",String(m.from.id),{onlyIfNew:true});await decir(chat,modified?"🦜 Tesorero registrado. Vos confirmás los pagos.":"Ya hay tesorero, máquina.")}
+else if(/^\/(saldo|gastos|yo|viaje|cuota)\s*$/i.test(txt))await decir(chat,Date.now()<REVEAL?"🦜 …\nAlgo se está cocinando. Paciencia.":await responder(s,txt.slice(1).toLowerCase().trim(),yo));
+else if(/^\/gasto\b/i.test(txt)){const mm=txt.match(/^\/gasto\s+(-?[\d.]+)\s*(.*)$/i),v=mm?parseInt(mm[1].replace(/\./g,""),10):0;
+if(String(m.from.id)!==await s.get("cfg/chente"))await decir(chat,"🦜 Los gastos los anota solo Chente.");
+else if(!v)await decir(chat,"Escribí: gasto 250000 pasajes Gerk");
+else{await s.setJSON(`g/${Date.now()}`,{m:v,d:mm[2].trim(),ts:Date.now()});await decir(chat,`🧾 Anotado: ${fmt(v)}${mm[2]?` · ${mm[2].trim().replace(/[<>&]/g,"")}`:""}.\n\n`+await responder(s,"saldo"))}}
 else if(/^\/cuota\b/i.test(txt)){const v=parseInt(txt.replace(/\D/g,""),10);
 if(String(m.from.id)!==await s.get("cfg/chente"))await decir(chat,"🦜 La cuota la cambia solo Chente, pícaro.");
 else if(!v||v<1000)await decir(chat,"Escribí /cuota y el monto. Ej: /cuota 35000");
 else{const t=await tabla(s),d=Math.max(0,mesIdx()+1);const nt=t.filter(x=>x.d<d).concat([{d,v}]);await s.setJSON("cfg/cuota",nt);await decir(chat,`🦜 Nueva cuota desde ${mes(d)}: <b>${fmt(v)}</b> (aguinaldo ${fmt(Math.round(v*1.5))}). La inflación nos pegó, pero la birra no se negocia 🍺`)}}
-else if(/^\/estado\b/i.test(txt))await decir(chat,await estado(s));
-else if(/^\/(start|ayuda)\b/i.test(txt))await decir(chat,Date.now()<REVEAL?"🦜 …\nAlgo se está cocinando. Paciencia.\nNo seas pollera.":"🦜 <b>Soy el Pajarito. Ordem e Birra.</b>\n1. /soy TuNombre (una sola vez)\n2. Del 1 al 10 tirá la foto del comprobante acá\n3. Chente confirma ✅\n/estado: quién pagó este mes\n\nalgo-se-esta-cocinando.netlify.app");
+else if(/^\/estado\b/i.test(txt))await decir(chat,Date.now()<REVEAL?"🦜 …\nAlgo se está cocinando. Paciencia.":await responder(s,"estado"));
+else if(/^\/(start|ayuda)\b/i.test(txt))await decir(chat,Date.now()<REVEAL?"🦜 …\nAlgo se está cocinando. Paciencia.\nNo seas pollera.":"🦜 <b>Soy el Pajarito. Ordem e Birra.</b>\n\n1. <b>soy</b> TuNombre (una sola vez)\n2. Del 1 al 10 tirá la foto del comprobante acá\n3. Chente confirma ✅\n\n<b>Preguntame:</b>\n• <b>estado</b>: quién pagó y quién debe\n• <b>saldo</b>: cuánta plata hay\n• <b>yo</b>: cuánto llevás vos\n• <b>gastos</b>: en qué se gastó\n• <b>cuota</b> · <b>viaje</b>\nO nombrame: \"pajarito, ¿quién falta pagar?\"\n\nalgo-se-esta-cocinando.netlify.app");
 else if(m.photo||m.document){const n=quien(m.caption)||yo||quien([m.from.first_name,m.from.last_name,m.from.username].join(" "));
 const kw=/comprob|pago|pagu[eé]|cuota|transf/i.test(m.caption||""),pdf=/pdf/i.test(m.document?.mime_type||""),cu=mesIdx(),ya=n&&(await pagos(s))[n]?.includes(cu);
 if(!(kw||pdf||m.chat.type==="private"||(Date.now()>=REVEAL&&dia()<=12&&!ya)))return ok();
 if(n){if(!yo)await s.set("u/"+m.from.id,n);await pedir(s,n,chat,m.message_id,m.chat.type,m.from.id)}
 else{await s.setJSON(`q/${chat}_${m.message_id}`,{f:m.from.id,t:m.chat.type});const k=`${chat}_${m.message_id}`;const B=N.map(x=>({text:x,callback_data:`soy|${x}|${k}`}));
 await decir(chat,"🦜 Lindo comprobante. ¿Quién sos? Tocá tu nombre (una sola vez y te recuerdo).",{reply_to_message_id:m.message_id,reply_markup:{inline_keyboard:[B.slice(0,3),B.slice(3,6),B.slice(6)]}})}}
-else if(txt&&m.chat.type!=="private"){if(/\b(pajarito|loro|lorito)\b/i.test(txt))await decir(chat,Date.now()<REVEAL?r(["🦜 …","🦜 Shhh. Algo se está cocinando.","🦜 Todavía no puedo hablar.","🦜 Paciencia, pollera."]):r(CH),{reply_to_message_id:m.message_id});
+else if(txt){const nom=/\b(pajarito|loro|lorito)\b/i.test(txt),k=intent(txt);
+if(nom||m.chat.type==="private"||(k&&txt.includes("?")))await decir(chat,Date.now()<REVEAL?r(["🦜 …","🦜 Shhh. Algo se está cocinando.","🦜 Todavía no puedo hablar.","🦜 Paciencia, pollera."]):k?await responder(s,k,yo):nom?r(CH):"🦜 No te entendí. Escribí ayuda.",{reply_to_message_id:m.message_id});
 else if(/\b(birras?|cervezas?|chopp?s?|caipirinhas?)\b/i.test(txt))await tg("setMessageReaction",{chat_id:chat,message_id:m.message_id,reaction:[{type:"emoji",emoji:"🍾"}]})}
 return ok()};
 export const config={path:"/api/telegram"};

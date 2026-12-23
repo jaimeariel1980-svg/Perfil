@@ -4,7 +4,7 @@ const G=[['Gerk','Cocina 10 puntos. Cumple 50, más o menos'],['Fa','Cocina 10 p
 const F=['¡Bora, galera!','Del 1 al 10 se paga. Sin excusas.','Pollerudo el que no paga.','Birra que no se paga acá, no se toma allá.','Cacho, ya sé que vas a romper las pelotas.','Gerk y Fa: la cocina es suya, la cuota también.','¡Feliz 50, Gerk! ¡Feliz 50, Fa! Bueno, más o menos.','Chente anota todo. Todo.','German, si leés esto: aparecé, aunque sea para pagar.','Narigón: chef de palabra. Huevos fritos, cero.','Gaita sube la vara. El resto la baja.','Alki y Maikel: relaciones públicas en Copacabana.','En Brasil no se prende fuego. Se toma birra.','Copacabana nos espera.','Ordem e Birra.'];
 const CULPA=[['🍺','¿Te bajás? ¿En serio? La birra en Copacabana está a 2 grados.','No, perdón. ME QUEDO','Sí, me bajo'],['🏖️','Vas a ver las fotos de la playa desde el sillón. Mirando Netflix. Muy pollera.','Bueno, ME QUEDO','Sí, igual me bajo'],['🐔','Última chance. Si apretás, te ganás la pollera oficial para siempre. Queda en la página.','ME QUEDO, CARAJO','Acepto la pollera']];
 const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
-let st={},pg={},tot=0,usd=0,fi=0,last={},huidas={};
+let st={},pg={},tot=0,gas=0,usd=0,fi=0,last={},huidas={};
 const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
 const pop=el=>{el.classList.remove('pop');void el.offsetWidth;el.classList.add('pop')};
 const say=t=>{$('bub').textContent=t;pop($('bub'))};
@@ -33,9 +33,9 @@ let i=0,o=0;
 $('lista').innerHTML=G.map(([n,r],k)=>{const e=st[n]?.estado||'';e=='adentro'&&i++;e=='afuera'&&o++;
 return`<div class="card ${e}" data-k="${k}">${e?`<div class="stamp">${e=='adentro'?'ADENTRO':'POLLERUDO'}</div>`:''}${lata(e)}<div class="nom">${esc(n)}</div><div class="rol">${e=='afuera'?'se bajó':esc(r)}</div>${(pg[n]||[]).length?`<div class="rol" style="color:#fff">🍺 ${(pg[n]||[]).length}/24 cuotas</div>`:''}
 <div class="btns">${e=='adentro'?'<button class="si" data-a="cheers">¡Salud!</button><button class="no" data-a="bajo">me bajo</button>':e=='afuera'?'<button class="si" data-a="adentro">Me arrepentí, ME SUBO</button>':'<button class="si" data-a="adentro">ME SUBO</button><button class="no" data-a="bajo">me bajo</button>'}</div></div>`}).join('');
-$('cIn').textContent=`${i}/9 adentro`;$('cTot').textContent=`$${tot.toLocaleString('es-AR')} en la vaquita`;$('cOut').textContent=`${o} pollerudo${o==1?'':'s'}`;}
+$('cIn').textContent=`${i}/9 adentro`;$('cTot').textContent=`$${(tot-gas).toLocaleString('es-AR')} en la vaquita`;$('cOut').textContent=`${o} pollerudo${o==1?'':'s'}`;}
 
-async function cargar(){try{const r=await fetch('/api/banda',{cache:'no-store'});if(r.ok){const j=await r.json();st=j.e||{};pg=j.p||{};tot=j.total||0;usd=j.usd||0;if(j.bot){$('pjLink').href='https://t.me/'+j.bot;$('pjLink').hidden=false}if(j.cuota)$('kCuota').textContent='$'+j.cuota.toLocaleString('es-AR');render()}}catch(e){}}
+async function cargar(){try{const r=await fetch('/api/banda',{cache:'no-store'});if(r.ok){const j=await r.json();st=j.e||{};pg=j.p||{};tot=j.total||0;gas=j.gastado||0;usd=j.usd||0;if(j.bot){$('pjLink').href='https://t.me/'+j.bot;$('pjLink').hidden=false}if(j.cuota)$('kCuota').textContent='$'+j.cuota.toLocaleString('es-AR');render()}}catch(e){}}
 async function guardar(n,estado){st[n]={estado,ts:Date.now()};render();try{const r=await fetch('/api/banda',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({nombre:n,estado})});if(!r.ok)throw 0;const j=await r.json();st=j.e||{};pg=j.p||{};tot=j.total||0;render()}catch(e){mini('Se cortó la señal. Probá de nuevo.')}}
 
 function boom(x,y,n=26){if(reduce)return;const C=['#ffdf00','#fff','#002776','#ff5fa8','#00c853'];for(let i=0;i<n;i++){const e=document.createElement('i');e.className='boom';e.style.cssText=`left:${x}px;top:${y}px;background:${C[i%5]};--x:${Math.random()*360-180}px;--y2:${Math.random()*-300+60}px`;document.body.appendChild(e);setTimeout(()=>e.remove(),950)}}

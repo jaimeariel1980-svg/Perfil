@@ -11,6 +11,6 @@ const w=await tg("setWebhook",{url,secret_token:secreto(),allowed_updates:["mess
 await tg("setMyName",{name:"El Pajarito 🦜"});
 await perfil(enMisterio());
 await s0.delete("cfg/bot");
-await tg("setMyCommands",{commands:[{command:"soy",description:"Decí quién sos: /soy Nombre"},{command:"estado",description:"Quién pagó este mes"},{command:"ayuda",description:"Cómo funciona"},{command:"tesorero",description:"Solo Chente, una vez"},{command:"cuota",description:"Solo Chente: cambiar la cuota"}]});
+await tg("setMyCommands",{commands:[{command:"soy",description:"Decí quién sos: /soy Nombre"},{command:"estado",description:"Quién pagó este mes"},{command:"saldo",description:"Cuánta plata hay"},{command:"yo",description:"Cuánto llevás vos"},{command:"gastos",description:"En qué se gastó"},{command:"ayuda",description:"Cómo funciona"},{command:"tesorero",description:"Solo Chente, una vez"},{command:"cuota",description:"Solo Chente: cambiar la cuota"}]});
 return new Response(w.ok?"🦜 El Pajarito está conectado. Ya podés usarlo en el grupo.":"Error: "+JSON.stringify(w),{headers:{"content-type":"text/plain; charset=utf-8"}})};
 export const config={path:"/api/setup"};
