@@ -1,5 +1,5 @@
 import { responder,intent } from "../lib/info.mjs";
-import { charlar } from "../lib/ia.mjs";
+import { charlar,anotar } from "../lib/ia.mjs";
 import { REVEAL,dia,N,S,tg,pagos,estados,mesIdx,monto,tabla,ag,mes,fmt,secreto,proxima,quien } from "../lib/common.mjs";
 const SI=["Esa lata ya es tuya 🍺","Copacabana te espera, ídolo.","Así se hace, nada de pollerudo.","El loro está orgulloso. Un poco borracho, pero orgulloso."];
 const CH=["🦜 ¿Me llamaban? Estaba tomando una birra.","🦜 Presente. Ordem e Birra.","🦜 Yo solo anoto. Los chismes no son lo mío. Bueno, un poco.","🦜 Del 1 al 10 se paga. Lo demás, charlen tranquilos.","🦜 ¿Alguien dijo Copacabana?","🦜 Mirá cómo vamos 👉 https://algo-se-esta-cocinando.netlify.app","🦜 No seas pollera.","🦜 Acá estoy. Un poco borracho, pero estoy."];
@@ -64,8 +64,10 @@ if(!(kw||pdf||m.chat.type==="private"||(Date.now()>=REVEAL&&dia()<=12&&!ya)))ret
 if(n){if(!yo)await s.set("u/"+m.from.id,n);await pedir(s,n,chat,m.message_id,m.chat.type,m.from.id)}
 else{await s.setJSON(`q/${chat}_${m.message_id}`,{f:m.from.id,t:m.chat.type});const k=`${chat}_${m.message_id}`;const B=N.map(x=>({text:x,callback_data:`soy|${x}|${k}`}));
 await decir(chat,"🦜 Lindo comprobante. ¿Quién sos? Tocá tu nombre (una sola vez y te recuerdo).",{reply_to_message_id:m.message_id,reply_markup:{inline_keyboard:[B.slice(0,3),B.slice(3,6),B.slice(6)]}})}}
-else if(txt){const nom=/\b(pajarito|loro|lorito)\b/i.test(txt),k=intent(txt);
-if(nom||m.chat.type==="private"||(k&&txt.includes("?")))await decir(chat,Date.now()<REVEAL?r(["🦜 …","🦜 Shhh. Algo se está cocinando.","🦜 Todavía no puedo hablar.","🦜 Paciencia, pollera."]):k?await responder(s,k,yo):((x=>x&&"🦜 "+x.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;"))(await charlar(s,yo||m.from.first_name,txt,m.from.id))||(nom?r(CH):"🦜 No te entendí. Escribí ayuda.")),{reply_to_message_id:m.message_id});
-else if(/\b(birras?|cervezas?|chopp?s?|caipirinhas?)\b/i.test(txt))await tg("setMessageReaction",{chat_id:chat,message_id:m.message_id,reaction:[{type:"emoji",emoji:"🍾"}]})}
+else if(txt){const nom=/\b(pajarito|loro|lorito)\b/i.test(txt),k=intent(txt),pre=Date.now()<REVEAL,yo2=yo||m.from.first_name||"Alguien",esc=x=>x&&"🦜 "+x.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
+if(!pre&&m.chat.type!=="private")await anotar(s,yo2,txt);
+if(nom||m.chat.type==="private"||(k&&txt.includes("?")))await decir(chat,pre?r(["🦜 …","🦜 Shhh. Algo se está cocinando.","🦜 Todavía no puedo hablar.","🦜 Paciencia, pollera."]):k?await responder(s,k,yo):(esc(await charlar(s,yo2,txt))||(nom?r(CH):"🦜 No te entendí. Escribí ayuda.")),{reply_to_message_id:m.message_id});
+else{if(/\b(birras?|cervezas?|chopp?s?|caipirinhas?)\b/i.test(txt))await tg("setMessageReaction",{chat_id:chat,message_id:m.message_id,reaction:[{type:"emoji",emoji:"🍾"}]});
+if(!pre&&m.chat.type!=="private"){const x=esc(await charlar(s,yo2,txt,true));if(x)await decir(chat,x)}}}
 return ok()};
 export const config={path:"/api/telegram"};
