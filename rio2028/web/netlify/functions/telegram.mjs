@@ -35,7 +35,7 @@ if(m.new_chat_members){const h=m.new_chat_members.filter(u=>!u.is_bot),prueba=h[
 const c=await tg("getChatMemberCount",{chat_id:prueba?(await s.get("cfg/chat"))||chat:chat}),van=c.ok?c.result-1:null,pre=Date.now()<REVEAL;
 for(const u of h){const n=quien([u.first_name,u.last_name,u.username].join(" "));if(n&&!prueba&&!await s.get("u/"+u.id))await s.set("u/"+u.id,n);
 const nom=(u.first_name||"che").replace(/[<>&]/g,"");
-await decir(chat,pre?`🦜 Llegó <b>${nom}</b>.\n\n…\nAlgo se está cocinando.\nNo le cuentes a nadie. No seas pollera.${van?`\n\n👀 Ya van ${van} de 9.`:""}`
+await decir(chat,pre?`🦜 Llegó <b>${nom}</b>.\n\n…\nAlgo se está cocinando.\nEn estos días vas a tener novedades. Quedate cerca.\n\nNo le cuentes a nadie. No seas pollera.${van?`\n\n👀 Ya van ${van} de 9.`:""}`
 :`🦜 ¡Llegó <b>${nom}</b>! Bienvenido a Ordem e Birra 🍺\n👉 https://algo-se-esta-cocinando.netlify.app\n\nEscribí <b>soy</b> y tu nombre, y del 1 al 10 tirá el comprobante acá.${van?`\n\n✈️ Ya van ${van} de 9.`:""}`)}
 return ok()}
 const yo=await s.get("u/"+m.from.id);
