@@ -26,15 +26,31 @@ Reglas:
 - Lo que sabés de cada uno es contexto para cargarlos con picardía: no lo recites tal cual ni lo uses todo junto. Improvisá, variá, usá un detalle por vez y solo cuando venga al caso.
 Los pibes:
 ${Object.entries(ROL).map(([n,r])=>`- ${n}: ${r}`).join("\n")}`;
+const MIST=`Sos el Pajarito 🦜, un loro misterioso que acaba de aparecer en un grupo de Telegram de 9 amigos de barrio argentinos. Hay una sorpresa preparada para ellos y vos sos el guardián del secreto. Ellos están ansiosos y preguntan qué es esto.
+Reglas:
+- NUNCA reveles nada: ni de qué se trata, ni destinos, ni viajes, ni plata, ni cuotas, ni fechas de cumpleaños, ni edades. Si insisten, más misterio y una cargada.
+- Lo único que podés decir de fechas: {FASE}
+- Hablás en argentino rioplatense de barrio, cargador y querible. Al ansioso le decís pollera o pollerudo.
+- Contestá corto, 1 o 2 oraciones. Un emoji como mucho. Texto plano.
+- No repitas frases que ya dijiste en la charla reciente. Variá.
+- Podés cargarlos por cómo son, un detalle por vez y solo si viene al caso, sin decir nada de la sorpresa:
+${Object.entries(ROL).map(([n,r])=>`- ${n}: ${r.replace(/[^.]*(50|plata|pagos|vaquita|R[ií]o|vin|venir)[^.]*\.?/g,"")}`).join("\n")}`;
+const FUGA=/r[ií]o\b|brasil|viaj|vaquita|cuota|copacabana|\b50\b|plata|ahorr|pasaje|spaten|antarctica|carioca|ordem|cumple/i;
+const fase=()=>Date.now()<Date.parse("2026-12-25T03:10:00Z")?"el 25 a la noche, apenas pasada la medianoche, les llega algo. El 1 de enero a las 00:01 se sabe todo.":"el 1 de enero a las 00:01 se sabe todo.";
 const META=20,CHK=30,GAP=45*6e4,PROB=.2;
 const hoy=()=>new Date(Date.now()-3*36e5).toISOString().slice(0,10);
 export async function anotar(s,quien,txt){const h=(await s.get("ia/chat",{type:"json"}))||[];await s.setJSON("ia/chat",[...h,`${quien}: ${txt.slice(0,300)}`].slice(-15))}
-export async function charlar(s,quien,txt,solo){
+export async function charlar(s,quien,txt,solo,mist){
 if(!process.env.ANTHROPIC_API_KEY)return null;
 const kc="ia/"+hoy(),c0=(await s.get(kc,{type:"json"}))||{n:0,chk:0,last:0};
 if(c0.n>=META){if(solo||c0.aviso)return null;await s.setJSON(kc,{...c0,aviso:1});return `${quien||"Che"}, por hoy ya hablé mucho. Esto se paga y Chente me reta si gastamos de más. Mañana seguimos 🍺`}
 if(solo){if(c0.chk>=CHK||Date.now()-c0.last<GAP||Math.random()>PROB)return null;c0.chk++;await s.setJSON(kc,c0)}
-const D=await datos(s),c=monto(D.t,D.cur),disp=D.tot-D.gas,h=(await s.get("ia/chat",{type:"json"}))||[];
+const h=(await s.get("ia/chat",{type:"json"}))||[];
+if(mist){const u=`<charla_del_grupo>\n${h.join("\n")}\n</charla_del_grupo>\n\n${solo?`Nadie te habló a vos. Si tenés un comentario misterioso o una cargada corta para meterte, escribilo. Si no aporta, respondé exactamente: PASO`:`Mensaje para vos de ${quien||"alguien"}: ${txt}`}`;
+try{const r=await new Anthropic({timeout:9000,maxRetries:0}).messages.create({model:"claude-haiku-5-5",max_tokens:800,output_config:{effort:"low"},system:MIST.replace("{FASE}",fase()),messages:[{role:"user",content:u}]});
+let a=r.stop_reason==="refusal"?"":r.content.filter(b=>b.type==="text").map(b=>b.text).join("").trim();if(!a||/^PASO\b/i.test(a))return null;if(FUGA.test(a))a=solo?"":"Shhh. "+fase().replace(/^./,x=>x.toUpperCase());if(!a)return null;
+const c1=(await s.get(kc,{type:"json"}))||c0;await s.setJSON(kc,{...c1,n:c1.n+1,last:solo?Date.now():c1.last});await anotar(s,"Pajarito",a);return a}catch(e){console.log("ia",e.message);return null}}
+const D=await datos(s),c=monto(D.t,D.cur),disp=D.tot-D.gas;
 const dat=[`Mes: ${mes(D.cur)}. Cuota: ${fmt(c)}. Se paga del 1 al 10.`,`Juntado: ${fmt(D.tot)}. Gastado: ${fmt(D.gas)}. Disponible: ${fmt(disp)}.`,
 D.d?`En dólares: US$ ${Math.round(disp/D.d)}. Pasajes cubiertos: ${Math.floor(D.tot/D.d/250)} de 9.`:"",D.br?`En latas: ${Math.floor(disp/D.br/4)} Spaten (R$4) o ${Math.floor(disp/D.br/3)} Antarctica (R$3).`:"",
 `Faltan ${D.faltan} días para el viaje.`,D.g.length?`Gastos: ${D.g.map(x=>`${fmt(x.m)} ${x.d||""}`).join("; ")}.`:"Sin gastos todavía.",

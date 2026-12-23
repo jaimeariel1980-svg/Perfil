@@ -65,9 +65,9 @@ if(n){if(!yo)await s.set("u/"+m.from.id,n);await pedir(s,n,chat,m.message_id,m.c
 else{await s.setJSON(`q/${chat}_${m.message_id}`,{f:m.from.id,t:m.chat.type});const k=`${chat}_${m.message_id}`;const B=N.map(x=>({text:x,callback_data:`soy|${x}|${k}`}));
 await decir(chat,"🦜 Lindo comprobante. ¿Quién sos? Tocá tu nombre (una sola vez y te recuerdo).",{reply_to_message_id:m.message_id,reply_markup:{inline_keyboard:[B.slice(0,3),B.slice(3,6),B.slice(6)]}})}}
 else if(txt){const nom=/\b(pajarito|loro|lorito)\b/i.test(txt),k=intent(txt),pre=Date.now()<REVEAL,yo2=yo||m.from.first_name||"Alguien",esc=x=>x&&"🦜 "+x.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
-if(!pre&&m.chat.type!=="private")await anotar(s,yo2,txt);
-if(nom||m.chat.type==="private"||(k&&txt.includes("?")))await decir(chat,pre?r(["🦜 …","🦜 Shhh. Algo se está cocinando.","🦜 Todavía no puedo hablar.","🦜 Paciencia, pollera."]):k?await responder(s,k,yo):(esc(await charlar(s,yo2,txt))||(nom?r(CH):"🦜 No te entendí. Escribí ayuda.")),{reply_to_message_id:m.message_id});
+if(m.chat.type!=="private")await anotar(s,yo2,txt);const ans=pre&&/\?/.test(txt)&&/esto|grupo|qu[eé] (es|onda|pasa|hay)|se trata|sorpresa|bot|loro|cocinando|cu[aá]ndo/i.test(txt);
+if(nom||ans||m.chat.type==="private"||(k&&txt.includes("?")))await decir(chat,pre?(esc(await charlar(s,yo2,txt,false,true))||r(["🦜 …","🦜 Shhh. Algo se está cocinando.","🦜 Todavía no puedo hablar.","🦜 Paciencia, pollera."])):k?await responder(s,k,yo):(esc(await charlar(s,yo2,txt))||(nom?r(CH):"🦜 No te entendí. Escribí ayuda.")),{reply_to_message_id:m.message_id});
 else{if(/\b(birras?|cervezas?|chopp?s?|caipirinhas?)\b/i.test(txt))await tg("setMessageReaction",{chat_id:chat,message_id:m.message_id,reaction:[{type:"emoji",emoji:"🍾"}]});
-if(!pre&&m.chat.type!=="private"){const x=esc(await charlar(s,yo2,txt,true));if(x)await decir(chat,x)}}}
+if(m.chat.type!=="private"){const x=esc(await charlar(s,yo2,txt,true,pre));if(x)await decir(chat,x)}}}
 return ok()};
 export const config={path:"/api/telegram"};
