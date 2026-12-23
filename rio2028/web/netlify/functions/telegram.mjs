@@ -7,10 +7,19 @@ async function estado(s){const cur=Math.max(0,Math.min(23,mesIdx()));const[p,e,t
 const act=N.filter(n=>e[n]?.estado!=="afuera");const si=act.filter(n=>p[n].includes(cur)),no=act.filter(n=>!p[n].includes(cur));
 const tot=Object.values(p).flat().reduce((a,i)=>a+monto(t,i),0);
 return `🦜 <b>${mes(cur)}</b> · cuota ${fmt(monto(t,cur))}\n✅ ${si.join(", ")||"nadie todavía"}\n🐔 ${no.join(", ")||"nadie. ¡Grande, galera!"}\n\n🍺 En la vaquita: <b>${fmt(tot)}</b>`}
+async function pedir(s,n,chat,mid,tipo){const p=await pagos(s),i=proxima(p[n],mesIdx()),key=`${chat}_${mid}`;await s.setJSON("c/"+key,{n,i});
+const g=tipo==="private"&&await s.get("cfg/chat");let dest=chat,rt=mid;
+if(g){const f=await tg("forwardMessage",{chat_id:g,from_chat_id:chat,message_id:mid});if(f.ok){dest=g;rt=f.result.message_id;await decir(chat,"🦜 Recibido. Se lo paso a Chente en el grupo.")}}
+await decir(dest,`🦜 Comprobante de <b>${n}</b> para ${mes(i)} (${fmt(monto(await tabla(s),i))}). Chente, ¿confirmás?`,{reply_to_message_id:rt,reply_markup:{inline_keyboard:[[{text:"✅ Confirmar",callback_data:"ok|"+key},{text:"❌ Rechazar",callback_data:"no|"+key}]]}})}
 export default async req=>{
 if(req.headers.get("x-telegram-bot-api-secret-token")!==secreto())return new Response("no",{status:401});
 const up=await req.json().catch(()=>({}));const s=S();
 if(up.callback_query){const q=up.callback_query,[acc,key]=q.data.split("|");
+if(acc==="soy"){const[,n,k]=q.data.split("|"),w=await s.get("q/"+k,{type:"json"});
+if(!w){await tg("answerCallbackQuery",{callback_query_id:q.id});return ok()}
+if(String(q.from.id)!==String(w.f)){await tg("answerCallbackQuery",{callback_query_id:q.id,text:"Ese comprobante no es tuyo, pícaro 🦜",show_alert:true});return ok()}
+await s.delete("q/"+k);await s.set("u/"+q.from.id,n);await tg("answerCallbackQuery",{callback_query_id:q.id,text:`Anotado: sos ${n} 🍺`});
+await tg("deleteMessage",{chat_id:q.message.chat.id,message_id:q.message.message_id});const i=k.lastIndexOf("_");await pedir(s,n,k.slice(0,i),+k.slice(i+1),w.t);return ok()}
 if(String(q.from.id)!==await s.get("cfg/chente")){await tg("answerCallbackQuery",{callback_query_id:q.id,text:"Solo Chente confirma, pícaro 🦜",show_alert:true});return ok()}
 const pend=await s.get("c/"+key,{type:"json"});await tg("answerCallbackQuery",{callback_query_id:q.id});
 if(!pend)return ok();await s.delete("c/"+key);
@@ -18,7 +27,7 @@ let t;if(acc==="ok"){await s.setJSON(`p/${pend.n}/${pend.i}`,{ts:Date.now(),m:me
 const n=(await pagos(s))[pend.n].length;t=`✅ <b>${pend.n}</b> pagó ${mes(pend.i)} (${fmt(monto(await tabla(s),pend.i))}). Lleva ${n}/24. ${r(SI)}`}
 else t=`❌ Comprobante de ${pend.n} rechazado por Chente. Revisalo y mandalo de nuevo.`;
 await tg("editMessageText",{chat_id:q.message.chat.id,message_id:q.message.message_id,text:t,parse_mode:"HTML"});return ok()}
-const m=up.message;if(!m)return ok();const chat=m.chat.id,txt=(m.text||m.caption||"").trim();
+const m=up.message;if(!m)return ok();const chat=m.chat.id,txt=(m.text||m.caption||"").trim().replace(/^(soy\s+\S+|cuota\s+[\d.]+|tesorero|estado|ayuda)$/i,"/$1");
 if(m.chat.type!=="private")await s.set("cfg/chat",String(chat));
 const yo=await s.get("u/"+m.from.id);
 if(/^\/soy\b/i.test(txt)){const n=quien(txt.replace(/^\/soy(@\w+)?/i,""));if(!n)await decir(chat,`¿Quién? Escribí /soy y tu nombre: ${N.join(", ")}`);else{await s.set("u/"+m.from.id,n);await decir(chat,`🦜 Anotado: sos <b>${n}</b>. Ahora tirá los comprobantes acá.`)}}
@@ -29,11 +38,9 @@ else if(!v||v<1000)await decir(chat,"Escribí /cuota y el monto. Ej: /cuota 3500
 else{const t=await tabla(s),d=Math.max(0,mesIdx()+1);const nt=t.filter(x=>x.d<d).concat([{d,v}]);await s.setJSON("cfg/cuota",nt);await decir(chat,`🦜 Nueva cuota desde ${mes(d)}: <b>${fmt(v)}</b> (aguinaldo ${fmt(Math.round(v*1.5))}). La inflación nos pegó, pero la birra no se negocia 🍺`)}}
 else if(/^\/estado\b/i.test(txt))await decir(chat,await estado(s));
 else if(/^\/(start|ayuda)\b/i.test(txt))await decir(chat,"🦜 <b>Soy el Pajarito. Ordem e Birra.</b>\n1. /soy TuNombre (una sola vez)\n2. Del 1 al 10 tirá la foto del comprobante acá\n3. Chente confirma ✅\n/estado: quién pagó este mes\n\nrumbo-a-rio-2028.netlify.app");
-else if(m.photo||m.document){const n=quien(m.caption)||yo;
-if(!n)await decir(chat,"🦜 Lindo comprobante. ¿De quién es? Escribí /soy TuNombre y mandalo de nuevo.",{reply_to_message_id:m.message_id});
-else{const p=await pagos(s),i=proxima(p[n],mesIdx()),key=`${chat}_${m.message_id}`;await s.setJSON("c/"+key,{n,i});
-const g=m.chat.type==="private"&&await s.get("cfg/chat");let dest=chat,rt=m.message_id;
-if(g){const f=await tg("forwardMessage",{chat_id:g,from_chat_id:chat,message_id:m.message_id});if(f.ok){dest=g;rt=f.result.message_id;await decir(chat,"🦜 Recibido. Se lo paso a Chente en el grupo.")}}
-await decir(dest,`🦜 Comprobante de <b>${n}</b> para ${mes(i)} (${fmt(monto(await tabla(s),i))}). Chente, ¿confirmás?`,{reply_to_message_id:rt,reply_markup:{inline_keyboard:[[{text:"✅ Confirmar",callback_data:"ok|"+key},{text:"❌ Rechazar",callback_data:"no|"+key}]]}})}}
+else if(m.photo||m.document){const n=quien(m.caption)||yo||quien([m.from.first_name,m.from.last_name,m.from.username].join(" "));
+if(n){if(!yo)await s.set("u/"+m.from.id,n);await pedir(s,n,chat,m.message_id,m.chat.type)}
+else{await s.setJSON(`q/${chat}_${m.message_id}`,{f:m.from.id,t:m.chat.type});const k=`${chat}_${m.message_id}`;const B=N.map(x=>({text:x,callback_data:`soy|${x}|${k}`}));
+await decir(chat,"🦜 Lindo comprobante. ¿Quién sos? Tocá tu nombre (una sola vez y te recuerdo).",{reply_to_message_id:m.message_id,reply_markup:{inline_keyboard:[B.slice(0,3),B.slice(3,6),B.slice(6)]}})}}
 return ok()};
 export const config={path:"/api/telegram"};
