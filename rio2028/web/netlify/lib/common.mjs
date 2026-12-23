@@ -7,6 +7,9 @@ const ART=d=>new Date(d.getTime()-3*36e5);
 export const mesIdx=(d=new Date())=>{const a=ART(d);return(a.getUTCFullYear()-2027)*12+a.getUTCMonth()};
 export const dia=(d=new Date())=>ART(d).getUTCDate();
 export const BASE=30000;
+export async function cot(s,k,u){const c=await s.get("cfg/"+k,{type:"json"});if(c&&Date.now()-c.ts<6*36e5)return c.v;
+try{const v=(await(await fetch(u,{signal:AbortSignal.timeout(4000)})).json()).venta;if(v>0){await s.setJSON("cfg/"+k,{v,ts:Date.now()});return v}}catch{}return c?.v||null}
+export const DOL=s=>cot(s,"dolar","https://dolarapi.com/v1/dolares/blue"),REAL=s=>cot(s,"real","https://dolarapi.com/v1/cotizaciones/brl");
 export const ag=i=>i%12==5||i%12==11;
 export async function tabla(s){return(await s.get("cfg/cuota",{type:"json"}))||[{d:0,v:BASE}]}
 export const base=(t,i)=>{let v=BASE;for(const x of t)if(i>=x.d)v=x.v;return v};
