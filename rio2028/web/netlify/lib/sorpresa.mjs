@@ -11,6 +11,7 @@ await tg("setChatTitle",{chat_id:g,title:"???"});await foto(g,"misterio.png");aw
 export async function revelar(){const s=S(),g=await s.get("cfg/chat");if(g)await tg("setChatTitle",{chat_id:g,title:await s.get("cfg/titulo")||"RÍO 2028 · Ordem e Birra"});
 await foto(g,"logo-grupo.png");await perfil(false)}
 const T={
+ s0:{desde:"2026-12-25T03:00:00Z",hasta:"2026-12-25T08:00:00Z",go:g=>tg("sendMessage",{chat_id:g,parse_mode:"HTML",text:`🎄🦜 …\n\n<b>Feliz Navidad.</b>\nAlgo se está cocinando.\n\n👉 ${U}\n\nNo le cuentes a nadie. No seas pollera.`})},
  s1:{desde:"2027-01-01T02:25:00Z",hasta:"2027-01-01T03:00:00Z",go:g=>tg("sendMessage",{chat_id:g,parse_mode:"HTML",text:"🦜 …\n\n<b>Algo se está cocinando.</b>\nEn media hora se sabe.\n\nNo le cuentes a nadie. No seas pollera."})},
  s2:{desde:"2027-01-01T03:00:00Z",hasta:"2027-01-01T06:00:00Z",go:async g=>{await revelar();const r=await tg("sendPhoto",{chat_id:g,photo:U+"/logo-grupo.png",parse_mode:"HTML",caption:`🍺🍺🍺 <b>¡ORDEM E BIRRA!</b>\n\n<b>RÍO 2028.</b> Nos vamos todos.\n👉 ${U}\n\nPrimera cuota: del 1 al 10 de enero.\nTirá el comprobante acá y yo anoto.\n\n¿Quién se sube al avión?`});
   if(r.result)await tg("pinChatMessage",{chat_id:g,message_id:r.result.message_id});return r}}};
