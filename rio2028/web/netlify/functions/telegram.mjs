@@ -30,6 +30,13 @@ else t=`❌ Comprobante de ${pend.n} rechazado por Chente. Revisalo y mandalo de
 await tg("editMessageText",{chat_id:q.message.chat.id,message_id:q.message.message_id,text:t,parse_mode:"HTML"});return ok()}
 const m=up.message;if(!m)return ok();const chat=m.chat.id,txt=(m.text||m.caption||"").trim().replace(/^(soy\s+\S+|cuota\s+[\d.]+|tesorero|estado|ayuda)$/i,"/$1");
 if(m.chat.type!=="private")await s.set("cfg/chat",String(chat));
+if(m.new_chat_members){const h=m.new_chat_members.filter(u=>!u.is_bot);if(!h.length)return ok();
+const c=await tg("getChatMemberCount",{chat_id:chat}),van=c.ok?c.result-1:null,pre=Date.now()<REVEAL;
+for(const u of h){const n=quien([u.first_name,u.last_name,u.username].join(" "));if(n&&!await s.get("u/"+u.id))await s.set("u/"+u.id,n);
+const nom=(u.first_name||"che").replace(/[<>&]/g,"");
+await decir(chat,pre?`🦜 Llegó <b>${nom}</b>.\n\n…\nAlgo se está cocinando.\nNo le cuentes a nadie. No seas pollera.${van?`\n\n👀 Ya van ${van} de 9.`:""}`
+:`🦜 ¡Llegó <b>${nom}</b>! Bienvenido a Ordem e Birra 🍺\n👉 https://algo-se-esta-cocinando.netlify.app\n\nEscribí <b>soy</b> y tu nombre, y del 1 al 10 tirá el comprobante acá.${van?`\n\n✈️ Ya van ${van} de 9.`:""}`)}
+return ok()}
 const yo=await s.get("u/"+m.from.id);
 if(/^\/soy\b/i.test(txt)){const n=quien(txt.replace(/^\/soy(@\w+)?/i,""));if(!n)await decir(chat,`¿Quién? Escribí /soy y tu nombre: ${N.join(", ")}`);else{await s.set("u/"+m.from.id,n);await decir(chat,`🦜 Anotado: sos <b>${n}</b>. Ahora tirá los comprobantes acá.`)}}
 else if(/^\/tesorero\b/i.test(txt)){const{modified}=await s.set("cfg/chente",String(m.from.id),{onlyIfNew:true});await decir(chat,modified?"🦜 Tesorero registrado. Vos confirmás los pagos.":"Ya hay tesorero, máquina.")}
