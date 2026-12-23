@@ -6,7 +6,7 @@ const decir=(chat,text,extra={})=>tg("sendMessage",{chat_id:chat,text,parse_mode
 async function estado(s){const cur=Math.max(0,Math.min(23,mesIdx()));const[p,e,t]=await Promise.all([pagos(s),estados(s),tabla(s)]);
 const act=N.filter(n=>e[n]?.estado!=="afuera");const si=act.filter(n=>p[n].includes(cur)),no=act.filter(n=>!p[n].includes(cur));
 const tot=Object.values(p).flat().reduce((a,i)=>a+monto(t,i),0);
-return `🦜 <b>${mes(cur)}</b> · cuota ${fmt(monto(t,cur))}\n✅ ${si.join(", ")||"nadie todavía"}\n🐔 ${no.join(", ")||"nadie. ¡Grande, galera!"}\n\n🍺 En la vaquita: <b>${fmt(tot)}</b>`}
+return `🦜 <b>${mes(cur)}</b> · cuota ${fmt(monto(t,cur))}\n✅ ${si.join(", ")||"nadie todavía"}\n🐔 ${no.join(", ")||"nadie. ¡Grande, galera!"}\n\n🍺 En la vaquita: <b>${fmt(tot)}</b>\n👉 https://algo-se-esta-cocinando.netlify.app`}
 async function pedir(s,n,chat,mid,tipo){const p=await pagos(s),i=proxima(p[n],mesIdx()),key=`${chat}_${mid}`;await s.setJSON("c/"+key,{n,i});
 const g=tipo==="private"&&await s.get("cfg/chat");let dest=chat,rt=mid;
 if(g){const f=await tg("forwardMessage",{chat_id:g,from_chat_id:chat,message_id:mid});if(f.ok){dest=g;rt=f.result.message_id;await decir(chat,"🦜 Recibido. Se lo paso a Chente en el grupo.")}}
@@ -24,8 +24,8 @@ if(String(q.from.id)!==await s.get("cfg/chente")){await tg("answerCallbackQuery"
 const pend=await s.get("c/"+key,{type:"json"});await tg("answerCallbackQuery",{callback_query_id:q.id});
 if(!pend)return ok();await s.delete("c/"+key);
 let t;if(acc==="ok"){await s.setJSON(`p/${pend.n}/${pend.i}`,{ts:Date.now(),m:mesIdx()});const e=await s.get(pend.n,{type:"json"});if(!e||e.estado!=="adentro")await s.setJSON(pend.n,{estado:"adentro",ts:Date.now()});
-const P=await pagos(s),tb=await tabla(s),n=P[pend.n].length,tot=Object.values(P).flat().reduce((a,i)=>a+monto(tb,i),0),d=(await s.get("cfg/dolar",{type:"json"}))?.v;
-t=`✅ <b>${pend.n}</b> pagó ${mes(pend.i)} (${fmt(monto(tb,pend.i))}). Lleva ${n}/24. ${r(SI)}\n\n🍺 En la vaquita: <b>${fmt(tot)}</b>${d?`\n✈️ Pasajes cubiertos: <b>${Math.floor(tot/d/250)} de 9</b>`:""}`}
+const tb=await tabla(s),n=(await pagos(s))[pend.n].length;
+t=`✅ <b>${pend.n}</b> pagó ${mes(pend.i)} (${fmt(monto(tb,pend.i))}). Lleva ${n}/24. ${r(SI)}\n\n🍺 La vaquita creció. Mirá cuánto 👉 https://algo-se-esta-cocinando.netlify.app`}
 else t=`❌ Comprobante de ${pend.n} rechazado por Chente. Revisalo y mandalo de nuevo.`;
 await tg("editMessageText",{chat_id:q.message.chat.id,message_id:q.message.message_id,text:t,parse_mode:"HTML"});return ok()}
 const m=up.message;if(!m)return ok();const chat=m.chat.id,txt=(m.text||m.caption||"").trim().replace(/^(soy\s+\S+|cuota\s+[\d.]+|tesorero|estado|ayuda)$/i,"/$1");
