@@ -1,8 +1,19 @@
-import { S,tg } from "./common.mjs";
-const URL_="https://rumbo-a-rio-2028.netlify.app";
+import { S,tg,REVEAL } from "./common.mjs";
+const U="https://rumbo-a-rio-2028.netlify.app";
+async function subir(m,campos,archivo){const fd=new FormData();for(const[k,v]of Object.entries(campos))fd.append(k,typeof v==="string"?v:JSON.stringify(v));
+fd.append("f",await(await fetch(U+"/"+archivo)).blob(),archivo);return(await fetch(`https://api.telegram.org/bot${process.env.TG_TOKEN}/${m}`,{method:"POST",body:fd})).json()}
+const foto=(g,a)=>Promise.all([g&&subir("setChatPhoto",{chat_id:g,photo:"attach://f"},a).catch(()=>{}),subir("setMyProfilePhoto",{photo:{type:"static",photo:"attach://f"}},a.replace("-grupo","")).catch(()=>{})]);
+export async function perfil(mist){await tg("setMyShortDescription",{short_description:mist?"???":"Ordem e Birra. Tirá el comprobante, yo anoto. Río 2028."});
+await tg("setMyDescription",{description:mist?"🦜 …\nAlgo se está cocinando.\nNo seas pollera.":"🦜 Soy el Pajarito. Ordem e Birra.\n1. soy TuNombre\n2. Del 1 al 10, foto del comprobante\n3. Chente confirma ✅\nNo seas pollera."})}
+export async function misterio(){const s=S(),g=await s.get("cfg/chat");if(!g)return"El bot todavía no vio el grupo. Escribí algo en el grupo y probá de nuevo.";
+const c=await tg("getChat",{chat_id:g});if(c.ok&&c.result.title!=="???"&&!await s.get("cfg/titulo"))await s.set("cfg/titulo",c.result.title);
+await tg("setChatTitle",{chat_id:g,title:"???"});await foto(g,"misterio.png");await perfil(true);return"🦜 Modo misterio activado. El 1/1 a las 00:01 vuelve todo solo."}
+export async function revelar(){const s=S(),g=await s.get("cfg/chat");if(g)await tg("setChatTitle",{chat_id:g,title:await s.get("cfg/titulo")||"RÍO 2028 · Ordem e Birra"});
+await foto(g,"logo-grupo.png");await perfil(false)}
 const T={
  s1:{desde:"2027-01-01T02:25:00Z",hasta:"2027-01-01T03:00:00Z",go:g=>tg("sendMessage",{chat_id:g,parse_mode:"HTML",text:"🦜 …\n\n<b>Algo se está cocinando.</b>\nEn media hora se sabe.\n\nNo le cuentes a nadie. No seas pollera."})},
- s2:{desde:"2027-01-01T03:00:00Z",hasta:"2027-01-01T06:00:00Z",go:async g=>{const r=await tg("sendPhoto",{chat_id:g,photo:URL_+"/logo-grupo.png",parse_mode:"HTML",caption:`🍺🍺🍺 <b>¡ORDEM E BIRRA!</b>\n\n<b>RÍO 2028.</b> Nos vamos todos.\n👉 ${URL_}\n\nPrimera cuota: del 1 al 10 de enero.\nTirá el comprobante acá y yo anoto.\n\n¿Quién se sube al avión?`});
+ s2:{desde:"2027-01-01T03:00:00Z",hasta:"2027-01-01T06:00:00Z",go:async g=>{await revelar();const r=await tg("sendPhoto",{chat_id:g,photo:U+"/logo-grupo.png",parse_mode:"HTML",caption:`🍺🍺🍺 <b>¡ORDEM E BIRRA!</b>\n\n<b>RÍO 2028.</b> Nos vamos todos.\n👉 ${U}\n\nPrimera cuota: del 1 al 10 de enero.\nTirá el comprobante acá y yo anoto.\n\n¿Quién se sube al avión?`});
   if(r.result)await tg("pinChatMessage",{chat_id:g,message_id:r.result.message_id});return r}}};
 export async function sorpresa(k){const t=T[k],now=Date.now();if(now<Date.parse(t.desde)||now>Date.parse(t.hasta))return;
 const s=S(),g=await s.get("cfg/chat");if(!g||await s.get("cfg/"+k))return;const r=await t.go(g);if(r?.ok)await s.set("cfg/"+k,"1")}
+export const enMisterio=()=>Date.now()<REVEAL;
