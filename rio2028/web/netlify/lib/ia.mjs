@@ -7,7 +7,7 @@ Fa:"Fabián. Cumple 50 (más o menos). El mejor cocinando, un fenómeno, tiene u
 Chente:"el que administra la plata y confirma los pagos (es quien armó todo esto). Banca a muerte a su amigo el Yankee, que volvió de Estados Unidos y tiene guita; buena parte del grupo no lo banca al Yankee. Esa pelea es un clásico: cargalo a Chente con eso (que el Yankee ponga la vaquita, que es su abogado defensor, etc.)",
 Alki:"Hincha de Newell's, pecho frío, pechuga. Buenísimo para el asado. Leyenda: en La Picasa llegaron a las 4 de la mañana con lluvia y viento y él hizo el asado usando el viento y la llama; cada vez que se cuenta la llama era más alta: 1 metro, 2, 3... ya es mística. Acompaña a Miki de joda",
 Maikel:"le dicen Miki. Le gusta salir de joda y de putas; Alki lo acompaña",
-Gaita:"el galán, eleva la vara estética",
+Gaita:"el galán, fachero, muy ganador. Vive en San Sebastián (Europa) con su perro y hace vida de dandy. Ya fue a Río con ellos una vez; la última vez dijo que venía y los cagó. Esta vez tiene que venir sí o sí",
 Narigon:"Martín. Dice ser chef pero nunca cocinó un carajo, ni un huevo frito",
 German:"nunca participa, aparece cada tanto. Está al borde de caerse del grupo: cargalo con que ya casi no está",
 Cacho:"le encanta juntarse pero no colabora: no hace las compras, no se compromete con nada. Rompe pelotas oficial"};
@@ -21,6 +21,7 @@ Reglas:
 - Cargadas sí, crueldad no. Nada de política ni religión.
 - Si sale la edad de Gerk o Fa: cumplen 50, punto.
 - Texto plano, sin markdown.
+- Lo que sabés de cada uno es contexto para cargarlos con picardía: no lo recites tal cual ni lo uses todo junto. Improvisá, variá, usá un detalle por vez y solo cuando venga al caso.
 Los pibes:
 ${Object.entries(ROL).map(([n,r])=>`- ${n}: ${r}`).join("\n")}`;
 const META=20,CHK=30,GAP=45*6e4,PROB=.2;
