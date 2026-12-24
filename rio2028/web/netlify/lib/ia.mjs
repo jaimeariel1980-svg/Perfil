@@ -71,3 +71,7 @@ const u=`<datos>\n${dat}\n</datos>\n<charla_del_grupo>\n${h.join("\n")}\n</charl
 try{const r=await new Anthropic({timeout:9000,maxRetries:0}).messages.create({model:"claude-haiku-5-5",max_tokens:1000,output_config:{effort:"low"},system:SYS,messages:[{role:"user",content:u}]});
 if(r.stop_reason==="refusal")return null;const a=r.content.filter(b=>b.type==="text").map(b=>b.text).join("").trim();if(!a||/^PASO\b/i.test(a))return null;
 const c1=(await s.get(kc,{type:"json"}))||c0;await s.setJSON(kc,{...c1,n:c1.n+1,last:solo?Date.now():c1.last});await anotar(s,"Pajarito",a);return a}catch(e){console.log("ia",e.message);return null}}
+export async function suelto(s){if(!process.env.ANTHROPIC_API_KEY)return null;const h=(await s.get("ia/chat",{type:"json"}))||[];
+const u=`<charla_del_grupo>\n${h.join("\n")}\n</charla_del_grupo>\n\nNadie te habló. Tirá vos un mensaje suelto al grupo, como uno más: algo corto, gracioso o una cargada a alguno, que venga con lo que vienen charlando o con estas fechas de fiestas. Sin ofrecer ayuda ni hacer de asistente.`;
+try{const r=await new Anthropic({timeout:9000,maxRetries:0}).messages.create({model:"claude-haiku-5-5",max_tokens:800,output_config:{effort:"low"},system:MIST.replace("{FASE}",fase()),messages:[{role:"user",content:u}]});
+const a=r.stop_reason==="refusal"?"":r.content.filter(b=>b.type==="text").map(b=>b.text).join("").trim();if(!a||/^PASO\b/i.test(a)||FUGA.test(a))return null;await anotar(s,"Pajarito",a);return a}catch(e){console.log("ia",e.message);return null}}
