@@ -7,6 +7,7 @@ if(q.has("diag")){const st=S(),g=await st.get("cfg/chat");const me=(await tg("ge
 if(q.has("ia")){try{const{default:A}=await import("@anthropic-ai/sdk");const r=await new A({maxRetries:0,timeout:15000}).messages.create({model:"claude-haiku-5-5",max_tokens:300,messages:[{role:"user",content:"Sos un loro argentino de Rosario Central. Saludá al grupo en una oración."}]});return tx("OK: "+r.content.filter(b=>b.type==="text").map(b=>b.text).join(""))}catch(e){return tx("ERROR "+(e.status||"")+": "+String(e.message).slice(0,200))}}
 if(q.has("invitar")){const g=await S().get("cfg/chat");if(!g)return tx("El bot todavía no vio el grupo.");const r=await tg("createChatInviteLink",{chat_id:g,name:"Pajarito"});return tx(r.ok?r.result.invite_link:"No pude: "+r.description)}
 if(q.get("ya")==="m19")return tx(await ya("m19"));
+if(q.has("libre")){const h=Math.min(+q.get("libre")||0,12);if(h>0)await S().set("cfg/libre",String(Date.now()+h*36e5));else await S().delete("cfg/libre");return tx(h>0?`🦜 Libre por ${h} horas.`:"🦜 Modo libre apagado.")}
 if(q.has("misterio"))return tx(await misterio());
 if(q.has("revelar")){await revelar();return tx("🦜 Logo y nombre puestos.")}
 const s0=S();const url=new URL("/api/telegram",req.url).href.replace("http://","https://");

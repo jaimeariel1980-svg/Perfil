@@ -55,7 +55,7 @@ export async function anotar(s,quien,txt){const h=(await s.get("ia/chat",{type:"
 export async function charlar(s,quien,txt,solo,mist){
 if(!process.env.ANTHROPIC_API_KEY)return null;
 const kc="ia/"+hoy(),c0=(await s.get(kc,{type:"json"}))||{n:0,chk:0,last:0};
-if(c0.n>=META){if(solo||c0.aviso)return null;await s.setJSON(kc,{...c0,aviso:1});return `${quien||"Che"}, por hoy ya hablé mucho. Esto se paga y Chente me reta si gastamos de más. Mañana seguimos 🍺`}
+if(c0.n>=((+(await s.get("cfg/libre"))||0)>Date.now()?80:META)){if(solo||c0.aviso)return null;await s.setJSON(kc,{...c0,aviso:1});return `${quien||"Che"}, por hoy ya hablé mucho. Esto se paga y Chente me reta si gastamos de más. Mañana seguimos 🍺`}
 if(solo){if(c0.chk>=CHK||Date.now()-c0.last<(mist?20*6e4:GAP)||Math.random()>(mist?.35:PROB))return null;c0.chk++;await s.setJSON(kc,c0)}
 const h=(await s.get("ia/chat",{type:"json"}))||[];
 if(mist){const u=`<charla_del_grupo>\n${h.join("\n")}\n</charla_del_grupo>\n\n${solo?`Nadie te habló a vos. Si tenés un comentario misterioso o una cargada corta para meterte, escribilo. Si no aporta, respondé exactamente: PASO`:`Mensaje para vos de ${quien||"alguien"}: ${txt}`}`;
