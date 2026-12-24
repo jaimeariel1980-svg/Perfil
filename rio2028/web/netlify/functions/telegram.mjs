@@ -70,6 +70,6 @@ else if(txt){const nom=/\b(pajarito|loro|lorito)\b/i.test(txt),k=intent(txt),pre
 if(m.chat.type!=="private")await anotar(s,yo2,txt);const ans=pre&&((/\?/.test(txt)&&/esto|grupo|qu[eé] (es|onda|pasa|hay)|se trata|sorpresa|bot|loro|cocinando|cu[aá]ndo|telegram|whats|wsp|wpp|para qu[eé]|por qu[eé]/i.test(txt))||/telegram|whats|wsp|wpp|para qu[eé] (es|sirve|carajo|verga|mierda)?.{0,15}(esto|grupo)|qu[eé] (es|carajo es|verga es|mierda es) esto|de qu[eé] se trata|qui[eé]n arm[oó]|qui[eé]n (es|sos) (el|vos)/i.test(txt));
 if(nom||ans||m.chat.type==="private"||(k&&txt.includes("?")))await decir(chat,pre?(esc(await charlar(s,yo2,txt,false,true))||r(["🦜 …","🦜 Shhh. Algo se está cocinando.","🦜 Todavía no puedo hablar.","🦜 Paciencia, pollera."])):k?await responder(s,k,yo):(esc(await charlar(s,yo2,txt))||(nom?r(CH):"🦜 No te entendí. Escribí ayuda.")),{reply_to_message_id:m.message_id});
 else{if(/\b(birras?|cervezas?|chopp?s?|caipirinhas?)\b/i.test(txt))await tg("setMessageReaction",{chat_id:chat,message_id:m.message_id,reaction:[{type:"emoji",emoji:"🍾"}]});
-if(!pre&&m.chat.type!=="private"){const x=esc(await charlar(s,yo2,txt,true));if(x)await decir(chat,x)}}}
+}}
 return ok()};
 export const config={path:"/api/telegram"};
