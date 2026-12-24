@@ -20,9 +20,9 @@ await tg("sendMessage",{chat_id:g,parse_mode:"HTML",text:"🦜 Ahora sí, arranc
 export async function sorpresa(k){const t=T[k],now=Date.now();if(now<Date.parse(t.desde)||now>Date.parse(t.hasta))return;
 const s=S(),g=await s.get("cfg/chat");if(!g||await s.get("cfg/"+k))return;const n=await miembros(s);
 if(n<MIN){await s.set("cfg/pend_"+k,"1");if(k==="s2")await tg("sendMessage",{chat_id:g,text:`🦜 Feliz año, pollerudos. Somos ${n}. Con menos de ${MIN} no arranco. Faltan ${MIN-n}: traigan a los que faltan y ahí se sabe todo 👀`});return}
-const r=await t.go(g);if(r?.ok){await s.set("cfg/"+k,"1");if(k==="m19"||k==="s0")await s.set("ia/conv",String(Date.now()+12e4))}}
+const r=await t.go(g);if(r?.ok){await s.set("cfg/"+k,"1");await s.set("ia/conv",String(Date.now()+12e4))}}
 export async function pendientes(s){const g=await s.get("cfg/chat");if(!g)return;const p=await Promise.all(["s0","s1","s2"].map(k=>s.get("cfg/pend_"+k)));if(!p.some(Boolean)||await miembros(s)<MIN)return;
-const run=async k=>{if(await s.get("cfg/"+k))return;const r=await T[k].go(g);if(r?.ok)await s.set("cfg/"+k,"1")};
+const run=async k=>{if(await s.get("cfg/"+k))return;const r=await T[k].go(g);if(r?.ok){await s.set("cfg/"+k,"1");await s.set("ia/conv",String(Date.now()+12e4))}};
 if(p[2])await run("s2");else{if(p[0])await run("s0");if(p[1])await run("s1")}
 await Promise.all(["s0","s1","s2"].map(k=>s.delete("cfg/pend_"+k)))}
 export const enMisterio=async s=>!(await revelado(s||S()));
