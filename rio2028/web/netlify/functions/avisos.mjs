@@ -1,4 +1,5 @@
-import { N,S,tg,pagos,estados,mesIdx,dia,monto,tabla,ag,mes,fmt,racha,mesesPago,GRACIA,REVEAL } from "../lib/common.mjs";
+import { N,S,tg,pagos,estados,mesIdx,dia,monto,tabla,ag,mes,fmt,racha,mesesPago,GRACIA,REVEAL,revelado } from "../lib/common.mjs";
+import { pendientes } from "../lib/sorpresa.mjs";
 const M1=n=>`Che, <b>${n}</b>, ¿y la cuota? La birra no se paga sola. Pollerudo nivel 1 🐔`;
 const M2=n=>`<b>${n}</b>, van dos. Te queremos, sos de fierro, la pasamos bárbaro con vos. Pero no seas pollera, dale. Si pasa algo, hablá con Chente.`;
 const M3=(n,x)=>`<b>${n}</b>: gracias por todo, de verdad. Te vamos a extrañar. ${x?"Lo que pusiste no se reintegra: queda para los pibes y brindamos por vos.":"Bueno, a tu plata no, porque nunca llegó."} Quedás afuera de Río 2028. Brindamos por vos en Copacabana. Con tu birra 🍺`;
@@ -7,7 +8,7 @@ const VIAJE=Date.parse("2028-12-01T03:00:00Z");
 const pick=a=>a[Math.floor(Math.random()*a.length)];
 const HYPE=[f=>`🦜 Viernes. Faltan <b>${f} días</b> para Copacabana. ¿Ya te imaginás la primera birra en la arena?`,f=>`🏖️ Faltan <b>${f} días</b>. Gaita ya está haciendo abdominales. Los demás, birra.`,f=>`🍺 ${f} días. Cada cuota es una birra menos acá y una más allá.`,f=>`🦜 Narigón prometió cocinar en Río. Faltan ${f} días para que no lo haga.`,f=>`☀️ ${f} días para Río. Acá hace frío, allá 35 grados y caipirinha.`,f=>`🦜 Alki y Maikel ya están ensayando portugués. "Obrigado" y poco más. Faltan ${f} días.`,f=>`📸 German, si leés esto: faltan ${f} días. Aparecé.`,f=>`🎶 Faltan ${f} días. Samba, playa y birra. Ordem e Birra.`];
 export default async()=>{
-const s=S(),chat=await s.get("cfg/chat");if(!chat||!process.env.TG_TOKEN||Date.now()<REVEAL)return;
+const s=S(),chat=await s.get("cfg/chat");if(!chat||!process.env.TG_TOKEN)return;await pendientes(s);if(!(await revelado(s)))return;
 const now=new Date(),cur=mesIdx(now),d=dia(now);if(cur<0||cur>23)return;
 const send=text=>tg("sendMessage",{chat_id:chat,text,parse_mode:"HTML"});
 const[p,e,pm,t]=await Promise.all([pagos(s),estados(s),mesesPago(s),tabla(s)]);const act=N.filter(n=>e[n]?.estado!=="afuera");
