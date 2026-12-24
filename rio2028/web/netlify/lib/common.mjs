@@ -21,7 +21,7 @@ export const fmt=n=>"$"+n.toLocaleString("es-AR");
 export const secreto=()=>createHash("sha256").update(process.env.TG_TOKEN||"").digest("hex").slice(0,40);
 export async function miembros(s){const g=await s.get("cfg/chat");if(!g)return 0;const c=await tg("getChatMemberCount",{chat_id:g});return c.ok?c.result-1:0}
 export async function tg(m,b){const r=await fetch(`https://api.telegram.org/bot${process.env.TG_TOKEN}/${m}`,{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify(b)});return r.json()}
-export async function grupo(s){const{blobs}=await s.list({prefix:"m/"});const en=[...new Set((await Promise.all(blobs.map(b=>s.get(b.key)))).filter(Boolean))];return{en,faltan:N.filter(n=>!en.includes(n))}}
+export async function grupo(s){const{blobs}=await s.list({prefix:"gm/"});const en=[...new Set((await Promise.all(blobs.map(b=>s.get(b.key)))).filter(Boolean))];return{en,faltan:N.filter(n=>!en.includes(n))}}
 export async function pagos(s){const o=Object.fromEntries(N.map(n=>[n,[]]));const{blobs}=await s.list({prefix:"p/"});for(const b of blobs){const[,n,i]=b.key.split("/");o[n]?.push(+i)}return o}
 export async function estados(s){const o={};await Promise.all(N.map(async n=>{const v=await s.get(n,{type:"json"});o[n]=v&&(Date.now()<REVEAL||v.ts>=REVEAL)?v:null}));return o}
 export const GRACIA=3;

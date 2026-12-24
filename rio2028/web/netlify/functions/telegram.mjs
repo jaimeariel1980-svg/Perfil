@@ -45,19 +45,19 @@ t=`✅ <b>${pend.n}</b> pagó ${mes(pend.i)} (${fmt(monto(tb,pend.i))}). Lleva $
 else t=`❌ Comprobante de ${pend.n} rechazado por Chente. Revisalo y mandalo de nuevo.`;
 await tg("editMessageText",{chat_id:q.message.chat.id,message_id:q.message.message_id,text:t,parse_mode:"HTML"});return ok()}
 const m=up.message;if(!m)return ok();
-if(m.chat.type!=="private"&&m.left_chat_member&&!m.left_chat_member.is_bot){await s.delete("m/"+m.left_chat_member.id);return ok()}const chat=m.chat.id,txt=(m.text||m.caption||"").trim().replace(/^(soy\s+\S+|cuota(\s+[\d.]+)?|gasto\s+-?[\d.]+.*|tesorero|estado|ayuda|saldo|gastos|yo|viaje)$/i,"/$1");
+if(m.chat.type!=="private"&&m.left_chat_member&&!m.left_chat_member.is_bot){await s.delete("gm/"+m.left_chat_member.id);return ok()}const chat=m.chat.id,txt=(m.text||m.caption||"").trim().replace(/^(soy\s+\S+|cuota(\s+[\d.]+)?|gasto\s+-?[\d.]+.*|tesorero|estado|ayuda|saldo|gastos|yo|viaje)$/i,"/$1");
 if(m.chat.type!=="private")await s.set("cfg/chat",String(chat));
 if(m.chat.type==="private"&&/^\/?bienvenida$/i.test(txt))m.new_chat_members=[{...m.from,prueba:1}];
 if(m.new_chat_members){const h=m.new_chat_members.filter(u=>!u.is_bot),prueba=h[0]?.prueba;if(!h.length)return ok();
 const c=await tg("getChatMemberCount",{chat_id:prueba?(await s.get("cfg/chat"))||chat:chat}),van=c.ok?c.result-1:null,pre=PRE;
-for(const u of h){const n=quien([u.first_name,u.last_name,u.username].join(" "));if(n&&!prueba&&!await s.get("u/"+u.id))await s.set("u/"+u.id,n);if(!prueba)await s.set("m/"+u.id,n||await s.get("u/"+u.id)||u.first_name||"?");
+for(const u of h){const n=quien([u.first_name,u.last_name,u.username].join(" "));if(n&&!prueba&&!await s.get("u/"+u.id))await s.set("u/"+u.id,n);if(!prueba)await s.set("gm/"+u.id,n||await s.get("u/"+u.id)||u.first_name||"?");
 const nom=(u.first_name||"che").replace(/[<>&]/g,"");
 await decir(chat,pre?`🦜 Llegó <b>${nom}</b>.\n\n…\nAlgo se está cocinando… y no es el asado de Alki.\nEn estos días vas a tener novedades. Quedate cerca.${van?`\n\n👀 Ya van ${van} de 9.${van<MIN?` Con ${MIN} arrancamos.`:""}`:""}`
 :`🦜 ¡Llegó <b>${nom}</b>! Bienvenido a Ordem e Birra 🍺\n👉 https://algo-se-esta-cocinando.netlify.app\n\nEscribí <b>soy</b> y tu nombre, y del 1 al 10 tirá el comprobante acá.${van?`\n\n✈️ Ya van ${van} de 9.`:""}`)}
 if(!prueba&&van>=MIN)await pendientes(s);
 return ok()}
-let yo=await s.get("u/"+m.from.id);if(m.chat.type!=="private"&&!m.from.is_bot){if(!yo){const n=quien([m.from.first_name,m.from.last_name,m.from.username].join(" "));if(n){yo=n;await s.set("u/"+m.from.id,n)}}const mm=yo||m.from.first_name||"?";if(await s.get("m/"+m.from.id)!==mm)await s.set("m/"+m.from.id,mm)}
-const rt=m.reply_to_message;if(yo==="Chente"&&rt&&!rt.from?.is_bot&&rt.from?.id!==m.from.id&&/^(es|este es|ese es|él es|el es)?\s*\S+\s*$/i.test(txt)){const n=quien(txt);if(n){await s.set("u/"+rt.from.id,n);await s.set("m/"+rt.from.id,n);await decir(chat,`🦜 Anotado: ese es <b>${n}</b>.`,{reply_to_message_id:rt.message_id});return ok()}}
+let yo=await s.get("u/"+m.from.id);if(m.chat.type!=="private"&&!m.from.is_bot){if(!yo){const n=quien([m.from.first_name,m.from.last_name,m.from.username].join(" "));if(n){yo=n;await s.set("u/"+m.from.id,n)}}const mm=yo||m.from.first_name||"?";if(await s.get("gm/"+m.from.id)!==mm)await s.set("gm/"+m.from.id,mm)}
+const rt=m.reply_to_message;if(yo==="Chente"&&rt&&!rt.from?.is_bot&&rt.from?.id!==m.from.id&&/^(es|este es|ese es|él es|el es)?\s*\S+\s*$/i.test(txt)){const n=quien(txt);if(n){await s.set("u/"+rt.from.id,n);await s.set("gm/"+rt.from.id,n);await decir(chat,`🦜 Anotado: ese es <b>${n}</b>.`,{reply_to_message_id:rt.message_id});return ok()}}
 if(m.chat.type!=="private"&&!yo&&!m.from.is_bot&&!/^\/soy\b/i.test(txt)&&!await s.get("ask/"+m.from.id)){await s.set("ask/"+m.from.id,"1");await decir(chat,`🦜 Che, ${(m.from.first_name||"vos").replace(/[<>&]/g,"")}, no te tengo fichado. ¿Quién sos? Escribí <b>soy</b> y tu apodo (Gerk, Fa, Cacho, Alki...).`,{reply_to_message_id:m.message_id})}
 if(/^\/soy\b/i.test(txt)){const n=quien(txt.replace(/^\/soy(@\w+)?/i,""));if(!n)await decir(chat,`¿Quién? Escribí /soy y tu nombre: ${N.join(", ")}`);else{await s.set("u/"+m.from.id,n);await decir(chat,`🦜 Anotado: sos <b>${n}</b>. Ahora tirá los comprobantes acá.`)}}
 else if(/^\/tesorero\b/i.test(txt)){const{modified}=await s.set("cfg/chente",String(m.from.id),{onlyIfNew:true});await decir(chat,modified?"🦜 Tesorero registrado. Vos confirmás los pagos.":"Ya hay tesorero, máquina.")}
