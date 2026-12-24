@@ -1,4 +1,6 @@
-import { S,tg,REVEAL,MIN,miembros,revelado } from "./common.mjs";
+import { S,tg as tg0,REVEAL,MIN,miembros,revelado } from "./common.mjs";
+import { anotar } from "./ia.mjs";
+const tg=async(m,b)=>{const r=await tg0(m,b),t=b?.text||b?.caption;if(r?.ok&&t&&(m==="sendMessage"||m==="sendPhoto"))await anotar(S(),"Pajarito",t.replace(/<[^>]+>/g,""));return r};
 const U="https://algo-se-esta-cocinando.netlify.app";
 async function subir(m,campos,archivo){const fd=new FormData();for(const[k,v]of Object.entries(campos))fd.append(k,typeof v==="string"?v:JSON.stringify(v));
 fd.append("f",await(await fetch(U+"/"+archivo)).blob(),archivo);return(await fetch(`https://api.telegram.org/bot${process.env.TG_TOKEN}/${m}`,{method:"POST",body:fd})).json()}

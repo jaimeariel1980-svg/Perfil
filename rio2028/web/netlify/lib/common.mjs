@@ -21,10 +21,11 @@ export const fmt=n=>"$"+n.toLocaleString("es-AR");
 export const secreto=()=>createHash("sha256").update(process.env.TG_TOKEN||"").digest("hex").slice(0,40);
 export async function miembros(s){const g=await s.get("cfg/chat");if(!g)return 0;const c=await tg("getChatMemberCount",{chat_id:g});return c.ok?c.result-1:0}
 export async function tg(m,b){const r=await fetch(`https://api.telegram.org/bot${process.env.TG_TOKEN}/${m}`,{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify(b)});return r.json()}
+export async function grupo(s){const{blobs}=await s.list({prefix:"m/"});const en=[...new Set((await Promise.all(blobs.map(b=>s.get(b.key)))).filter(Boolean))];return{en,faltan:N.filter(n=>!en.includes(n))}}
 export async function pagos(s){const o=Object.fromEntries(N.map(n=>[n,[]]));const{blobs}=await s.list({prefix:"p/"});for(const b of blobs){const[,n,i]=b.key.split("/");o[n]?.push(+i)}return o}
 export async function estados(s){const o={};await Promise.all(N.map(async n=>{const v=await s.get(n,{type:"json"});o[n]=v&&(Date.now()<REVEAL||v.ts>=REVEAL)?v:null}));return o}
 export const GRACIA=3;
 export async function mesesPago(s){const o=Object.fromEntries(N.map(n=>[n,[]]));const{blobs}=await s.list({prefix:"p/"});await Promise.all(blobs.map(async b=>{const n=b.key.split("/")[1];const v=await s.get(b.key,{type:"json"});if(o[n]&&v)o[n].push(v.m??mesIdx(new Date(v.ts)))}));return o}
 export const racha=(pm,cur)=>{let k=0;for(let i=cur;i>=GRACIA&&!pm.includes(i);i--)k++;return k};
 export const proxima=(p,cur)=>{for(let i=0;i<=Math.min(cur,23);i++)if(!p.includes(i))return i;return Math.min(cur+1,23)};
-export const quien=t=>(t=(t||"").replace(/\blanzini\b/i,"Cacho").replace(/\bsebas(ti[aá]n)?\b/i,"Gaita"),N.find(n=>new RegExp(`\\b${n}\\b`,"i").test(t)));
+export const quien=t=>(t=(t||"").replace(/\blanzini\b/i,"Cacho").replace(/\bsebas(ti[aá]n)?\b/i,"Gaita").replace(/\bmauro\b/i,"Gerk").replace(/\bmiki\b/i,"Maikel").replace(/\bfabi[aá]n\b/i,"Fa").replace(/\bmart[ií]n\b/i,"Narigon"),N.find(n=>new RegExp(`\\b${n}\\b`,"i").test(t)));

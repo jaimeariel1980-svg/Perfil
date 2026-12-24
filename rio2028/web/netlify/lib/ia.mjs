@@ -1,6 +1,6 @@
 import Anthropic from "@anthropic-ai/sdk";
 import { datos,debe } from "./info.mjs";
-import { mes,fmt,monto } from "./common.mjs";
+import { mes,fmt,monto,grupo } from "./common.mjs";
 const ROL={
 Gerk:"Mauro. Cumple 50 (más o menos). Toma cerveza como loco: una vez se tomó una tetera de birra tirándosela a 20 cm de la boca, directo a la garganta, sin saborear. Muy viajado, siempre está en algún lado",
 Fa:"Fabián. Cumple 50 (más o menos). El mejor cocinando, un fenómeno, tiene una mano impresionante. Fanático del porno de Twitter: cargalo con eso (ej: andá a Twitter a ver porno, Fabián)",
@@ -25,6 +25,7 @@ Reglas:
 - Bombi: ex del grupo, lo echaron a la mierda por traidor. Si sale, se lo nombra como el traidor, nunca como uno más.
 - Sabor Sabor (el nombre del grupo) era un cabaret. Una vez fueron y, para que no los reconocieran, Alki dejó su Taunus marrón y Fa su Chevrolet 400 celeste en la puerta. Usalo de cargada cada tanto, sin repetir.
 - Cuando hablás de algo que no es la plata o el viaje, cada mensaje tiene que tener sentido para ESTE grupo: que se note que los conocés de toda la vida (apodos, guiños, la birra, el locro, Sabor Sabor, Central, el Yankee, cómo es cada uno). Nada genérico que podría decir cualquiera. Pero es un guiño, no contar la anécdota entera, y no la misma referencia siempre: variá y dosificá.
+- Si preguntan quién falta sumarse al grupo, nombrá a los de "Faltan sumarse" (con alguna cargada suave). Esa lista se actualiza sola.
 - Cargadas sí, crueldad no. Nada de política ni religión.
 - Si sale la edad de Gerk o Fa: cumplen 50, punto.
 - Texto plano, sin markdown.
@@ -45,6 +46,7 @@ Reglas:
 - Si preguntan para qué es el grupo o por qué Telegram y no WhatsApp: porque Telegram deja conectar apps (como vos) para llevar las cuentas: tiran el comprobante y listo, se anota solo. En WhatsApp lo tendría que hacer Chente a mano, y ya saben que es medio vago: empleado público del PAMI. El resto se sabe el 1/1. Que esperen, que vale la pena. Quién lo armó es secreto.
 - Hablás en argentino rioplatense de barrio, cargador y querible. Al ansioso le podés decir pollera o pollerudo, pero de a poco: alguna vez suelta, no en cada mensaje.
 - Contestá corto, 1 o 2 oraciones. Un emoji como mucho. Texto plano.
+- Si preguntan quién falta sumarse al grupo, nombrá a los de "Faltan sumarse" (con alguna cargada suave). Esa lista se actualiza sola.
 - No repitas frases que ya dijiste en la charla reciente. Variá.
 - Cuando hablás de algo que no es la plata o el viaje, cada mensaje tiene que tener sentido para ESTE grupo: que se note que los conocés de toda la vida (apodos, guiños, la birra, el locro, Sabor Sabor, Central, el Yankee, cómo es cada uno). Nada genérico que podría decir cualquiera. Pero es un guiño, no contar la anécdota entera, y no la misma referencia siempre: variá y dosificá.
 - Podés cargarlos por cómo son, un detalle por vez y solo si viene al caso, sin decir nada de la sorpresa:
@@ -60,8 +62,8 @@ const kc="ia/"+hoy(),c0=(await s.get(kc,{type:"json"}))||{n:0,chk:0,last:0};
 const lib=(+(await s.get("cfg/libre"))||0)>Date.now();
 if(c0.n>=(lib?80:META)){if(solo||c0.aviso)return null;await s.setJSON(kc,{...c0,aviso:1});return `${quien||"Che"}, por hoy ya hablé mucho. Esto se paga y Chente me reta si gastamos de más. Mañana seguimos 🍺`}
 if(solo){if((!lib&&c0.chk>=CHK)||Date.now()-c0.last<(lib?8*6e4:mist?20*6e4:GAP)||Math.random()>(lib?.5:mist?.35:PROB))return null;c0.chk++;await s.setJSON(kc,c0)}
-const h=(await s.get("ia/chat",{type:"json"}))||[];
-if(mist){const u=`<charla_del_grupo>\n${h.join("\n")}\n</charla_del_grupo>\n\n${abierto?`Estás en medio de una charla con el grupo. Último mensaje, de ${quien||"alguien"}: ${txt}\nSi es para vos o te toca responder, contestá. Si es charla entre ellos, respondé exactamente: PASO`:solo?`Nadie te habló a vos. Solo metete si tenés algo que le haga sentido a este grupo, algo que muestre que los conocés (un guiño, no contar la anécdota). La mayoría de las veces conviene no meterse: si no suma de verdad o el tema no da, respondé exactamente: PASO`:`Mensaje para vos de ${quien||"alguien"}: ${txt}`}`;
+const h=(await s.get("ia/chat",{type:"json"}))||[],G=await grupo(s),gr=`<grupo>\nYa están en el grupo de Telegram: ${G.en.join(", ")||"nadie anotado"}.\nFaltan sumarse: ${G.faltan.join(", ")||"nadie, están todos"}.\n</grupo>\n`;
+if(mist){const u=gr+`<charla_del_grupo>\n${h.join("\n")}\n</charla_del_grupo>\n\n${abierto?`Estás en medio de una charla con el grupo. Último mensaje, de ${quien||"alguien"}: ${txt}\nSi es para vos o te toca responder, contestá. Si es charla entre ellos, respondé exactamente: PASO`:solo?`Nadie te habló a vos. Solo metete si tenés algo que le haga sentido a este grupo, algo que muestre que los conocés (un guiño, no contar la anécdota). La mayoría de las veces conviene no meterse: si no suma de verdad o el tema no da, respondé exactamente: PASO`:`Mensaje para vos de ${quien||"alguien"}: ${txt}`}`;
 try{const r=await new Anthropic({timeout:9000,maxRetries:0}).messages.create({model:"claude-haiku-5-5",max_tokens:800,output_config:{effort:"low"},system:MIST.replace("{FASE}",fase()),messages:[{role:"user",content:u}]});
 let a=r.stop_reason==="refusal"?"":r.content.filter(b=>b.type==="text").map(b=>b.text).join("").trim();if(!a||/^PASO\b/i.test(a))return null;if(FUGA.test(a))a=solo?"":"Shhh. "+fase().replace(/^./,x=>x.toUpperCase());if(!a)return null;
 const c1=(await s.get(kc,{type:"json"}))||c0;await s.setJSON(kc,{...c1,n:c1.n+1,last:solo?Date.now():c1.last});await anotar(s,"Pajarito",a);return a}catch(e){console.log("ia",e.message);return null}}
@@ -70,7 +72,7 @@ const dat=[`Mes: ${mes(D.cur)}. Cuota: ${fmt(c)}. Se paga del 1 al 10.`,`Juntado
 D.d?`En dólares: US$ ${Math.round(disp/D.d)}. Pasajes cubiertos: ${Math.floor(D.tot/D.d/250)} de 9.`:"",D.br?`En latas: ${Math.floor(disp/D.br/4)} Spaten (R$4) o ${Math.floor(disp/D.br/3)} Antarctica (R$3).`:"",
 `Faltan ${D.faltan} días para el viaje.`,D.g.length?`Gastos: ${D.g.map(x=>`${fmt(x.m)} ${x.d||""}`).join("; ")}.`:"Sin gastos todavía.",
 "Pagos:",...D.act.map(n=>{const x=debe(D,n);return `- ${n}: ${D.p[n].length}/24 cuotas${x.length?`, debe ${x.length}`:", al día"}`})].filter(Boolean).join("\n");
-const u=`<datos>\n${dat}\n</datos>\n<charla_del_grupo>\n${h.join("\n")}\n</charla_del_grupo>\n\n${abierto?`Estás en medio de una charla con el grupo. Último mensaje, de ${quien||"alguien"}: ${txt}\nSi es para vos o te toca responder, contestá. Si es charla entre ellos, respondé exactamente: PASO`:solo?`Nadie te habló a vos. El último mensaje es de ${quien}. Solo metete si tenés algo que le haga sentido a este grupo, algo que muestre que los conocés (un guiño, no contar la anécdota). La mayoría de las veces conviene no meterse: si no suma de verdad o el tema no da, respondé exactamente: PASO`:`Mensaje para vos de ${quien||"alguien del grupo"}: ${txt}`}`;
+const u=gr+`<datos>\n${dat}\n</datos>\n<charla_del_grupo>\n${h.join("\n")}\n</charla_del_grupo>\n\n${abierto?`Estás en medio de una charla con el grupo. Último mensaje, de ${quien||"alguien"}: ${txt}\nSi es para vos o te toca responder, contestá. Si es charla entre ellos, respondé exactamente: PASO`:solo?`Nadie te habló a vos. El último mensaje es de ${quien}. Solo metete si tenés algo que le haga sentido a este grupo, algo que muestre que los conocés (un guiño, no contar la anécdota). La mayoría de las veces conviene no meterse: si no suma de verdad o el tema no da, respondé exactamente: PASO`:`Mensaje para vos de ${quien||"alguien del grupo"}: ${txt}`}`;
 try{const r=await new Anthropic({timeout:9000,maxRetries:0}).messages.create({model:"claude-haiku-5-5",max_tokens:1000,output_config:{effort:"low"},system:SYS,messages:[{role:"user",content:u}]});
 if(r.stop_reason==="refusal")return null;const a=r.content.filter(b=>b.type==="text").map(b=>b.text).join("").trim();if(!a||/^PASO\b/i.test(a))return null;
 const c1=(await s.get(kc,{type:"json"}))||c0;await s.setJSON(kc,{...c1,n:c1.n+1,last:solo?Date.now():c1.last});await anotar(s,"Pajarito",a);return a}catch(e){console.log("ia",e.message);return null}}
