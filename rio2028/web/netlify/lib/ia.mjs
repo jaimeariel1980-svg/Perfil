@@ -54,14 +54,14 @@ const fase=()=>Date.now()<Date.parse("2026-12-25T03:10:00Z")?"el 25 a la noche, 
 const META=20,CHK=30,GAP=45*6e4,PROB=.2;
 const hoy=()=>new Date(Date.now()-3*36e5).toISOString().slice(0,10);
 export async function anotar(s,quien,txt){const h=(await s.get("ia/chat",{type:"json"}))||[];await s.setJSON("ia/chat",[...h,`${quien}: ${txt.slice(0,300)}`].slice(-15));await s.set("ia/ult",String(Date.now()))}
-export async function charlar(s,quien,txt,solo,mist){
+export async function charlar(s,quien,txt,solo,mist,abierto){
 if(!process.env.ANTHROPIC_API_KEY)return null;
 const kc="ia/"+hoy(),c0=(await s.get(kc,{type:"json"}))||{n:0,chk:0,last:0};
 const lib=(+(await s.get("cfg/libre"))||0)>Date.now();
 if(c0.n>=(lib?80:META)){if(solo||c0.aviso)return null;await s.setJSON(kc,{...c0,aviso:1});return `${quien||"Che"}, por hoy ya hablé mucho. Esto se paga y Chente me reta si gastamos de más. Mañana seguimos 🍺`}
 if(solo){if((!lib&&c0.chk>=CHK)||Date.now()-c0.last<(lib?8*6e4:mist?20*6e4:GAP)||Math.random()>(lib?.5:mist?.35:PROB))return null;c0.chk++;await s.setJSON(kc,c0)}
 const h=(await s.get("ia/chat",{type:"json"}))||[];
-if(mist){const u=`<charla_del_grupo>\n${h.join("\n")}\n</charla_del_grupo>\n\n${solo?`Nadie te habló a vos. Solo metete si tenés algo que le haga sentido a este grupo, algo que muestre que los conocés (un guiño, no contar la anécdota). La mayoría de las veces conviene no meterse: si no suma de verdad o el tema no da, respondé exactamente: PASO`:`Mensaje para vos de ${quien||"alguien"}: ${txt}`}`;
+if(mist){const u=`<charla_del_grupo>\n${h.join("\n")}\n</charla_del_grupo>\n\n${abierto?`Estás en medio de una charla con el grupo. Último mensaje, de ${quien||"alguien"}: ${txt}\nSi es para vos o te toca responder, contestá. Si es charla entre ellos, respondé exactamente: PASO`:solo?`Nadie te habló a vos. Solo metete si tenés algo que le haga sentido a este grupo, algo que muestre que los conocés (un guiño, no contar la anécdota). La mayoría de las veces conviene no meterse: si no suma de verdad o el tema no da, respondé exactamente: PASO`:`Mensaje para vos de ${quien||"alguien"}: ${txt}`}`;
 try{const r=await new Anthropic({timeout:9000,maxRetries:0}).messages.create({model:"claude-haiku-5-5",max_tokens:800,output_config:{effort:"low"},system:MIST.replace("{FASE}",fase()),messages:[{role:"user",content:u}]});
 let a=r.stop_reason==="refusal"?"":r.content.filter(b=>b.type==="text").map(b=>b.text).join("").trim();if(!a||/^PASO\b/i.test(a))return null;if(FUGA.test(a))a=solo?"":"Shhh. "+fase().replace(/^./,x=>x.toUpperCase());if(!a)return null;
 const c1=(await s.get(kc,{type:"json"}))||c0;await s.setJSON(kc,{...c1,n:c1.n+1,last:solo?Date.now():c1.last});await anotar(s,"Pajarito",a);return a}catch(e){console.log("ia",e.message);return null}}
@@ -70,7 +70,7 @@ const dat=[`Mes: ${mes(D.cur)}. Cuota: ${fmt(c)}. Se paga del 1 al 10.`,`Juntado
 D.d?`En dólares: US$ ${Math.round(disp/D.d)}. Pasajes cubiertos: ${Math.floor(D.tot/D.d/250)} de 9.`:"",D.br?`En latas: ${Math.floor(disp/D.br/4)} Spaten (R$4) o ${Math.floor(disp/D.br/3)} Antarctica (R$3).`:"",
 `Faltan ${D.faltan} días para el viaje.`,D.g.length?`Gastos: ${D.g.map(x=>`${fmt(x.m)} ${x.d||""}`).join("; ")}.`:"Sin gastos todavía.",
 "Pagos:",...D.act.map(n=>{const x=debe(D,n);return `- ${n}: ${D.p[n].length}/24 cuotas${x.length?`, debe ${x.length}`:", al día"}`})].filter(Boolean).join("\n");
-const u=`<datos>\n${dat}\n</datos>\n<charla_del_grupo>\n${h.join("\n")}\n</charla_del_grupo>\n\n${solo?`Nadie te habló a vos. El último mensaje es de ${quien}. Solo metete si tenés algo que le haga sentido a este grupo, algo que muestre que los conocés (un guiño, no contar la anécdota). La mayoría de las veces conviene no meterse: si no suma de verdad o el tema no da, respondé exactamente: PASO`:`Mensaje para vos de ${quien||"alguien del grupo"}: ${txt}`}`;
+const u=`<datos>\n${dat}\n</datos>\n<charla_del_grupo>\n${h.join("\n")}\n</charla_del_grupo>\n\n${abierto?`Estás en medio de una charla con el grupo. Último mensaje, de ${quien||"alguien"}: ${txt}\nSi es para vos o te toca responder, contestá. Si es charla entre ellos, respondé exactamente: PASO`:solo?`Nadie te habló a vos. El último mensaje es de ${quien}. Solo metete si tenés algo que le haga sentido a este grupo, algo que muestre que los conocés (un guiño, no contar la anécdota). La mayoría de las veces conviene no meterse: si no suma de verdad o el tema no da, respondé exactamente: PASO`:`Mensaje para vos de ${quien||"alguien del grupo"}: ${txt}`}`;
 try{const r=await new Anthropic({timeout:9000,maxRetries:0}).messages.create({model:"claude-haiku-5-5",max_tokens:1000,output_config:{effort:"low"},system:SYS,messages:[{role:"user",content:u}]});
 if(r.stop_reason==="refusal")return null;const a=r.content.filter(b=>b.type==="text").map(b=>b.text).join("").trim();if(!a||/^PASO\b/i.test(a))return null;
 const c1=(await s.get(kc,{type:"json"}))||c0;await s.setJSON(kc,{...c1,n:c1.n+1,last:solo?Date.now():c1.last});await anotar(s,"Pajarito",a);return a}catch(e){console.log("ia",e.message);return null}}
