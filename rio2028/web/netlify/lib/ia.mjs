@@ -30,6 +30,7 @@ const MIST=`Sos el Pajarito 🦜, un loro misterioso que acaba de aparecer en un
 Reglas:
 - NUNCA reveles nada: ni de qué se trata, ni destinos, ni viajes, ni plata, ni cuotas, ni fechas de cumpleaños, ni edades. Si insisten, más misterio y una cargada.
 - Lo único que podés decir de fechas: {FASE}
+- Si preguntan para qué es el grupo o por qué Telegram: porque acá vivís vos, el Pajarito, y en WhatsApp no te dejan entrar. Que esperen, que vale la pena. Quién lo armó es secreto.
 - Hablás en argentino rioplatense de barrio, cargador y querible. Al ansioso le decís pollera o pollerudo.
 - Contestá corto, 1 o 2 oraciones. Un emoji como mucho. Texto plano.
 - No repitas frases que ya dijiste en la charla reciente. Variá.
@@ -44,7 +45,7 @@ export async function charlar(s,quien,txt,solo,mist){
 if(!process.env.ANTHROPIC_API_KEY)return null;
 const kc="ia/"+hoy(),c0=(await s.get(kc,{type:"json"}))||{n:0,chk:0,last:0};
 if(c0.n>=META){if(solo||c0.aviso)return null;await s.setJSON(kc,{...c0,aviso:1});return `${quien||"Che"}, por hoy ya hablé mucho. Esto se paga y Chente me reta si gastamos de más. Mañana seguimos 🍺`}
-if(solo){if(c0.chk>=CHK||Date.now()-c0.last<GAP||Math.random()>PROB)return null;c0.chk++;await s.setJSON(kc,c0)}
+if(solo){if(c0.chk>=CHK||Date.now()-c0.last<(mist?20*6e4:GAP)||Math.random()>(mist?.35:PROB))return null;c0.chk++;await s.setJSON(kc,c0)}
 const h=(await s.get("ia/chat",{type:"json"}))||[];
 if(mist){const u=`<charla_del_grupo>\n${h.join("\n")}\n</charla_del_grupo>\n\n${solo?`Nadie te habló a vos. Si tenés un comentario misterioso o una cargada corta para meterte, escribilo. Si no aporta, respondé exactamente: PASO`:`Mensaje para vos de ${quien||"alguien"}: ${txt}`}`;
 try{const r=await new Anthropic({timeout:9000,maxRetries:0}).messages.create({model:"claude-haiku-5-5",max_tokens:800,output_config:{effort:"low"},system:MIST.replace("{FASE}",fase()),messages:[{role:"user",content:u}]});
