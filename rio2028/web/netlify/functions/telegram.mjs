@@ -15,6 +15,8 @@ async function pedir(s,n,chat,mid,tipo,fr){const p=await pagos(s),i=proxima(p[n]
 const g=tipo==="private"&&await s.get("cfg/chat");let dest=chat,rt=mid;
 if(g){const f=await tg("forwardMessage",{chat_id:g,from_chat_id:chat,message_id:mid});if(f.ok){dest=g;rt=f.result.message_id;await decir(chat,"🦜 Recibido. Se lo paso a Chente en el grupo.")}}
 await decir(dest,`🦜 Comprobante de <b>${n}</b> para ${mes(i)} (${fmt(monto(await tabla(s),i))}). Chente, ¿confirmás?`,{reply_to_message_id:rt,reply_markup:{inline_keyboard:[[{text:"✅ Confirmar",callback_data:"ok|"+key},{text:"❌ Rechazar",callback_data:"no|"+key}],[{text:"🙈 No era un comprobante",callback_data:"nn|"+key}]]}})}
+async function chequear(s,n,chat,mid,tipo,fr){const p=await pagos(s),i=proxima(p[n],mesIdx()),k=`${chat}_${mid}`;await s.setJSON("v/"+k,{n,t:tipo,f:fr});
+await decir(chat,`🦜 Lo anoto como cuota de <b>${n}</b> de ${mes(i)} (${fmt(monto(await tabla(s),i))}). ¿Está bien?`,{reply_to_message_id:mid,reply_markup:{inline_keyboard:[[{text:"✅ Sí",callback_data:"vs|"+k},{text:"👤 Es de otro",callback_data:"vo|"+k}],[{text:"🙈 No era un comprobante",callback_data:"vn|"+k}]]}})}
 export default async req=>{
 if(req.headers.get("x-telegram-bot-api-secret-token")!==secreto())return new Response("no",{status:401});
 const up=await req.json().catch(()=>({}));const s=S(),PRE=!(await revelado(s));
@@ -24,6 +26,13 @@ if(!w){await tg("answerCallbackQuery",{callback_query_id:q.id});return ok()}
 if(String(q.from.id)!==String(w.f)){await tg("answerCallbackQuery",{callback_query_id:q.id,text:"Ese comprobante no es tuyo, pícaro 🦜",show_alert:true});return ok()}
 await s.delete("q/"+k);await s.set("u/"+q.from.id,n);await tg("answerCallbackQuery",{callback_query_id:q.id,text:`Anotado: sos ${n} 🍺`});
 await tg("deleteMessage",{chat_id:q.message.chat.id,message_id:q.message.message_id});const i=k.lastIndexOf("_");await pedir(s,n,k.slice(0,i),+k.slice(i+1),w.t,w.f);return ok()}
+if(["vs","vo","vn","vp"].includes(acc)){const k=acc==="vp"?q.data.split("|")[2]:key,w=await s.get("v/"+k,{type:"json"});
+if(!w){await tg("answerCallbackQuery",{callback_query_id:q.id});return ok()}
+if(String(q.from.id)!==String(w.f)&&String(q.from.id)!==await s.get("cfg/chente")){await tg("answerCallbackQuery",{callback_query_id:q.id,text:"Eso lo responde el que lo mandó 🦜",show_alert:true});return ok()}
+await tg("answerCallbackQuery",{callback_query_id:q.id});
+if(acc==="vo"){const B=N.map(x=>({text:x,callback_data:`vp|${x}|${k}`}));await tg("editMessageText",{chat_id:q.message.chat.id,message_id:q.message.message_id,text:"🦜 ¿De quién es la cuota?",reply_markup:{inline_keyboard:[B.slice(0,3),B.slice(3,6),B.slice(6)]}});return ok()}
+await s.delete("v/"+k);await tg("deleteMessage",{chat_id:q.message.chat.id,message_id:q.message.message_id});if(acc==="vn")return ok();
+const i=k.lastIndexOf("_");await pedir(s,acc==="vp"?q.data.split("|")[1]:w.n,k.slice(0,i),+k.slice(i+1),w.t,w.f);return ok()}
 if(acc==="nn"){const pd=await s.get("c/"+key,{type:"json"});const ch=await s.get("cfg/chente");
 if(pd&&String(q.from.id)!==String(pd.f)&&String(q.from.id)!==ch){await tg("answerCallbackQuery",{callback_query_id:q.id,text:"Eso lo decide el que la mandó 🦜",show_alert:true});return ok()}
 if(pd)await s.delete("c/"+key);await tg("answerCallbackQuery",{callback_query_id:q.id,text:"Dale, era una foto nomás 🙈"});await tg("deleteMessage",{chat_id:q.message.chat.id,message_id:q.message.message_id});return ok()}
@@ -66,7 +75,7 @@ else if(/^\/(start|ayuda)\b/i.test(txt))await decir(chat,PRE?"🦜 …\nAlgo se 
 else if(m.photo||m.document){const n=quien(m.caption)||yo||quien([m.from.first_name,m.from.last_name,m.from.username].join(" "));
 const kw=/comprob|pago|pagu[eé]|cuota|transf/i.test(m.caption||""),pdf=/pdf/i.test(m.document?.mime_type||""),cu=mesIdx(),ya=n&&(await pagos(s))[n]?.includes(cu);
 if(!(kw||pdf||m.chat.type==="private"||(!PRE&&dia()<=12&&!ya)))return ok();
-if(n){if(!yo)await s.set("u/"+m.from.id,n);await pedir(s,n,chat,m.message_id,m.chat.type,m.from.id)}
+if(n){if(!yo)await s.set("u/"+m.from.id,n);await chequear(s,n,chat,m.message_id,m.chat.type,m.from.id)}
 else{await s.setJSON(`q/${chat}_${m.message_id}`,{f:m.from.id,t:m.chat.type});const k=`${chat}_${m.message_id}`;const B=N.map(x=>({text:x,callback_data:`soy|${x}|${k}`}));
 await decir(chat,"🦜 Lindo comprobante. ¿Quién sos? Tocá tu nombre (una sola vez y te recuerdo).",{reply_to_message_id:m.message_id,reply_markup:{inline_keyboard:[B.slice(0,3),B.slice(3,6),B.slice(6)]}})}}
 else if(txt){const kv="ia/conv",lib=+(await s.get("cfg/libre"))||0,nom=/\b(pajarito|loro|lorito)\b/i.test(txt)||!!m.reply_to_message?.from?.is_bot,abierto=(+(await s.get(kv))||0)>Date.now()||(/\?/.test(txt)&&Date.now()-(+(await s.get("ia/post"))||0)<108e5),k=intent(txt),pre=PRE,yo2=yo||m.from.first_name||"Alguien",esc=x=>x&&"🦜 "+x.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
