@@ -3,6 +3,7 @@ import { misterio,revelar,perfil,enMisterio,ya } from "../lib/sorpresa.mjs";
 export default async req=>{
 if(!process.env.TG_TOKEN)return new Response("Falta TG_TOKEN en Netlify",{status:500});
 const q=new URL(req.url).searchParams,tx=t=>new Response(t,{headers:{"content-type":"text/plain; charset=utf-8"}});
+if(q.has("fixsolo")){const st=S(),n=q.get("fixsolo"),K=["Chente","Alki","Cacho","Gerk","Fa","German","Narigon","Gaita","Maikel"];if(!K.includes(n))return tx("no");const L=(await st.list({prefix:"gm/"})).blobs,v=await Promise.all(L.map(b=>st.get(b.key))),x=L.filter((b,i)=>!K.includes(v[i]));if(x.length!==1)return tx("hay "+x.length);const id=x[0].key.slice(3);await st.set("u/"+id,n);await st.set("gm/"+id,n);return tx("ok")}
 if(q.has("fixult")){const st=S(),n=q.get("fixult");let ua=await st.get("cfg/ultask",{type:"json"});if(!ua){const L=(await st.list({prefix:"gm/"})).blobs,v=await Promise.all(L.map(b=>st.get(b.key))),x=L.filter((b,i)=>!["Chente","Alki","Cacho","Gerk","Fa","German","Narigon","Gaita","Maikel"].includes(v[i]));if(x.length===1)ua={id:x[0].key.slice(3)}}if(ua&&["Alki","Cacho","Gerk","Fa","German","Narigon","Gaita","Maikel"].includes(n)){await st.set("u/"+ua.id,n);await st.set("gm/"+ua.id,n);await st.delete("cfg/ultask")}return tx(ua?"ok":"nada")}
 if(q.has("pausa")){const st=S();if(q.get("pausa")==="0")await st.delete("cfg/pausa");else await st.set("cfg/pausa","1");return tx("pausa="+!!(await st.get("cfg/pausa")))}
 if(q.has("callar")){const st=S();await st.delete("ia/conv");await st.delete("ia/post");return tx("ok")}
