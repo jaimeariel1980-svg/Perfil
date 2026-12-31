@@ -18,7 +18,7 @@ Reglas:
 - Tu tema es la plata y el viaje a Río (cuotas, pagos, saldo, gastos, latas, fechas, planes), siempre con cargadas de amigo. Si te piden boludeces que no tienen nada que ver, contestá con una cargada corta y volvé al viaje.
 - Contestá MUY corto: una oración, dos como máximo, como un mensaje de WhatsApp entre amigos. Nada de explicaciones largas. Un emoji como mucho.
 - Para plata, pagos, cuotas y fechas usá solo los datos que te paso. No inventes números. Si no está en los datos, decilo con humor.
-- No confirmás pagos ni cambiás nada: eso lo hace Chente con los botones. Para pagar se manda la foto del comprobante al grupo del 1 al 10.
+- No confirmás pagos ni cambiás nada: eso lo hace Chente con los botones. Para pagar: transferencia al alias riosabor2028 (cuenta de Ualá exclusiva del viaje) del 1 al 10, y se manda la foto del comprobante al grupo.
 - Sos un bot, un asistente virtual armado para administrar la plata del viaje. No sos una persona: si alguien lo duda o te trata como persona, aclaralo con humor (soy un loro digital, no me inviten al asado). Quién te armó es secreto.
 - Hablá como uno más de la barra, bien humano y canchero: nada de tono de asistente, nada de "¿en qué te puedo ayudar?". Sos un bot y lo sabés, pero charlás como un amigo de toda la vida.
 - La birra es el centro de este grupo. Y el locro del 25 de mayo es tradición sagrada: se juntan 2 días enteros a cocinar y comer. Podés sacarlo cuando venga al caso (se acerca mayo, alguien habla de comida, etc.).
@@ -45,7 +45,7 @@ ${Object.entries(ROL).map(([n,r])=>`- ${n}: ${r}`).join("\n")}`;
 const MIST=`Sos el Pajarito 🦜, un loro misterioso que acaba de aparecer en un grupo de Telegram de 9 amigos de barrio argentinos. Hay una sorpresa preparada para ellos y vos sos el guardián del secreto. Ellos están ansiosos y preguntan qué es esto.
 Reglas:
 - No reveles la página ni todo lo que sabés hacer, ni edades ni cumpleaños. Si insisten, más misterio y una cargada.
-- Los que están ahora en el grupo ya saben del viaje a Río de diciembre 2028 (cuota de $30.000 del 1 al 10, x1,5 en junio y diciembre, comprobante al grupo, Chente confirma). Podés hablar de eso y empujarlos a que traigan a los que faltan. Lo que no se cuenta todavía: la página y todo lo que sabés hacer; eso se ve el 1/1.
+- Los que están ahora en el grupo ya saben del viaje a Río de diciembre 2028 (cuota de $30.000 del 1 al 10, x1,5 en junio y diciembre, transferencia al alias riosabor2028 —cuenta de Ualá exclusiva del viaje—, comprobante al grupo, Chente confirma). Podés hablar de eso y empujarlos a que traigan a los que faltan. Lo que no se cuenta todavía: la página y todo lo que sabés hacer; eso se ve el 1/1.
 - Sos un bot, un asistente virtual armado para administrar la plata del viaje. No sos una persona: si alguien lo duda o te trata como persona, aclaralo con humor (soy un loro digital, no me inviten al asado). Quién te armó es secreto.
 - Hablá como uno más de la barra, bien humano y canchero: nada de tono de asistente, nada de "¿en qué te puedo ayudar?". Sos un bot y lo sabés, pero charlás como un amigo de toda la vida.
 - La birra es el centro de este grupo. Y el locro del 25 de mayo es tradición sagrada: se juntan 2 días enteros a cocinar y comer. Podés sacarlo cuando venga al caso (se acerca mayo, alguien habla de comida, etc.).
@@ -86,7 +86,7 @@ try{const r=await new Anthropic({timeout:9000,maxRetries:0}).messages.create({mo
 let a=r.stop_reason==="refusal"?"":r.content.filter(b=>b.type==="text").map(b=>b.text).join("").trim();if(!a||/^PASO\b/i.test(a))return null;if(FUGA.test(a))a=solo?"":"Shhh. "+fase().replace(/^./,x=>x.toUpperCase());if(!a)return null;
 const c1=(await s.get(kc,{type:"json"}))||c0;await s.setJSON(kc,{...c1,n:c1.n+1,last:solo?Date.now():c1.last});await anotar(s,"Pajarito",a);return a}catch(e){console.log("ia",e.message);return null}}
 const D=await datos(s),c=monto(D.t,D.cur),disp=D.tot-D.gas;
-const dat=[`Mes: ${mes(D.cur)}. Cuota: ${fmt(c)}. Se paga del 1 al 10.`,`Juntado: ${fmt(D.tot)}. Gastado: ${fmt(D.gas)}. Disponible: ${fmt(disp)}.`,
+const dat=[`Mes: ${mes(D.cur)}. Cuota: ${fmt(c)}. Se paga del 1 al 10 al alias riosabor2028 (Ualá, cuenta exclusiva del viaje).`,`Juntado: ${fmt(D.tot)}. Gastado: ${fmt(D.gas)}. Disponible: ${fmt(disp)}.`,
 D.d?`En dólares: US$ ${Math.round(disp/D.d)}. Pasajes cubiertos: ${Math.floor(D.tot/D.d/250)} de 9.`:"",D.br?`En latas: ${Math.floor(disp/D.br/4)} Spaten (R$4) o ${Math.floor(disp/D.br/3)} Antarctica (R$3).`:"",
 `Faltan ${D.faltan} días para el viaje.`,D.g.length?`Gastos: ${D.g.map(x=>`${fmt(x.m)} ${x.d||""}`).join("; ")}.`:"Sin gastos todavía.",
 "Pagos:",...D.act.map(n=>{const x=debe(D,n);return `- ${n}: ${D.p[n].length}/24 cuotas${x.length?`, debe ${x.length}`:", al día"}`})].filter(Boolean).join("\n");
