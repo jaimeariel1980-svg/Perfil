@@ -16,8 +16,8 @@ const deben=act.filter(n=>!p[n].includes(cur)),faltan=Math.ceil((VIAJE-Date.now(
 const tot=Object.values(p).flat().reduce((a,i)=>a+monto(t,i),0),dl=(await s.get("cfg/dolar",{type:"json"}))?.v,pas=dl?Math.floor(tot/dl/250):0,hito=+(await s.get("cfg/hito")||0);
 if(pas>hito){await s.set("cfg/hito",String(pas));await send(`✈️✈️✈️ <b>¡OTRO PASAJE CUBIERTO!</b> Ya van <b>${pas} de 9</b>. El loro está emocionado. Un poco borracho, pero emocionado.${L}`)}
 if([500,365,200,100,60,30,15,7,1].includes(faltan))await send(`🦜 <b>${faltan===1?"¡MAÑANA NOS VAMOS!":`¡Faltan ${faltan} días para Río!`}</b> 🇧🇷🍺${L}`);
-else if(dow===5&&![1,8,11].includes(d))await send(pick(HYPE)(faltan)+L);
-if(d===11)await send(`📊 <b>Cierre de ${mes(cur)}</b>: pagaron ${act.length-deben.length} de ${act.length}. Faltan ${faltan} días para Río.${L}`);
+else if(dow===5&&![1,8,11,13].includes(d))await send(pick(HYPE)(faltan)+L);
+if(d===13)await send(`📊 <b>Cierre de ${mes(cur)}</b>: pagaron ${act.length-deben.length} de ${act.length}. Juntamos <b>${fmt(tot)}</b>${dl?` (~US$ ${Math.round(tot/dl).toLocaleString("es-AR")})`:""}. Faltan ${faltan} días para Río.${L}`);
 if(d===1)await send(`🍺 ¡Bom dia, galera! Arrancó <b>${mes(cur)}</b>. Cuota <b>${fmt(monto(t,cur))}</b>${ag(cur)?" (x1,5: cobraron aguinaldo, no se hagan los giles)":""}. Del 1 al 10. Tiren el comprobante acá.${L}`);
 if(d===8&&deben.length)await send(`⏰ Quedan 3 días. Todavía no pagaron: ${deben.join(", ")}. ${cur<GRACIA?"Igual tranqui: hasta abril tenés tiempo para pensarlo.":"Después del 10 sos pollerudo oficial."}${L}`);
 if(d===25&&(cur%12===4||cur%12===10))await send(`🦜 Aviso: la cuota que viene es x1,5 (aguinaldo): ${fmt(monto(t,cur+1))}. No te lo gastes en pavadas.`);
