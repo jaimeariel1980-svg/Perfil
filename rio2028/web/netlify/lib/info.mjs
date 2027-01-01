@@ -13,7 +13,7 @@ if(k==="gastos"){if(!D.g.length)return"🦜 Todavía no gastamos nada. Todo ahor
 return `🧾 <b>Gastos</b>\n\n${D.g.map(x=>`• ${fmt(x.m)} · ${x.d||"sin detalle"}`).join("\n")}\n\nTotal: <b>${fmt(D.gas)}</b> · Disponible: <b>${fmt(D.tot-D.gas)}</b>`}
 if(k==="yo"){if(!yo)return"🦜 ¿Y vos quién sos? Escribí <b>soy</b> y tu nombre.";const x=debe(D,yo);
 return `🦜 <b>${yo}</b>: llevás <b>${D.p[yo].length}/24</b> cuotas.\n${x.length?`Debés: ${x.map(mes).join(", ")} (${fmt(x.reduce((a,i)=>a+monto(D.t,i),0))}). No seas pollera 🐔`:"Estás al día. Ídolo 🍺"}`}
-if(k==="cuota"){const dd=dia();return `🦜 Cuota de ${mes(D.cur)}: <b>${fmt(c)}</b>. Se paga del 1 al 10, por transferencia al alias <b>riosabor2028</b> (Ualá, cuenta exclusiva del viaje).${dd<=10?` ${dd===10?"Hoy es el último día.":`Te quedan ${10-dd} días.`}`:" Ya pasó el 10, pollerudo."}`}
+if(k==="cuota"){const dd=dia();return `🦜 Cuota de ${mes(D.cur)}: <b>${fmt(c)}</b>. Se paga del 1 al 10, por transferencia desde tu app al alias <b>riosabor2028</b> (cuenta exclusiva del viaje).${dd<=10?` ${dd===10?"Hoy es el último día.":`Te quedan ${10-dd} días.`}`:" Ya pasó el 10, pollerudo."}`}
 if(k==="viaje")return `✈️ Faltan <b>${D.faltan} días</b> para Río. 1/12/2028. Copacabana nos espera 🇧🇷🍺`;
 return null}
 export function intent(t){t=t.toLowerCase();
