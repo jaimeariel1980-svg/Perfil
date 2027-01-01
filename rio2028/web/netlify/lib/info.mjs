@@ -13,7 +13,7 @@ if(k==="gastos"){if(!D.g.length)return"🦜 Todavía no gastamos nada. Todo ahor
 return `🧾 <b>Gastos</b>\n\n${D.g.map(x=>`• ${fmt(x.m)} · ${x.d||"sin detalle"}`).join("\n")}\n\nTotal: <b>${fmt(D.gas)}</b> · Disponible: <b>${fmt(D.tot-D.gas)}</b>`}
 if(k==="yo"){if(!yo)return"🦜 ¿Y vos quién sos? Escribí <b>soy</b> y tu nombre.";const x=debe(D,yo);
 return `🦜 <b>${yo}</b>: llevás <b>${D.p[yo].length}/24</b> cuotas.\n${x.length?`Debés: ${x.map(mes).join(", ")} (${fmt(x.reduce((a,i)=>a+monto(D.t,i),0))}). No seas pollera 🐔`:"Estás al día. Ídolo 🍺"}`}
-if(k==="cuota"){const dd=dia();return `🦜 Cuota de ${mes(D.cur)}: <b>${fmt(c)}</b>. Se paga del 1 al 10, por transferencia desde tu app al alias <b>riosabor2028</b> (cuenta exclusiva del viaje).${dd<=10?` ${dd===10?"Hoy es el último día.":`Te quedan ${10-dd} días.`}`:" Ya pasó el 10, pollerudo."}`}
+if(k==="cuota"){const dd=dia();return `🦜 Cuota de ${mes(D.cur)}: <b>${fmt(c)}</b>. Se paga del 1 al 10, por transferencia desde tu app al alias <b>riosabor2028</b> (cuenta exclusiva del viaje).${dd<=10?` ${dd===10?"Hoy es el último día.":`Te quedan ${10-dd} días.`}`:" Ya pasó el 10, pollerudo."}\nDespués tirá la foto del comprobante acá en el grupo 📸`}
 if(k==="viaje")return `✈️ Faltan <b>${D.faltan} días</b> para Río. 1/12/2028. Copacabana nos espera 🇧🇷🍺`;
 return null}
 export function intent(t){t=t.toLowerCase();
@@ -21,6 +21,6 @@ if(/gast/.test(t))return"gastos";
 if(/(cu[aá]nto|que|qué).*(debo|llevo|pagu[eé])|mis cuotas|estoy al d[ií]a|^\/?yo$/.test(t))return"yo";
 if(/qui[eé]n(es)?.*(pag|falt|deb)|pagaron|faltan pagar|deben|^\/?estado$/.test(t))return"estado";
 if(/saldo|vaquita|cu[aá]nt[oa]s?.*(hay|tenemos|juntamos|juntado|plata|guita|llevamos)|pasajes?/.test(t))return"saldo";
-if(/cu[aá]ndo.*(pag|vence)|hasta cu[aá]ndo|cu[aá]nto es la cuota|^\/?cuota$/.test(t))return"cuota";
-if(/cu[aá]nto falta|d[ií]as.*(r[ií]o|viaje)|cu[aá]ndo (nos vamos|viajamos)|^\/?viaje$/.test(t))return"viaje";
+if(/comprobante|alias|cvu|cbu|c[oó]mo (pago|transfiero|se paga)|d[oó]nde (pago|transfiero)|cu[aá]ndo.*(pag|vence)|hasta cu[aá]ndo|cu[aá]nto es la cuota|^\/?cuota$/.test(t))return"cuota";
+if(/cu[aá]nto.{0,12}falta|d[ií]as.*(r[ií]o|viaje)|cu[aá]ndo (nos vamos|viajamos)|^\/?viaje$/.test(t))return"viaje";
 return null}
