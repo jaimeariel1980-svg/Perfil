@@ -79,14 +79,14 @@ const FUGA=/\b50\b|cumple|netlify|\.app\b/i;
 const fase=()=>Date.now()<Date.parse("2026-12-25T03:10:00Z")?"el 25 a la noche, apenas pasada la medianoche, les llega algo. El 1 de enero a las 00:01 se sabe todo.":"el 1 de enero a las 00:01 se sabe todo.";
 const META=20,CHK=30,GAP=45*6e4,PROB=.2;
 const hoy=()=>new Date(Date.now()-3*36e5).toISOString().slice(0,10);
-export async function anotar(s,quien,txt){const h=(await s.get("ia/chat",{type:"json"}))||[];await s.setJSON("ia/chat",[...h,`${quien}: ${txt.slice(0,300)}`].slice(-15));await s.set("ia/ult",String(Date.now()))}
+export async function anotar(s,quien,txt){if(quien==="Pajarito"){const y=(await s.get("ia/mios",{type:"json"}))||[];await s.setJSON("ia/mios",[...y,String(txt).slice(0,200)].slice(-10))}const h=(await s.get("ia/chat",{type:"json"}))||[];await s.setJSON("ia/chat",[...h,`${quien}: ${txt.slice(0,300)}`].slice(-15));await s.set("ia/ult",String(Date.now()))}
 export async function charlar(s,quien,txt,solo,mist,abierto){
 if(!process.env.ANTHROPIC_API_KEY)return null;
 const kc="ia/"+hoy(),c0=(await s.get(kc,{type:"json"}))||{n:0,chk:0,last:0};
 const lib=(+(await s.get("cfg/libre"))||0)>Date.now();
 if(c0.n>=(lib?80:META)){if(solo||c0.aviso)return null;await s.setJSON(kc,{...c0,aviso:1});return `${quien||"Che"}, por hoy ya hablé mucho. Esto se paga y Chente me reta si gastamos de más. Mañana seguimos 🍺`}
 if(solo){if((!lib&&c0.chk>=CHK)||Date.now()-c0.last<(lib?8*6e4:mist?20*6e4:GAP)||Math.random()>(lib?.5:mist?.35:PROB))return null;c0.chk++;await s.setJSON(kc,c0)}
-const h=(await s.get("ia/chat",{type:"json"}))||[],G=await grupo(s),gr=`<grupo>\nYa están en el grupo de Telegram: ${G.en.join(", ")||"nadie anotado"}.\nFaltan sumarse: ${G.faltan.join(", ")||"nadie, están todos"}.\n</grupo>\n`;
+const h=(await s.get("ia/chat",{type:"json"}))||[],mi=(await s.get("ia/mios",{type:"json"}))||[],G=await grupo(s),gr=(mi.length?`<lo_que_ya_dijiste>\n${mi.join("\n")}\n</lo_que_ya_dijiste>\nPROHIBIDO repetir cualquier chiste, tema o referencia de lo que ya dijiste arriba (chata, llama, Picasa, porno, etc.). Buscá otro ángulo o no hagas chiste.\n`:"")+`<grupo>\nYa están en el grupo de Telegram: ${G.en.join(", ")||"nadie anotado"}.\nFaltan sumarse: ${G.faltan.join(", ")||"nadie, están todos"}.\n</grupo>\n`;
 if(mist){const u=gr+`<charla_del_grupo>\n${h.join("\n")}\n</charla_del_grupo>\n\n${abierto?`Estás en medio de una charla con el grupo. Último mensaje, de ${quien||"alguien"}: ${txt}\nSi es para vos o te toca responder, contestá. Si es charla entre ellos, respondé exactamente: PASO`:solo?`Nadie te habló a vos. Solo metete si tenés algo que le haga sentido a este grupo, algo que muestre que los conocés (un guiño, no contar la anécdota). La mayoría de las veces conviene no meterse: si no suma de verdad o el tema no da, respondé exactamente: PASO`:`Mensaje para vos de ${quien||"alguien"}: ${txt}`}`;
 try{const r=await new Anthropic({timeout:9000,maxRetries:0}).messages.create({model:"claude-haiku-5-5",max_tokens:800,output_config:{effort:"low"},system:MIST.replace("{FASE}",fase()),messages:[{role:"user",content:u}]});
 let a=r.stop_reason==="refusal"?"":r.content.filter(b=>b.type==="text").map(b=>b.text).join("").trim();if(!a||/^PASO\b/i.test(a))return null;if(FUGA.test(a))a=solo?"":"Shhh. "+fase().replace(/^./,x=>x.toUpperCase());if(!a)return null;
