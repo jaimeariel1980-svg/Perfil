@@ -12,4 +12,4 @@ if(x.stop_reason==="refusal")return{err:"refusal"};const t=x.content.filter(b=>b
 export function resumen(j,cuota){if(!j||j.err)return "No pude leerlo bien, lo reviso a ojo Chente.";if(!j.es)return "⚠️ Esto no parece un comprobante de transferencia.";
 const dst=((j.alias||"")+" "+(j.destino||"")).replace(/[\s-]/g,""),w=[];if(j.alias&&!new RegExp(ALIAS,"i").test(dst)&&!dst.includes(CVU))w.push(`⚠️ No es al alias ${ALIAS}`);
 if(j.monto&&cuota&&j.monto!==cuota)w.push(`⚠️ ${j.monto<cuota?"Falta plata":"Sobra plata"} (cuota ${fmt(cuota)})`);const r=a=>a[Math.floor(Math.random()*a.length)],l=`Leí ${j.monto?fmt(j.monto):"monto ?"}`;
-return w.length?`${l}${j.alias?` → ${j.alias}`:""}\n${w.join("\n")}`:`${l} ✅ ${r(["Vamoooo! 🍺","Messirve 🍺","Joya 👌","Bien ahí! 🙌","Esa, genio! 🌴","Uno menos para Río 🌴","Más cerca de la caipirinha 🍹"])}`}
+return w.length?`${l}${j.alias?` → ${j.alias}`:""}\n${w.join("\n")}`:`${l} ✅ ${r(["Vamoooo! 🍺","Messirve 🍺","Joya 👌","Bien ahí! 🙌","Esa, genio! 🌴","Una cuota menos para Río 🌴","Más cerca de la caipirinha 🍹"])}`}
